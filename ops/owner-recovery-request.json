@@ -1,9 +1,8 @@
 {
-  "requestId": "owner-recovery-20261129-seasonal-catalogue",
-  "requestedAt": "2026-11-29T14:34:03.744Z",
+  "requestId": "owner-recovery-20261129-autumn-sync-saved",
+  "requestedAt": "2026-11-29T14:44:24.909Z",
   "authorization": "owner-standing-complete-unfinished-collection",
   "targets": [
-    "autumn-current",
-    "spring-classify"
+    "autumn-sync-saved"
   ]
 }
