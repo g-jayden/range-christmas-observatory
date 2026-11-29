@@ -1,16 +1,67 @@
-import{applyBqReviewedAmendments}from'./bq-reviewed-amendments.mjs';
-import fs from'node:fs/promises';import{gunzipSync}from'node:zlib';import{readBqSnapshot,writeBqCatalogue}from'./bq-catalogue.mjs';import{enrichBqProducts}from'./bq-appearance.mjs';import{validateBqRelease}from'./bq-release.mjs';
-// Publishing a corrected review never needs another catalogue request. Reapply
-// the already committed source facts, exact-image hashes and dated visual cache.
-// The source observation time is preserved; derived analysis is dated separately.
-async function deriveBqCommittedEvidence({sourceRoot='web',outputRoot='public',strictReview=true}={}){const read=(name,packed=false)=>fs.readFile(sourceRoot+'/bq/'+name).then(b=>JSON.parse(packed?gunzipSync(b):b.toString('utf8')));const snapshot=await readBqSnapshot({root:sourceRoot}),sourceRevision=snapshot.revision,sourceObservedAt=snapshot.observedAt,[index,visual,reviews,selections]=await Promise.all([read('image-index.json.gz',true),read('visual-cache.json.gz',true),read('reviews.json'),read('preview-selections.json')]);const attempt=await read('collection-status.json').catch(e=>{if(e.code==='ENOENT')return null;throw e;});if(attempt)snapshot.currentCollectionAttempt={complete:attempt.complete,checkedAt:attempt.checkedAt||attempt.observedAt,error:attempt.error||null,firecrawlCredits:attempt.firecrawlCredits||0};applyBqReviewedAmendments(snapshot.products,{index,visual,reviews,selections},await read('review-amendments.json').catch(e=>{if(e.code==='ENOENT')return{};throw e;}));applyBqReviewedAmendments(snapshot.products,{index,visual,reviews,selections},await read('review-amendments-supplement.json.gz',true).catch(e=>{if(e.code==='ENOENT')return{};throw e;}));applyBqReviewedAmendments(snapshot.products,{index,visual,reviews,selections},await read('review-amendments-20261122.json').catch(e=>{if(e.code==='ENOENT')return{};throw e;}));enrichBqProducts(snapshot,index,visual,reviews,selections);const report=validateBqRelease(snapshot,index,visual,{strictReview});snapshot.analysisDerivation={sourceRevision,sourceObservedAt,derivedAt:new Date().toISOString(),method:'committed-exact-SKU-facts-and-image-hash-bound-reviews',reviewAcceptance:strictReview?'whole-catalogue-approved':'per-product-approval-required',sourceRequests:0,firecrawlCredits:0};if(snapshot.observedAt!==sourceObservedAt)throw Error('Source-free analysis changed source freshness');await writeBqCatalogue(snapshot,{root:outputRoot});return{...report,sourceObservedAt,sourceRequests:0,firecrawlCredits:0};}
+import fs from 'node:fs/promises';
+import {gunzipSync} from 'node:zlib';
+import {applyBqReviewedAmendments} from './bq-reviewed-amendments.mjs';
+import {readBqSnapshot,writeBqCatalogue} from './bq-catalogue.mjs';
+import {enrichBqProducts} from './bq-appearance.mjs';
+import {bqPendingReviewReasons,validateBqRelease} from './bq-release.mjs';
 
-// Internal native recovery needs the unchanged source photographs in order to
-// resolve an individual pending review. It cannot approve or publish that SKU.
-// Report candidates still pass reportProductEvidence one by one afterwards.
-export const publishBqCommittedEvidence=({sourceRoot='web',outputRoot='public'}={})=>deriveBqCommittedEvidence({sourceRoot,outputRoot,strictReview:true});
+async function deriveBqCommittedEvidence({sourceRoot,outputRoot,publicCatalogue}){
+ const read=(name,packed=false)=>fs.readFile(sourceRoot+'/bq/'+name)
+  .then(bytes=>JSON.parse(packed?gunzipSync(bytes):bytes.toString('utf8')));
+ const optional=(name,packed,fallback)=>read(name,packed).catch(error=>{
+  if(error.code!=='ENOENT')throw error;
+  return fallback;
+ });
+ const snapshot=await readBqSnapshot({root:sourceRoot});
+ const sourceRevision=snapshot.revision,sourceObservedAt=snapshot.observedAt;
+ const [index,visual,reviews,selections,attempt]=await Promise.all([
+  read('image-index.json.gz',true),read('visual-cache.json.gz',true),
+  read('reviews.json'),read('preview-selections.json'),optional('collection-status.json',false,null)
+ ]);
+ if(attempt)snapshot.currentCollectionAttempt={
+  complete:attempt.complete,checkedAt:attempt.checkedAt||attempt.observedAt,
+  error:attempt.error||null,firecrawlCredits:attempt.firecrawlCredits||0
+ };
+ for(const [name,packed]of [
+  ['review-amendments.json',false],['review-amendments-supplement.json.gz',true],['review-amendments-20261122.json',false]
+ ]){
+  applyBqReviewedAmendments(snapshot.products,{index,visual,reviews,selections},await optional(name,packed,{}));
+ }
+ enrichBqProducts(snapshot,index,visual,reviews,selections);
+ const report=validateBqRelease(snapshot,index,visual,{strictReview:false});
+
+ // Publish reviewed products independently. Keep pending rows and their
+ // exact evidence in the detail shards for audit, outside the product lists.
+ if(publicCatalogue){
+  snapshot.publicationReviewPending=[];
+  for(const product of snapshot.products){
+   const reasons=bqPendingReviewReasons(product,index);
+   if(!reasons.length)continue;
+   snapshot.publicationReviewPending.push({
+    sku:product.sku,sourceUrl:product.sourceUrl,candidateDepartment:product.department,reasons
+   });
+   product.department=null;
+   product.departmentIds=[];
+  }
+  validateBqRelease(snapshot,index,visual);
+ }
+ snapshot.analysisDerivation={
+  sourceRevision,sourceObservedAt,derivedAt:new Date().toISOString(),
+  method:'committed-exact-SKU-facts-and-image-hash-bound-reviews',
+  reviewAcceptance:publicCatalogue?'reviewed-products-only':'per-product-approval-required',
+  sourceRequests:0,firecrawlCredits:0
+ };
+ if(snapshot.observedAt!==sourceObservedAt)throw Error('Source-free analysis changed source freshness');
+ await writeBqCatalogue(snapshot,{root:outputRoot});
+ return {...report,sourceObservedAt,publicationReviewPending:snapshot.publicationReviewPending?.length||0,
+  sourceRequests:0,firecrawlCredits:0};
+}
+
+export const publishBqCommittedEvidence=({sourceRoot='web',outputRoot='public'}={})=>
+ deriveBqCommittedEvidence({sourceRoot,outputRoot,publicCatalogue:true});
+
 export async function prepareBqInternalEvidence({sourceRoot='web',purpose}={}){
  const outputRoot=purpose==='native-recovery'?'runtime/native-recovery-evidence':purpose==='report-candidates'?'runtime/digest-evidence':null;
  if(!outputRoot)throw Error('Explicit internal B&Q evidence purpose required');
- return deriveBqCommittedEvidence({sourceRoot,outputRoot,strictReview:false});
+ return deriveBqCommittedEvidence({sourceRoot,outputRoot,publicCatalogue:false});
 }

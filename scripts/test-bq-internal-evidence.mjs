@@ -16,8 +16,20 @@ try{
  for(const[name,value]of[['image-index.json.gz',index],['visual-cache.json.gz',visual]])await fs.writeFile('web/bq/'+name,gzipSync(JSON.stringify(value)));
  for(const[name,value]of[['reviews.json',{}],['preview-selections.json',{}]])await fs.writeFile('web/bq/'+name,JSON.stringify(value));
  const before=await fs.readFile('web/bq/catalogue.json','utf8');
- await assert.rejects(publishBqCommittedEvidence(),/source\/photo review pending/);
- await assert.rejects(publishBqCommittedEvidence({strictReview:false}),/source\/photo review pending/,'Public publication cannot bypass the whole-catalogue review');
+ const publicResult=await publishBqCommittedEvidence({strictReview:false});
+ assert.equal(publicResult.publicationReviewPending,1);
+ assert.equal(publicResult.sourceRequests,0);
+ const published=await readBqSnapshot({root:'public'});
+ assert.equal(published.products[0].sku,p.sku);
+ assert.equal(published.products[0].department,null);
+ assert.equal(published.products[0].classificationEvidence.requiresReview,true);
+ const department=JSON.parse(await fs.readFile('public/bq/departments/bq-baubles.json'));
+ assert.equal(department.products.length,0,'The pending SKU cannot appear as an approved category card');
+ const publicStatus=JSON.parse(await fs.readFile('public/bq/status.json'));
+ assert.equal(publicStatus.evidencePending,1);
+ assert.deepEqual(publicStatus.publicationReviewPending,[{
+  sku:p.sku,sourceUrl:p.sourceUrl,candidateDepartment:'bq-baubles',reasons:['category']
+ }]);
  for(const[purpose,root]of[['native-recovery','runtime/native-recovery-evidence'],['report-candidates','runtime/digest-evidence']]){
   const result=await prepareBqInternalEvidence({purpose}),derived=await readBqSnapshot({root}),current=derived.products[0];
   assert.equal(result.firecrawlCredits,0);assert.equal(result.sourceRequests,0);assert.equal(derived.observedAt,source.observedAt);assert.equal(current.classificationEvidence.requiresReview,true);assert.equal(derived.analysisDerivation.reviewAcceptance,'per-product-approval-required');
@@ -27,5 +39,6 @@ try{
  await assert.rejects(prepareBqInternalEvidence({purpose:'public'}),/Explicit internal/);await assert.rejects(prepareBqInternalEvidence({purpose:'constructor'}),/Explicit internal/);
  index[key].sha256='a'.repeat(64);await fs.writeFile('web/bq/image-index.json.gz',gzipSync(JSON.stringify(index)));
  await assert.rejects(prepareBqInternalEvidence({purpose:'native-recovery'}),/incomplete|proof mismatch|real source previews required/,'Unbound image bytes cannot be admitted even for an internal recovery job');
+ await assert.rejects(publishBqCommittedEvidence(),/incomplete|proof mismatch|real source previews required/);
  console.log('B&Q internal source recovery preserves pending review, per-product PDF rejection, public release guards and exact image identity');
 }finally{process.chdir(cwd);await fs.rm(tmp,{recursive:true,force:true});}
