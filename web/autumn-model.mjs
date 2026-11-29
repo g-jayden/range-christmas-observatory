@@ -13,7 +13,7 @@ export const AUTUMN_DEPARTMENTS=[
 ];
 export const isAutumnScope=id=>AUTUMN_DEPARTMENTS.some(d=>d.id===id);
 
-const autumnSource=/\b(?:autumn(?:al)?|fall (?:leaves|foliage|decoration|wreath|garland)|harvest (?:wreath|garland|decoration))\b/i;
+export const autumnSource=/\b(?:autumn(?:al)?|fall (?:leaves|foliage|decoration|wreath|garland)|harvest (?:wreath|garland|decoration))\b/i;
 const plantHead=/\b(?:maple|leaves|leaf|foliage|floral|flower|eucalyptus|branch|fern|pampas|peony|berry|ivy|botanical)\b/i;
 const otherProduct=/\b(?:scented|potpourri|wax melts?|mugs?|bowls?|trays?|jugs?|doorstops?|doormats?|gonks?|gnomes?|costume figures?|tea towels?|serviettes?|pillow|cushions?|blankets?|duvets?|costumes?|tablecloths?|soy wax|storage jars?|(?:candle|tea light) holders?|toilet|plush toys?)\b/i;
 
@@ -34,13 +34,28 @@ export function autumnDepartment(product){
  return null;
 }
 
+// Season hints from the image alone can mistake a brown stem, a room
+// background, or a spring rose for autumn leaves. Require offer-specific
+// text support outside the seasonal catalogue, and retain inspected spring
+// assignments where an independent editorial autumn placement conflicts.
+export function autumnTextSupportsPalette(product){
+ const name=String(product.variantName||product.name||'');
+ const colour=product.detailsReady&&product.detailEvidence?.verifiedProductSection&&String(product.detailEvidence?.selectedSku)===String(product.sku)?String(product.sourceColour||''):'';
+ const offer=name+' '+colour;
+ if(/\b(?:wedding|wisteria|cherry blossom|cherry tree|dried-look orchid|winter branch|frosted cypress|glitter)\b/i.test(name))return false;
+ const warm=/(?:\b(?:burnt orange|rust|copper|amber|burgundy|maroon|ochre|taupe|tan|rodeo dust|dusty orange|brown|deep red|dark red)\b)/i;
+ if(warm.test(offer)&&/\b(?:pampas|dried|foliage|leaves|maple|berry|berries|physalis|eucalyptus|hydrangea|dahlia|carnation|autumn|smokebush|grass|xanthium|marigold|gerbera|fern)\b/i.test(name))return true;
+ return /\b(?:orange|burgundy|red|yellow)\b/i.test(offer)&&/\b(?:maple|acer|physalis|pomegranate|chinese lantern|grape ivy|berry spray|amber foliage)\b/i.test(name);
+}
+
 const wrongFrame=new Set(['logo','diagram','packaging','banner','watermark-only']);
 export function autumnPhotoDecision(product,visual,{officialAutumn=false}={}){
  const department=autumnDepartment(product);
  const title=String(product.variantName||product.name||'');
- if(!department||unrelatedProductPhoto(product)||/\b(?:christmas|easter|valentine|springtime|spring collection)\b/i.test(title))return {state:'exclude'};
+ if(!department||unrelatedProductPhoto(product)||/\b(?:christmas|xmas|frosted cypress|winter branch|easter|valentine|springtime|spring collection)\b/i.test(title))return {state:'exclude'};
  const explicit=autumnSource.test(title),trend=springTrendEvidence(visual);
- const seasonal=explicit||officialAutumn||department==='autumn-pumpkin'||trend?.season==='autumn';
+ if(product.springAudit?.disposition==='include'&&!explicit)return {state:'exclude',reason:'current-reviewed-spring-sku'};
+ const seasonal=explicit||officialAutumn||department==='autumn-pumpkin'||trend?.season==='autumn'&&autumnTextSupportsPalette(product);
  if(!seasonal)return {state:'exclude'};
  const hash=product.originalImageEvidence?.sha256;
  if(!hash||hash!==visual?.imageHash||[...(product.previewAudit?.issues||[]),...(product.previewImage?.issues||[])].some(x=>wrongFrame.has(x)))return {state:'review',department,reason:'exact-product-photo-needs-review'};

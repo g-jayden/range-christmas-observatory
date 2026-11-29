@@ -58,6 +58,11 @@ jobs:
           node --input-type=module -e "import {publishCollectionCheckpoint} from './server/collection-checkpoints.mjs'; await publishCollectionCheckpoint({stage:'autumn-reservation'});"
       - run: node server/update-autumn.mjs
         if: ${{ !inputs.syncOnly }}
+      - name: Reconcile saved autumn forms against the separately verified spring list
+        if: ${{ inputs.syncOnly }}
+        run: |
+          node server/reclassify-autumn.mjs
+          node --input-type=module -e "import {publishCollectionCheckpoint} from './server/collection-checkpoints.mjs'; await publishCollectionCheckpoint({stage:'autumn-source-free-reclassification'});"
       - name: Synchronise the committed inventory into the existing daily digest
         run: |
           node scripts/sync-autumn-service.mjs

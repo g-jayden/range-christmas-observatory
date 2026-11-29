@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {AUTUMN_DEPARTMENTS,autumnDepartment,autumnPhotoDecision} from '../web/autumn-model.mjs';
+import {AUTUMN_DEPARTMENTS,autumnDepartment,autumnPhotoDecision,autumnTextSupportsPalette} from '../web/autumn-model.mjs';
 import {springTrendEvidence} from '../web/spring-photo-policy.mjs';
 import {hasExactProductDetail} from '../web/sku-source-policy.mjs';
 import {atomicJson,collectStableCategory} from './sync.mjs';
@@ -44,6 +44,8 @@ export async function updateAutumn(){
   previousPhotos=await read('autumn/native-index.json',{entries:{}});
  const visualFor=hash=>cache.entries[hash]||priorVisual.entries?.[hash];
  const reusable=new Map([...(spring.products||[]),...(previous.products||[])].map(p=>[String(p.sku),p]));
+ const springReviewed=await read('spring/candidate-catalogue.json',{});
+ const springSkus=new Set((springReviewed.products||[]).map(p=>String(p.sku)));
  await fs.mkdir('web/autumn',{recursive:true});
  const observedAt=new Date().toISOString(),history={...previous.history};
  const policy={...await loadPolicy(),repairImagesOnly:true,preferNativePreviewAssets:true,
@@ -66,7 +68,7 @@ export async function updateAutumn(){
   }
   if(spring.source?.complete)for(const row of spring.products){
    const text=row.variantName||row.name,id=String(row.sku),visual=visualFor(row.originalImageEvidence?.sha256);
-   if(rows.has(id)||!autumnDepartment(row)||!explicit.test(text)&&!(botanical.test(text)&&springTrendEvidence(visual)?.season==='autumn'))continue;
+   if(rows.has(id)||!autumnDepartment(row)||!explicit.test(text)&&!(botanical.test(text)&&springTrendEvidence(visual)?.season==='autumn'&&autumnTextSupportsPalette(row)&&row.springAudit?.disposition!=='include'))continue;
    const rawImage=row.listingVariantImageUrl||row.variantImageUrl;
    rows.set(id,{row:{...row,variantImageUrl:rawImage},officialAutumn:false,observedAt:spring.observedAt});
   }
@@ -93,6 +95,7 @@ export async function updateAutumn(){
     }
    }
    product.department=dept;
+   if(springSkus.has(sku))product.springAudit={disposition:'include'};
    const gallery=(product.originalImages||[]).filter(g=>exactNativeGalleryMember(product,g)&&nativeValid(g)).map(g=>({...g,selectedSku:sku}));
    const listing={url:product.listingVariantImageUrl,selectedSku:sku,variantId:String(product.variantId),method:'exact-official-listing-variant'};
    const selected=gallery.find(g=>g.url===product.originalImageEvidence?.sourceUrl)||gallery.find(g=>g.thumbnail===listing.url)||gallery[0];

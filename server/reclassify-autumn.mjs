@@ -1,0 +1,33 @@
+import fs from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {AUTUMN_DEPARTMENTS,autumnDepartment,autumnSource,autumnTextSupportsPalette} from '../web/autumn-model.mjs';
+import {atomicJson} from './sync.mjs';
+
+const read=name=>fs.readFile('web/'+name+'.json','utf8').then(JSON.parse);
+const [catalogue,status,review,spring]=await Promise.all(['autumn/catalogue','autumn/status','autumn/review','spring/candidate-catalogue'].map(read));
+if(catalogue.revision!==status.revision||catalogue.observedAt!==review.observedAt)throw Error('Cannot reclassify a mixed catalogue revision');
+const springSkus=new Set(spring.products.map(p=>String(p.sku))),excluded=[];
+function revisedDepartment(p){
+ const department=autumnDepartment(p),title=String(p.variantName||p.name||'');
+ if(!department||/\b(?:winter branch|frosted cypress|mushroom ornaments?)\b/i.test(title))return null;
+ if(springSkus.has(String(p.sku))&&!autumnSource.test(title))return null;
+ if(p.autumnEvidence?.seasonEvidence==='photographed-autumn-palette'&&!autumnTextSupportsPalette(p))return null;
+ return department;
+}
+const products=[];
+for(const p of catalogue.products){
+ const department=revisedDepartment(p);
+ if(!department){excluded.push({sku:p.sku,reason:springSkus.has(String(p.sku))?'already-reviewed-in-spring':'title-and-source-do-not-corroborate-autumn-season-or-form'});continue;}
+ const {springAudit,...product}=p;
+ products.push({...product,department,departmentIds:[department],autumnEvidence:{...p.autumnEvidence,department}});
+}
+const pending=review.pending.filter(p=>revisedDepartment({...p,variantName:p.name}));
+const identical=products.length===catalogue.products.length&&pending.length===review.pending.length&&products.every((p,i)=>p.department===catalogue.products[i].department);
+if(identical){console.log(JSON.stringify({phase:'saved-autumn-classification-already-current',products:products.length,reviewPending:pending.length,firecrawlCredits:0}));process.exit(0);}
+if(!products.length)throw Error('No exact product survived saved autumn reconciliation');
+const revision=createHash('sha256').update(JSON.stringify(products)).digest('hex'),counts={revision,reviewPending:pending.length,
+ totals:Object.fromEntries(AUTUMN_DEPARTMENTS.map(d=>[d.id,products.filter(p=>p.department===d.id).length]))};
+await atomicJson('web/autumn/catalogue.json',{...catalogue,...counts,products});
+await atomicJson('web/autumn/status.json',{...status,...counts,products:products.length,seasonalReclassification:{retained:products.length,excluded:excluded.length,sourceRequests:0,firecrawlCredits:0}});
+await atomicJson('web/autumn/review.json',{...review,pending,seasonalExcluded:[...review.seasonalExcluded||[],...excluded]});
+console.log(JSON.stringify({phase:'reconcile-committed-autumn-and-spring',...counts,products:products.length,excluded:excluded.length,sourceRequests:0,firecrawlCredits:0}));
