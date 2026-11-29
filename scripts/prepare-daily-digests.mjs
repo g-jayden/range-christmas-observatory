@@ -1,3 +1,6 @@
+import {execFileSync} from 'node:child_process';
+import {proveDigestCatalogueAbsence} from '../server/digest-inventory-evidence.mjs';
+import {nextReviewMatches} from '../server/nx-image-freshness.mjs';
 import {productNames,PDF_LAYOUT_VERSION} from '../web/product-names.mjs';
 import {applySavedRetailerReview} from '../server/saved-retailer-reviews.mjs';
 import {nativeSourceUrl} from '../web/product-facts.mjs';
@@ -27,6 +30,14 @@ async function exactProduct(candidate){
  }
  if(!p)throw Error('Current exact product absent: '+id+':'+candidate.sku);
  if(id==='asda'||id==='du')applySavedRetailerReview(p,(await json(id+'/reviews.json'))[p.sku],id);
+ if(id==='nx'){
+  const review=(await json('nx/review-amendments-20261123.json').catch(e=>{if(e.code==='ENOENT')return{};throw e;}))[p.sku];
+  const sourceFingerprint=createHash('sha256').update(JSON.stringify([p.baseName,p.sourceDescription,p.specifications])).digest('hex');
+  if(review?.department===p.department&&!review.exclude&&nextReviewMatches(review,sourceFingerprint,p.imageCacheEvidence?.sha256)){
+   p.classificationEvidence={...p.classificationEvidence,requiresReview:false,savedImageReview:review};
+   if(review.colors)p.colorValues=review.colors;
+  }
+ }
  const acceptance=reportProductEvidence(p,candidate,source,{retailerId:id});if(!acceptance.accepted)throw Error('Exact-SKU evidence '+id+':'+candidate.sku+'; '+acceptance.reasons.join(', '));
  p=reportFieldProduct(p,acceptance);
  if(id==='the-range')for(const name of ['new-original-recovery.json','range-native-index.json'])applyRangeNativeIndex([p],await json(name).catch(e=>{if(e.code==='ENOENT')return {entries:{}};throw e;}));
@@ -44,7 +55,28 @@ if(process.env.DIGEST_REPAIR_COMBINED==='true'){
  for(const dep of ['du-tree','du-wreath'])for(const p of d.products.filter(p=>p.department===dep&&p.inStock&&p.detailsReady&&p.originalCachedImageUrl&&!p.classificationEvidence?.requiresReview).slice(0,dep==='du-tree'?9:1))selected.push(await exactProduct(p));
  if(selected.length<2)throw Error('Real verified owner test products unavailable');
  plan=await control('/internal/digest-owner-test',{products:selected,requestId:'owner-pdf-'+(process.env.GITHUB_RUN_ID||'local')+'-'+(process.env.GITHUB_RUN_ATTEMPT||'1')});
-}else plan=await control('/internal/digest-plan',{});
+}else {
+ plan=await control('/internal/digest-plan',{});
+ let reconciled=0;
+ if(process.env.GITHUB_ACTIONS==='true'&&process.env.GITHUB_REPOSITORY==='g-jayden/range-christmas-observatory'){
+  const revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+  for(const group of plan.plans){
+   const absent=[];
+   for(const product of group.products){
+    const proof=await proveDigestCatalogueAbsence(product,{read:json,day:group.day}).catch(error=>{
+     if(error.code==='ENOENT')return null;
+     throw error;
+    });
+    if(proof)absent.push(proof);
+   }
+   if(absent.length){
+    const result=await control('/internal/digest-reconcile-inventory',{planId:group.id,fingerprint:group.fingerprint,revision,absent});
+    reconciled+=result.reconciled;
+   }
+  }
+ }
+ if(reconciled){console.log(JSON.stringify({phase:'Reconcile official current inventory before daily PDF',reconciled,firecrawlCredits:0}));plan=await control('/internal/digest-plan',{});}
+}
 if(plan.waiting.length)console.log('::warning::The complete daily PDF is waiting for all subscribed sources: '+[...new Set(plan.waiting.flatMap(w=>w.retailers.map(r=>r.retailerId)))].join(', ')+'; no retailer subset will be sent.');
 for(const originalGroup of plan.plans){
  try{

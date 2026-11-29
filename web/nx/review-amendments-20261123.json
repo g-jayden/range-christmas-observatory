@@ -882,5 +882,20 @@
     "reviewedAt": "2026-11-22T16:50:46.209Z",
     "method": "human-review-of-SHA-verified-original-gallery-plus-official-exact-SKU-title-description-and-specifications",
     "reason": "已查看原图并结合商品本体和官网描述核对分类与主要本体色；灯光、背景、包装与细小挂绳不作为本体颜色 · Original image, physical product and exact official description reviewed; lighting, backdrop, packaging and small ties excluded from body colours."
+  },
+  "AL1721-01": {
+    "imageHash": "c12c94515b2a352e997595ee86bf67f79d3b1dc831ed2875b92466c579f98421",
+    "sourceFingerprint": "78b64ea675ff1794ca757b5bb3feb675b10667e18b6b893e481624930c702b7a",
+    "department": "nx-ornaments",
+    "departmentIds": [
+      "nx-ornaments"
+    ],
+    "colors": [
+      "褐色",
+      "绿色"
+    ],
+    "reviewedAt": "2026-11-29T10:20:17.604Z",
+    "method": "human-exact-product-and-verified-whole-original",
+    "reason": "The native image shows a freestanding lit wooden village and trees on a flat base. The circular jute frame is an integral part of the village scene, not a separate hanging wreath."
   }
 }

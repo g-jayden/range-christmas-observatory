@@ -2,7 +2,7 @@ import{syncSpring,dispatchSpringDue}from'./spring-sync.mjs';
 import{dispatchApprovedNativeRecovery}from'./approved-native-recovery.mjs';
 import {dispatchDigestDue} from './digest-clock.mjs';
 import {AR_DEPARTMENTS} from '../web/ar-model.mjs';
-import {dailyDigestPlans,deliverDailyDigest,dailyDigestOwnerTest,dailyDigestOwnerCorrection,dailyDigestReadySubset} from './daily-digest.mjs';
+import {dailyDigestPlans,deliverDailyDigest,dailyDigestOwnerTest,dailyDigestOwnerCorrection,dailyDigestReadySubset,reconcileDigestInventory} from './daily-digest.mjs';
 import{publicImage}from'./public-image.mjs';
 import{markRetailerPublished,recordRetailerScan}from'./retailer-published.mjs';
 import{pagesLease}from'./pages-lease.mjs';
@@ -202,6 +202,7 @@ export class Control{
   if(route.startsWith('/internal/')){
    checkAuth(req,this.env.CONTROL_TOKEN);
    if(route==='/internal/digest-plan'&&req.method==='POST')return response(await dailyDigestPlans(this.db,{prepareAhead:true}));
+   if(route==='/internal/digest-reconcile-inventory'&&req.method==='POST')return response(await reconcileDigestInventory(this.db,await req.json()));
    if(route==='/internal/digest-subset'&&req.method==='POST')return response(await dailyDigestReadySubset(this.db,await req.json()));
    if(route==='/internal/digest-owner-test'&&req.method==='POST'){const b=await req.json();return response(await dailyDigestOwnerTest(this.db,{ownerId:this.env.OWNER_SUBSCRIPTION_ID||this.env.ASDA_OWNER_SUBSCRIPTION_ID,products:b.products,requestId:b.requestId}));}
    if(route==='/internal/digest-owner-correction'&&req.method==='POST'){const b=await req.json();return response(await dailyDigestOwnerCorrection(this.db,{...b,ownerId:this.env.OWNER_SUBSCRIPTION_ID||this.env.ASDA_OWNER_SUBSCRIPTION_ID}));}

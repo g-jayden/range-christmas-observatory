@@ -548,5 +548,15 @@
     "reviewedAt": "2026-11-25T00:12:18.544Z",
     "reviewArtifact": "asda-exact-060193490-native-gallery-20261125",
     "reason": "Viewed both official exact-SKU frames and checked the title and selected product data. The supplied object is a natural-brown rattan tree-base skirt with a white scalloped edge; the large green Christmas tree is a display prop. Select the first image because the entire supplied skirt is visible. Retain official £15 price, Rattan material and absence of measured dimensions; never infer a tree size or transfer tree colour to the skirt."
+  },
+  "060192445": {
+    "imageHash": "6fe3aef14dfe949d8cd7a245103f5fd051aa08e2db94a88bb2b839672aeff244",
+    "sourceFingerprint": "18faf63ea6ea1d06f05ada4e6edaeeb90855921d53450929ba3aad72560feba0",
+    "department": "asda-lights",
+    "colors": [
+      "白色"
+    ],
+    "reviewedAt": "2026-11-29T10:20:17.604Z",
+    "note": "三件带电池的悬挂星灯。官网称节庆照明，原图显示三盏星形灯为商品本体；户外是使用环境。 · Exact set of three battery-powered star-shaped fixtures. Outdoor is their use location. The official source identifies the offered item as festive lighting."
   }
 }

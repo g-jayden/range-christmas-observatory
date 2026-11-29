@@ -15,6 +15,57 @@ export async function migrateDailyDigestReceipts(db,day){
  const grouped=new Map();for(const[key,r]of await db.list({prefix:'digest-batch-sent/'})){if(!Number.isFinite(Date.parse(r.acceptedAt))||dayAt(Date.parse(r.acceptedAt))!==day)continue;const p=await db.get('digest-plan/'+key.slice('digest-batch-sent/'.length));if(!p||p.test||p.day!==day||!p.recipient)continue;const keyFor=sentFor(day,p.recipient),rows=grouped.get(keyFor)||[];rows.push(r);grouped.set(keyFor,rows);}
  await db.transaction(async tx=>{for(const[key,rows]of grouped)if(!await tx.get(key)){rows.sort((a,b)=>Date.parse(a.acceptedAt)-Date.parse(b.acceptedAt));await tx.put(key,{...rows[0],migratedFromBatchReceipts:true,legacyBatches:rows.length});}await tx.put(marker,{day,checked:true});});
 }
+
+function digestIdentity(product){
+ return JSON.stringify([product.retailerId||'the-range',String(product.sku),product.sourceUrl,
+  product.firstDetectedAt||product.detectedAt||product.firstNewObservedAt]);
+}
+
+const digestMonitorKey=product=>independentRetailer(product)?product.retailerId+'-monitor':'monitor';
+const monitorObservation=(monitor,key)=>key==='monitor'?monitor?.lastDiscoverySuccess:monitor?.observedAt;
+async function currentDigestProducts(db,day){
+ const products=new Map([...(await db.list({prefix:'event/'})),...(await db.list({prefix:'pending/'}))]
+  .map(([,product])=>[retailerStorageSku(product),product]));
+ const absent=await db.list({prefix:'digest-source-absent/'+day+'/'});
+ for(const [key,product]of products){
+  const proof=absent.get('digest-source-absent/'+day+'/'+key);
+  if(proof?.identity!==digestIdentity(product))continue;
+  const sourceKey=digestMonitorKey(product),current=await db.get(sourceKey);
+  if(monitorObservation(current,sourceKey)===proof.monitorObservation)products.delete(key);
+ }
+ return products;
+}
+
+export async function reconcileDigestInventory(db,{planId,fingerprint,revision,absent,now=Date.now()}={}){
+ const date=dayAt(now),start=Date.parse(date+'T06:00:00+08:00');
+ if(!/^[a-f0-9]{40}$/.test(revision||'')||!Array.isArray(absent)||!absent.length||
+  absent.length>100||new Set(absent.map(row=>row.key)).size!==absent.length)throw Error('Invalid digest inventory reconciliation');
+ let changed=0;
+ await db.transaction(async tx=>{
+  const plan=await tx.get('digest-plan/'+planId);
+  if(!plan||plan.day!==date||plan.test||plan.correction||fingerprint!==plan.fingerprint||
+   await tx.get(sentFor(date,plan.recipient))||await tx.get('digest-intent/'+date+'/'+plan.recipient))
+   throw Error('The exact undelivered current digest plan is required');
+  const candidates=new Map(plan.products.map(product=>[product.digestProductKey,product]));
+  for(const row of absent){
+   const product=candidates.get(row.key);
+   const observed=Date.parse(row.observedAt),detected=Date.parse(product?.firstDetectedAt||product?.detectedAt||product?.firstNewObservedAt);
+   if(!product||row.sourceUrl!==product.sourceUrl||!Number.isFinite(observed)||observed<start||
+    observed>now||!Number.isFinite(detected)||observed<=detected||row.proof!=='complete-official-inventory')
+     throw Error('Missing definitive newer absence proof for '+row.key);
+   const sourceKey=digestMonitorKey(product),current=await tx.get(sourceKey);
+   const currentAt=monitorObservation(current,sourceKey);
+   if(!Number.isFinite(Date.parse(currentAt))||observed>Date.parse(currentAt)||Date.parse(currentAt)>now||
+     sourceKey!=='monitor'&&current.collectionComplete!==true)throw Error('Current source timestamp no longer matches the inventory proof');
+   await tx.put('digest-source-absent/'+date+'/'+row.key,{
+    identity:digestIdentity(product),observedAt:row.observedAt,monitorObservation:currentAt,revision,proof:row.proof
+   });
+   changed++;
+  }
+ });
+ return {reconciled:changed,firecrawlCredits:0,mailSent:false};
+}
+
 const eligible=(sub,p)=>!p.unavailableSince&&(!p.taxonomyAudit||p.taxonomyAudit.disposition==='include')&&sub.scopes.some(s=>!independentRetailer(p)&&s===p.kind||(p.departmentIds||[p.department]).includes(s))&&Date.parse(sub.confirmedAt)<=Date.parse(p.firstDetectedAt||p.detectedAt||p.firstNewObservedAt);
 export async function digestSourceBarrier(db,scopes,now=Date.now()){
  const day=dayAt(now),start=Date.parse(day+'T06:00:00+08:00'),waiting=[];
@@ -28,7 +79,7 @@ export async function digestSourceBarrier(db,scopes,now=Date.now()){
 export async function dailyDigestPlans(db,{now=Date.now(),maxPlans=10,prepareAhead=false}={}){
  const day=dayAt(now),plans=[],waiting=[],nextReportKeys=new Set(),hour=new Date(now+28800000).getUTCHours();let completedRecipients=0;if(hour<(prepareAhead?6:7))return{plans,waiting,day,notDue:true};
  await migrateDailyDigestReceipts(db,day);
- const events=await db.list({prefix:'event/'}),pending=await db.list({prefix:'pending/'}),subs=await db.list({prefix:'sub/'}),products=new Map([...events,...pending].map(([,p])=>[retailerStorageSku(p),p]));
+ const [subs,products]=await Promise.all([db.list({prefix:'sub/'}),currentDigestProducts(db,day)]);
  for(const[key,sub]of subs){if(!sub.confirmedAt)continue;
   const rows=[];for(const[k,p]of products)if(eligible(sub,p)&&!await db.get('delivered/'+k+'/'+key.slice(4)))rows.push({...p,digestProductKey:k});
   if(await db.get(sentFor(day,key.slice(4)))){completedRecipients++;for(const p of rows)nextReportKeys.add(p.digestProductKey);continue;}
@@ -84,7 +135,7 @@ export async function deliverDailyDigest(db,{body,send,origin,fetcher=fetch,now=
  if(!plan.test){if(plan.day!==dayAt(now)||plan.contract!==DAILY_DIGEST_CONTRACT||plan.parentId||plan.deferredProducts||plan.waitingRetailers?.length)throw Error('Only a complete current single daily report can be delivered');}
  if(!plan.test&&!plan.correction){const delivered=await Promise.all(plan.products.map(p=>db.get('delivered/'+p.digestProductKey+'/'+plan.recipient)));if(delivered.every(Boolean))return{accepted:true,alreadySent:true,products:plan.products.length};if(delivered.some(Boolean))throw Error('Some products were already delivered; rebuild a complete daily PDF');}
  const sub=await db.get('sub/'+plan.recipient);if(!sub?.confirmedAt||!plan.test&&plan.products.some(p=>!eligible(sub,p)))throw Error('Subscription changed before PDF delivery');
- if(!plan.test&&!plan.correction){if(!(await digestSourceBarrier(db,sub.scopes,now)).ready)throw Error('The whole daily report is waiting for every subscribed retailer source');if(!await db.get('digest-intent/'+plan.day+'/'+plan.recipient)){const candidates=new Map([...(await db.list({prefix:'event/'})),...(await db.list({prefix:'pending/'}))].map(([,p])=>[retailerStorageSku(p),p])),expected=[];for(const[k,p]of candidates)if(eligible(sub,p)&&!await db.get('delivered/'+k+'/'+plan.recipient))expected.push({...p,digestProductKey:k});if(await productFingerprint(expected)!==plan.fingerprint)throw Error('The daily product queue changed; rebuild the whole single PDF before sending');}}
+ if(!plan.test&&!plan.correction){if(!(await digestSourceBarrier(db,sub.scopes,now)).ready)throw Error('The whole daily report is waiting for every subscribed retailer source');if(!await db.get('digest-intent/'+plan.day+'/'+plan.recipient)){const candidates=await currentDigestProducts(db,plan.day),expected=[];for(const[k,p]of candidates)if(eligible(sub,p)&&!await db.get('delivered/'+k+'/'+plan.recipient))expected.push({...p,digestProductKey:k});if(await productFingerprint(expected)!==plan.fingerprint)throw Error('The daily product queue changed; rebuild the whole single PDF before sending');}}
  const root='https://raw.githubusercontent.com/g-jayden/range-christmas-observatory/'+revision+'/web/reports/'+id+'/',r=await fetcher(root+'manifest.json',{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('Pinned daily PDF manifest HTTP '+r.status);
  const m=await r.json();validateDigestManifest(plan,m);
  if(plan.correction&&(m.correction!==true||JSON.stringify([...(m.originalReports||[])].sort())!==JSON.stringify(plan.parents)))throw Error('Consolidated correction must cover the original delivered report manifests');
