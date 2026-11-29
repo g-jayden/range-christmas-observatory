@@ -1,8 +1,9 @@
 {
-  "requestId": "owner-recovery-20261129-autumn-final-exact-originals",
-  "requestedAt": "2026-11-29T14:56:03.239Z",
+  "requestId": "owner-recovery-20261129-seasonal-production-verification",
+  "requestedAt": "2026-11-29T15:05:52.548Z",
   "authorization": "owner-standing-complete-unfinished-collection",
   "targets": [
-    "autumn-sync-saved"
+    "autumn-sync-saved",
+    "spring-classify"
   ]
 }
