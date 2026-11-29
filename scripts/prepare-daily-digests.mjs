@@ -19,6 +19,7 @@ async function json(relative,root='web'){const key=root+'/'+relative;if(!cache.h
 async function exactProduct(candidate){
  const id=productRetailer(candidate),dep=candidate.taxonomyAudit?.primary||candidate.department||candidate.kind;let source,p;
  if(id==='the-range'&&candidate.collectionId==='spring'){source=await json('spring/candidate-catalogue.json').catch(e=>{if(e.code==='ENOENT')return json('spring/catalogue.json');throw e;});p=source.products.find(p=>String(p.sku)===String(candidate.sku));}
+ else if(id==='the-range'&&candidate.collectionId==='autumn'){source=await json('autumn/catalogue.json');p=source.products.find(p=>String(p.sku)===String(candidate.sku));}
  else if(id==='the-range'){p=rangeBySku.get(String(candidate.sku));source=range;}
  else{
   let root='web';

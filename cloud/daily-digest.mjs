@@ -1,4 +1,6 @@
 import{COMMITTED_RETAILERS,hasCommittedRetailerSource}from'./retailer-published.mjs';
+import {isAutumnScope} from '../web/autumn-model.mjs';
+import {unrelatedProductPhoto} from '../web/sku-source-policy.mjs';
 import{isSpringScope}from'../web/spring-model.mjs';
 import{SPRING_MONITOR_CONTRACT}from'../web/spring-monitor-contract.mjs';
 import {retailerStorageSku,retailerForScope,retailerName,independentRetailer} from '../web/retailers.mjs';
@@ -21,7 +23,7 @@ function digestIdentity(product){
   product.firstDetectedAt||product.detectedAt||product.firstNewObservedAt]);
 }
 
-const digestMonitorKey=product=>independentRetailer(product)?product.retailerId+'-monitor':'monitor';
+const digestMonitorKey=product=>product.collectionId==='autumn'?'autumn-monitor':independentRetailer(product)?product.retailerId+'-monitor':'monitor';
 const monitorObservation=(monitor,key)=>key==='monitor'?monitor?.lastDiscoverySuccess:monitor?.observedAt;
 async function currentDigestProducts(db,day){
  const products=new Map([...(await db.list({prefix:'event/'})),...(await db.list({prefix:'pending/'}))]
@@ -66,11 +68,11 @@ export async function reconcileDigestInventory(db,{planId,fingerprint,revision,a
  return {reconciled:changed,firecrawlCredits:0,mailSent:false};
 }
 
-const eligible=(sub,p)=>!p.unavailableSince&&(!p.taxonomyAudit||p.taxonomyAudit.disposition==='include')&&sub.scopes.some(s=>!independentRetailer(p)&&s===p.kind||(p.departmentIds||[p.department]).includes(s))&&Date.parse(sub.confirmedAt)<=Date.parse(p.firstDetectedAt||p.detectedAt||p.firstNewObservedAt);
+const eligible=(sub,p)=>!unrelatedProductPhoto(p)&&!p.unavailableSince&&(!p.taxonomyAudit||p.taxonomyAudit.disposition==='include')&&sub.scopes.some(s=>!independentRetailer(p)&&s===p.kind||(p.departmentIds||[p.department]).includes(s))&&Date.parse(sub.confirmedAt)<=Date.parse(p.firstDetectedAt||p.detectedAt||p.firstNewObservedAt);
 export async function digestSourceBarrier(db,scopes,now=Date.now()){
  const day=dayAt(now),start=Date.parse(day+'T06:00:00+08:00'),waiting=[];
- for(const id of new Set(scopes.map(s=>isSpringScope(s)?'spring':retailerForScope(s)))){const m=await db.get(id==='the-range'?'monitor':id+'-monitor'),at=id==='the-range'?m?.lastDiscoverySuccess:m?.observedAt;
-  if(COMMITTED_RETAILERS.includes(id)&&!hasCommittedRetailerSource(m)||['nx','jl'].includes(id)&&(!m?.automaticArrivalChecks||m.collectionComplete!==true||!/^[a-f0-9]{40}$/.test(m.committedRevision||''))||id==='spring'&&m?.contract===SPRING_MONITOR_CONTRACT&&(!m.automaticArrivalChecks||m.collectionComplete!==true||!/^[a-f0-9]{40}$/.test(m.committedRevision||'')||m.evidencePending!==0)||!Number.isFinite(Date.parse(at))||Date.parse(at)<(['nx','jl'].includes(id)?Date.parse(day+'T06:00:00+08:00'):start)||Date.parse(at)>now)waiting.push({retailerId:id,lastVerifiedSourceAt:at||null});
+ for(const id of new Set(scopes.map(s=>isSpringScope(s)?'spring':isAutumnScope(s)?'autumn':retailerForScope(s)))){const m=await db.get(id==='the-range'?'monitor':id+'-monitor'),at=id==='the-range'?m?.lastDiscoverySuccess:m?.observedAt;
+  if(COMMITTED_RETAILERS.includes(id)&&!hasCommittedRetailerSource(m)||['nx','jl'].includes(id)&&(!m?.automaticArrivalChecks||m.collectionComplete!==true||!/^[a-f0-9]{40}$/.test(m.committedRevision||''))||id==='autumn'&&(!m?.automaticArrivalChecks||m.collectionComplete!==true||!/^[a-f0-9]{40}$/.test(m.committedRevision||'')||m.evidencePending!==0)||id==='spring'&&m?.contract===SPRING_MONITOR_CONTRACT&&(!m.automaticArrivalChecks||m.collectionComplete!==true||!/^[a-f0-9]{40}$/.test(m.committedRevision||'')||m.evidencePending!==0)||!Number.isFinite(Date.parse(at))||Date.parse(at)<(['nx','jl'].includes(id)?Date.parse(day+'T06:00:00+08:00'):start)||Date.parse(at)>now)waiting.push({retailerId:id,lastVerifiedSourceAt:at||null});
  }
  return {ready:!waiting.length,day,waiting};
 }
@@ -161,7 +163,7 @@ export async function deliverDailyDigest(db,{body,send,origin,fetcher=fetch,now=
  if(!allowed)throw Error('Daily PDF delivery lease unavailable');
  const pendingNote=plan.correction?'<p>此前分开发送的 '+plan.parents.length+' 份报告现已合并为这一份，共 '+plan.products.length+' 款去重商品；这是合并更正，不代表另外发现这些新品。<br>This correction combines the previously sent reports into one document; these are not additional new discoveries.</p>':'<p>当天所有订阅店铺统一汇总，每位收件人每天只发一份；发送后到达的数据保留至下一次每日汇总。<br>One complete daily report per recipient across subscribed retailers. Data arriving after delivery remains queued for the next daily report.</p>';
  const content='<!doctype html><html lang="zh-CN"><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+html.replace('</div>',pendingNote+'</div>')+'</body></html>';
- const providerId=await send(sub.email,(plan.test?'【测试 · Test】':plan.correction?'【合并更正 · Consolidated】':'')+(plan.products.some(p=>p.collectionId==='spring')?'季节新品汇总':'圣诞新品汇总')+' · Daily NEW · '+plan.day,content,large?[]:[{name:(plan.products.some(p=>p.collectionId==='spring')?'Seasonal-NEW-':'Christmas-NEW-')+plan.day+(plan.correction?'-Consolidated':'')+'.pdf',url:root+'NEW.pdf'}],await digest(plan.test?'owner-pdf-test/'+id:(plan.correction?'owner-consolidated-correction-v1/':'single-daily-pdf-v3/')+plan.day+'/'+plan.recipient));
+ const providerId=await send(sub.email,(plan.test?'【测试 · Test】':plan.correction?'【合并更正 · Consolidated】':'')+(plan.products.some(p=>['spring','autumn'].includes(p.collectionId))?'季节新品汇总':'圣诞新品汇总')+' · Daily NEW · '+plan.day,content,large?[]:[{name:(plan.products.some(p=>['spring','autumn'].includes(p.collectionId))?'Seasonal-NEW-':'Christmas-NEW-')+plan.day+(plan.correction?'-Consolidated':'')+'.pdf',url:root+'NEW.pdf'}],await digest(plan.test?'owner-pdf-test/'+id:(plan.correction?'owner-consolidated-correction-v1/':'single-daily-pdf-v3/')+plan.day+'/'+plan.recipient));
  const receipt={acceptedAt:new Date(now).toISOString(),providerId,products:plan.products.length,planId:id,revision,pdfSha256:m.pdf.sha256};
  await db.transaction(async tx=>{await tx.put(sentKey,receipt);for(const p of plan.test||plan.correction?[]:plan.products){const key=p.digestProductKey;await tx.put('delivered/'+key+'/'+plan.recipient,receipt);await tx.put('seen/'+key,true);}if(tx.delete)await tx.delete(intentKey);await tx.put(plan.test?'last-daily-digest-test':plan.correction?'last-daily-digest-correction':'last-daily-digest',{day:plan.day,acceptedAt:receipt.acceptedAt,products:receipt.products,pdfSha256:receipt.pdfSha256,waitingRetailers:[]});if(!plan.test&&!plan.correction)await tx.put('daily-digest-product-status',{day:plan.day,checkedAt:receipt.acceptedAt,verifiedProducts:receipt.products,deferredProducts:0,state:'provider-accepted-complete-daily-report'});});
  return{accepted:true,products:receipt.products,firecrawlCredits:0};

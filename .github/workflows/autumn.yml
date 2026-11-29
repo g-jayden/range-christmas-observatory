@@ -1,6 +1,11 @@
 name: The Range autumn catalogue
 on:
   workflow_dispatch:
+    inputs:
+      syncOnly:
+        description: Reuse the published source and image evidence without recollecting
+        type: boolean
+        default: false
   schedule:
     - cron: '15 22 * * *'
 permissions:
@@ -14,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
+      CONTROL_API_URL: ${{ vars.CONTROL_API_URL }}
+      CONTROL_TOKEN: ${{ secrets.CONTROL_TOKEN }}
       FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
       ONNXRUNTIME_NODE_INSTALL_CUDA: skip
@@ -38,15 +45,23 @@ jobs:
           node-version: '24'
       - run: npm ci --no-audit --no-fund
       - uses: actions/cache@v6.1.0
+        if: ${{ !inputs.syncOnly }}
         with:
           path: runtime/models
           key: local-clip-vit-base-patch32-q8-preflight-v2
       - run: node scripts/prepare-local-vision-model.mjs
+        if: ${{ !inputs.syncOnly }}
       - name: Reserve existing owner-authorised access
+        if: ${{ !inputs.syncOnly }}
         run: |
           node scripts/reserve-credits.mjs
           node --input-type=module -e "import {publishCollectionCheckpoint} from './server/collection-checkpoints.mjs'; await publishCollectionCheckpoint({stage:'autumn-reservation'});"
       - run: node server/update-autumn.mjs
+        if: ${{ !inputs.syncOnly }}
+      - name: Synchronise the committed inventory into the existing daily digest
+        run: |
+          node scripts/sync-autumn-service.mjs
+          node --input-type=module -e "import {publishCollectionCheckpoint} from './server/collection-checkpoints.mjs'; await publishCollectionCheckpoint({stage:'autumn-monitor'});"
       - name: Preserve reusable native bytes and verified billing on failure
         if: failure()
         run: node --input-type=module -e "import {publishCollectionCheckpoint} from './server/collection-checkpoints.mjs'; await publishCollectionCheckpoint({stage:'autumn-checkpoint'});"

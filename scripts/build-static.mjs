@@ -18,6 +18,7 @@ const autumnStatus=await fs.readFile('web/autumn/status.json','utf8').then(JSON.
 if(autumnStatus?.collectionComplete&&autumnStatus.products>0){
  await fs.mkdir('public/autumn',{recursive:true});
  for(const name of ['catalogue.json','status.json'])await fs.copyFile('web/autumn/'+name,'public/autumn/'+name);
+ if(autumnStatus.emailAlertsEnabled===true){const model=await fs.readFile('public/autumn-model.mjs','utf8');await fs.writeFile('public/autumn-model.mjs',model.replace('export const AUTUMN_ALERTS_AVAILABLE=false;','export const AUTUMN_ALERTS_AVAILABLE=true;'));}
 }else{
  const autumn=await fs.readFile('public/autumn-model.mjs','utf8');
  await fs.writeFile('public/autumn-model.mjs',autumn.replace('export const AUTUMN_AVAILABLE=true;','export const AUTUMN_AVAILABLE=false;'));

@@ -4,7 +4,7 @@ import {AUTUMN_DEPARTMENTS,autumnDepartment,autumnPhotoDecision} from '../web/au
 import {springTrendEvidence} from '../web/spring-photo-policy.mjs';
 import {hasExactProductDetail} from '../web/sku-source-policy.mjs';
 import {atomicJson,collectStableCategory} from './sync.mjs';
-import {loadPolicy,unchangedDetailInput} from './collection-policy.mjs';
+import {loadPolicy} from './collection-policy.mjs';
 import {openCreditBudget} from './credit-budget.mjs';
 import {createFirecrawlBrowserReader} from './firecrawl-browser.mjs';
 import {parseDetails,applyDetails} from './details.mjs';
@@ -93,7 +93,7 @@ export async function updateAutumn(){
     }
    }
    product.department=dept;
-   const gallery=(product.originalImages||[]).filter(g=>exactNativeGalleryMember(product,g)&&nativeValid(g));
+   const gallery=(product.originalImages||[]).filter(g=>exactNativeGalleryMember(product,g)&&nativeValid(g)).map(g=>({...g,selectedSku:sku}));
    const listing={url:product.listingVariantImageUrl,selectedSku:sku,variantId:String(product.variantId),method:'exact-official-listing-variant'};
    const selected=gallery.find(g=>g.url===product.originalImageEvidence?.sourceUrl)||gallery.find(g=>g.thumbnail===listing.url)||gallery[0];
    product.originalImages=gallery.length?gallery:nativeValid(listing)?[listing]:[];
@@ -127,7 +127,7 @@ export async function updateAutumn(){
    for(const {product:p,officialAutumn,photoFailure} of batch){
     const visual=visualFor(p.originalImageEvidence?.sha256),result=autumnPhotoDecision(p,visual,{officialAutumn});
     if(result.state==='exclude')continue;
-    if(result.state==='review'){pending.push({sku:p.sku,name:p.variantName,sourceUrl:p.sourceUrl,...result,...(photoFailure?{photoFailure}:{})});continue;}
+    if(result.state==='review'){pending.push({sku:p.sku,name:p.variantName,sourceUrl:p.sourceUrl,firstNewObservedAt:p.firstNewObservedAt,...result,...(photoFailure?{photoFailure}:{})});continue;}
     p.autumnEvidence={...result,officialAutumn,imageHash:visual.imageHash};
     p.department= result.department;p.departmentIds=[p.department];
     if(!hasExactProductDetail(p))p.sourceDetailMode='listing-photo-and-price';

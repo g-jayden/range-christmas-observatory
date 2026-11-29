@@ -2,6 +2,7 @@ import {springTrendEvidence} from './spring-photo-policy.mjs';
 import {unrelatedProductPhoto} from './sku-source-policy.mjs';
 
 export const AUTUMN_AVAILABLE=true;
+export const AUTUMN_ALERTS_AVAILABLE=false;
 export const AUTUMN_DEPARTMENTS=[
  {id:'autumn-stems',zh:'花束／单枝',en:'Bouquets / Bushes / Picks / Stems / Sprays'},
  {id:'autumn-potted',zh:'秋色盆栽／树',en:'Potted Plants / Trees'},
@@ -14,7 +15,7 @@ export const isAutumnScope=id=>AUTUMN_DEPARTMENTS.some(d=>d.id===id);
 
 const autumnSource=/\b(?:autumn(?:al)?|fall (?:leaves|foliage|decoration|wreath|garland)|harvest (?:wreath|garland|decoration))\b/i;
 const plantHead=/\b(?:maple|leaves|leaf|foliage|floral|flower|eucalyptus|branch|fern|pampas|peony|berry|ivy|botanical)\b/i;
-const otherProduct=/\b(?:scented|potpourri|wax melts?|mugs?|bowls?|trays?|tea towels?|serviettes?|pillow|cushions?|blankets?|duvets?|costumes?|tablecloths?|soy wax|storage jars?|(?:candle|tea light) holders?|toilet|plush toys?)\b/i;
+const otherProduct=/\b(?:scented|potpourri|wax melts?|mugs?|bowls?|trays?|jugs?|doorstops?|doormats?|gonks?|gnomes?|costume figures?|tea towels?|serviettes?|pillow|cushions?|blankets?|duvets?|costumes?|tablecloths?|soy wax|storage jars?|(?:candle|tea light) holders?|toilet|plush toys?)\b/i;
 
 // Wreaths that hang remain wreaths. A pumpkin used as a floral component
 // keeps the category of the item actually being sold.

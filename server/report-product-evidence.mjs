@@ -14,7 +14,7 @@ export function reportProductEvidence(product,candidate,source,{retailerId,now=D
  const native=nativeSourceUrl(product),photo=product.originalImages?.some(g=>g.url===native&&exactNativeGalleryMember(product,g));
  const epoch=Date.parse(product.observedAt),day=new Date(now+28800000).toISOString().slice(0,10),cutoff=Date.parse(day+'T06:00:00+08:00');
  const listing=source?.products?.some(p=>String(p.sku)===sku&&p.sourceUrl===product.sourceUrl&&p.variantName===product.variantName&&p.priceGBP===product.priceGBP&&(p.inStock===true||p.inStock!==false&&rangeStock));
- const directory=listing&&(rangeStock||source.collectionComplete===true&&source.baselineReady===true&&source.observedAt===product.observedAt);
+ const directory=listing&&(rangeStock||source.collectionComplete===true&&source.baselineReady===true&&(source.observedAt===product.observedAt||product.collectionId==='autumn'&&source.botanicalSource?.observedAt===product.observedAt));
  const allowedPartial=product.springAudit?.photoEvidence?.kind==='identifiable-partial';
  const photoUsable=photo&&!product.imageIssue&&(!product.previewReviewRequired||allowedPartial)&&
   !(product.previewImage?.issues||[]).some(issue=>!allowedPartial||!['detail','cropped'].includes(issue));
