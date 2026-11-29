@@ -1,4 +1,4 @@
-import {promoteAutumnReview} from './autumn-reviewed-evidence.mjs';
+import {applyAutumnPhysicalReviews,promoteAutumnReview} from './autumn-reviewed-evidence.mjs';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {AUTUMN_DEPARTMENTS,autumnDepartment,autumnSource,autumnTextSupportsPalette} from '../web/autumn-model.mjs';
@@ -15,7 +15,7 @@ function revisedDepartment(p){
  if(p.autumnEvidence?.seasonEvidence==='photographed-autumn-palette'&&!autumnTextSupportsPalette(p))return null;
  return department;
 }
-const products=[];
+let products=[];
 for(const p of catalogue.products){
  const department=revisedDepartment(p);
  if(!department){excluded.push({sku:p.sku,reason:springSkus.has(String(p.sku))?'already-reviewed-in-spring':'title-and-source-do-not-corroborate-autumn-season-or-form'});continue;}
@@ -31,12 +31,16 @@ for(const row of review.pending){
  if(p){products.push(p);displayed.add(p.sku);restored++;}
  else pending.push(row);
 }
-const identical=products.length===catalogue.products.length&&pending.length===review.pending.length&&products.every((p,i)=>p.department===catalogue.products[i].department);
+const physicalReview=await read('autumn/physical-product-review').catch(e=>{if(e.code==='ENOENT')return {};throw e;});
+const physical=applyAutumnPhysicalReviews(products,physicalReview);
+products=physical.products;
+const revision=createHash('sha256').update(JSON.stringify(products)).digest('hex');
+const identical=revision===catalogue.revision&&pending.length===review.pending.length;
 if(identical){console.log(JSON.stringify({phase:'saved-autumn-classification-already-current',products:products.length,reviewPending:pending.length,firecrawlCredits:0}));process.exit(0);}
 if(!products.length)throw Error('No exact product survived saved autumn reconciliation');
-const revision=createHash('sha256').update(JSON.stringify(products)).digest('hex'),counts={revision,reviewPending:pending.length,
+const counts={revision,reviewPending:pending.length,
  totals:Object.fromEntries(AUTUMN_DEPARTMENTS.map(d=>[d.id,products.filter(p=>p.department===d.id).length]))};
 await atomicJson('web/autumn/catalogue.json',{...catalogue,...counts,products});
-await atomicJson('web/autumn/status.json',{...status,...counts,products:products.length,seasonalReclassification:{retained:products.length,restored,excluded:excluded.length,sourceRequests:0,firecrawlCredits:0}});
-await atomicJson('web/autumn/review.json',{...review,pending,seasonalExcluded:[...review.seasonalExcluded||[],...excluded]});
-console.log(JSON.stringify({phase:'reconcile-committed-autumn-and-spring',...counts,products:products.length,restored,excluded:excluded.length,sourceRequests:0,firecrawlCredits:0}));
+await atomicJson('web/autumn/status.json',{...status,...counts,products:products.length,seasonalReclassification:{retained:products.length,restored,mergedListings:Object.keys(physical.aliases).length,excluded:excluded.length,sourceRequests:0,firecrawlCredits:0}});
+await atomicJson('web/autumn/review.json',{...review,pending,aliases:{...review.aliases,...physical.aliases},seasonalExcluded:[...review.seasonalExcluded||[],...excluded]});
+console.log(JSON.stringify({phase:'reconcile-committed-autumn-and-spring',...counts,products:products.length,restored,mergedListings:Object.keys(physical.aliases).length,excluded:excluded.length,sourceRequests:0,firecrawlCredits:0}));

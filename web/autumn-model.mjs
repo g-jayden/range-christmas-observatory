@@ -15,7 +15,7 @@ export const isAutumnScope=id=>AUTUMN_DEPARTMENTS.some(d=>d.id===id);
 
 export const autumnSource=/\b(?:autumn(?:al)?|fall (?:leaves|foliage|decoration|wreath|garland)|harvest (?:wreath|garland|decoration))\b/i;
 const plantHead=/\b(?:maple|leaves|leaf|foliage|floral|flower|eucalyptus|branch|fern|pampas|peony|berry|ivy|botanical)\b/i;
-const otherProduct=/\b(?:scented|potpourri|wax melts?|mugs?|bowls?|trays?|jugs?|doorstops?|doormats?|gonks?|gnomes?|costume figures?|tea towels?|serviettes?|pillow|cushions?|blankets?|duvets?|costumes?|tablecloths?|soy wax|storage jars?|(?:candle|tea light) holders?|toilet|plush toys?)\b/i;
+const otherProduct=/\b(?:scented|potpourri|wax melts?|mugs?|bowls?|trays?|jugs?|inflatables?|doorstops?|doormats?|gonks?|gnomes?|costume figures?|tea towels?|serviettes?|pillow|cushions?|blankets?|duvets?|costumes?|tablecloths?|soy wax|storage jars?|(?:candle|tea light) holders?|toilet|plush toys?)\b/i;
 
 // Wreaths that hang remain wreaths. A pumpkin used as a floral component
 // keeps the category of the item actually being sold.

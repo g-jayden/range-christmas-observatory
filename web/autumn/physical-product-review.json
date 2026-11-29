@@ -1,0 +1,118 @@
+{
+  "groups": [
+    {
+      "canonical": "8629741",
+      "note": "Same supplier and 7512 design family, with the same red maple crown, twisted trunk, rectangular weighted pot and 50 × 55 × 30 cm dimensions.",
+      "members": [
+        {
+          "sku": "8629741",
+          "variantId": "2542116",
+          "model": "LEAF-7512",
+          "imageHash": "994b894aa1c4ccf46bbe15095109487ca4a113fc1b995dbc91e6b71f73aca37f"
+        },
+        {
+          "sku": "6556167",
+          "variantId": "8044406",
+          "model": "7512-V3",
+          "imageHash": "22c9b943f3f9336e5294e190b4250b0e0808c7f706a3f347e4cfff4b384925e9"
+        },
+        {
+          "sku": "9564515",
+          "variantId": "6534714",
+          "model": "7512-V2AZ",
+          "imageHash": "039bd645ed0700ae06594d9afe280ccf1325607a95e6150e95eef7710d248f28"
+        }
+      ]
+    },
+    {
+      "canonical": "8168522",
+      "note": "Same 40259 orange maple design. Exact source documents the same 125 × 70 × 70 cm tree and 16 cm weighted plastic pot. The larger metallic display pot is a photo prop.",
+      "members": [
+        {
+          "sku": "8168522",
+          "variantId": "6533905",
+          "model": "LEAF-40259",
+          "imageHash": "b01a532bd16871daa8b84b97df282aba273dfec7466668701a87f279217f572f"
+        },
+        {
+          "sku": "3098952",
+          "variantId": "2541516",
+          "model": "LEAF-40259-W",
+          "imageHash": "00780e0ca4f2aa9530e6977662c84aa80f262e8e113084efc8d39127b2a477e9"
+        },
+        {
+          "sku": "7869325",
+          "variantId": "8046432",
+          "model": "BK-40259",
+          "imageHash": "1c73074359b0ed9d87776e8b1b35f42f3740a06f13f1a697891c1a72214fd0fb"
+        }
+      ]
+    },
+    {
+      "canonical": "6538042",
+      "note": "Same 7627 supplier family, individual 55 cm leaf stem, arranged into different rooms for the gallery. Both native frames show burnt orange and rust foliage.",
+      "members": [
+        {
+          "sku": "6538042",
+          "variantId": "2542275",
+          "model": "LEAF-7627-W",
+          "imageHash": "1103229db6b707224fecee3ed5121f1d03438bea41bed5459af38f56f38c9c59"
+        },
+        {
+          "sku": "6855076",
+          "variantId": "6535204",
+          "model": "LEAF-7627",
+          "imageHash": "df6c160e7fa23474014480a820414472b2cc3640f4e179fa6cc8643d39a4e5bf"
+        }
+      ]
+    },
+    {
+      "canonical": "1448620",
+      "note": "Same 6x7627 supplier family and six separately offered 55 cm stems. Both native gallery frames show orange and rust foliage.",
+      "members": [
+        {
+          "sku": "1448620",
+          "variantId": "10278644",
+          "model": "BK-6x7627",
+          "imageHash": "4052161527dc9e82b9e6795fff68b055bdc17d2b185679d8ac8d95bc1fb48439"
+        },
+        {
+          "sku": "5491584",
+          "variantId": "2949390",
+          "model": "6x7627",
+          "imageHash": "42e7fa127008ee99f0708fbae982434081169f1c0f4de7526a5e87ca753673fb"
+        }
+      ]
+    }
+  ],
+  "colourProofs": {
+    "6538042": {
+      "sha256": "1103229db6b707224fecee3ed5121f1d03438bea41bed5459af38f56f38c9c59",
+      "colours": [
+        "橙色",
+        "褐色"
+      ]
+    },
+    "6855076": {
+      "sha256": "df6c160e7fa23474014480a820414472b2cc3640f4e179fa6cc8643d39a4e5bf",
+      "colours": [
+        "橙色",
+        "褐色"
+      ]
+    },
+    "1448620": {
+      "sha256": "4052161527dc9e82b9e6795fff68b055bdc17d2b185679d8ac8d95bc1fb48439",
+      "colours": [
+        "橙色",
+        "褐色"
+      ]
+    },
+    "5491584": {
+      "sha256": "42e7fa127008ee99f0708fbae982434081169f1c0f4de7526a5e87ca753673fb",
+      "colours": [
+        "橙色",
+        "褐色"
+      ]
+    }
+  }
+}

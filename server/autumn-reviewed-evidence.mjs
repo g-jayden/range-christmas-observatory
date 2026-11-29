@@ -48,3 +48,34 @@ export function promoteAutumnReview(pending,evidence,index,{observedAt,history}=
   department:decision.department,departmentIds:[decision.department],colorValues:evidence.colours||[],
   autumnEvidence:{...decision,imageHash:stored.hash,checkedAt:reviewedAt}};
 }
+
+// A supplier can publish identical goods under several display names and
+// backgrounds. Only individually inspected, current model/photo members merge.
+export function applyAutumnPhysicalReviews(products,review={}){
+ const bySku=new Map(products.map(p=>[String(p.sku),p])),aliases={};
+ for(const product of products){
+  const colour=review.colourProofs?.[product.sku];
+  if(colour?.sha256===product.originalImageEvidence?.sha256&&Array.isArray(colour?.colours)){
+   product.colorValues=colour.colours;
+   product.paletteEvidence={colours:colour.colours,method:'inspected-exact-official-original'};
+  }
+ }
+ for(const group of review.groups||[]){
+  const bound=group.members.flatMap(member=>{
+   const p=bySku.get(member.sku);
+   return p&&p.inStock===true&&String(p.variantId)===member.variantId&&p.specifications?.['Model Number']===member.model&&
+    p.originalImageEvidence?.sha256===member.imageHash?[p]:[];
+  });
+  const preferred=bound.find(p=>p.sku===group.canonical);
+  const canonical=preferred||bound[0];
+  const equivalent=bound.filter(p=>p!==canonical&&p.seller===canonical?.seller&&p.department===canonical?.department);
+  if(!equivalent.length)continue;
+  canonical.aliasSkus=[...new Set([...(canonical.aliasSkus||[]),...equivalent.map(p=>p.sku)])];
+  const offers=[...(canonical.autumnEquivalentOffers||[]),...[canonical,...equivalent].map(p=>({
+   sku:p.sku,sourceUrl:p.sourceUrl,priceGBP:p.priceGBP,brand:p.brand,inStock:p.inStock
+  }))];
+  canonical.autumnEquivalentOffers=[...new Map(offers.map(offer=>[offer.sku,offer])).values()];
+  for(const alias of equivalent)aliases[alias.sku]=canonical.sku;
+ }
+ return {products:products.filter(p=>!aliases[p.sku]),aliases};
+}

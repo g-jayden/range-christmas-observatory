@@ -1,4 +1,4 @@
-import {autumnHumanReview} from './autumn-reviewed-evidence.mjs';
+import {applyAutumnPhysicalReviews,autumnHumanReview} from './autumn-reviewed-evidence.mjs';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {AUTUMN_DEPARTMENTS,autumnDepartment,autumnPhotoDecision,autumnTextSupportsPalette} from '../web/autumn-model.mjs';
@@ -151,7 +151,8 @@ export async function updateAutumn(){
    }
   }
   const identity=catalogueIdentityIndex(included,{reviews:await read('catalogue-identity-reviews.json',{})});
-  const products=included.filter(p=>!identity.canonical['the-range:'+p.sku]);
+  const physical=applyAutumnPhysicalReviews(included.filter(p=>!identity.canonical['the-range:'+p.sku]),await read('autumn/physical-product-review.json',{}));
+  const products=physical.products;
   const revision=createHash('sha256').update(JSON.stringify(products)).digest('hex');
   const status={revision,observedAt,products:products.length,reviewPending:pending.length,collectionComplete:true,
    totals:Object.fromEntries(AUTUMN_DEPARTMENTS.map(d=>[d.id,products.filter(p=>p.department===d.id).length])),
@@ -160,7 +161,7 @@ export async function updateAutumn(){
   if(!products.length)throw Error('No verified autumn product with exact original photo');
   await atomicJson('web/autumn/catalogue.json',{...status,retailerId:'the-range',collectionId:'autumn',baselineReady:true,history,products});
   await atomicJson('web/autumn/status.json',status);
-  await atomicJson('web/autumn/review.json',{observedAt,pending,aliases:identity.canonical});
+  await atomicJson('web/autumn/review.json',{observedAt,pending,aliases:{...identity.canonical,...physical.aliases}});
   await atomicJson('web/autumn/visual-cache.json',cache);
   await reader.close();closed=true;
   const native=reader.metrics();
