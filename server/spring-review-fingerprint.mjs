@@ -1,5 +1,6 @@
 import{createHash}from'node:crypto';
-import{springSourceText}from'../web/spring-source-facts.mjs';
+import{springExactVariantSource,springSourceText}from'../web/spring-source-facts.mjs';
+import{exactNativeGalleryMember}from'./native-gallery-identity.mjs';
 const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
 // Identity covers source facts and original gallery, excluding fresh price,
 // stock and observation times, which do not change botanical classification.
@@ -15,4 +16,22 @@ export function revalidateSpringReviews(snapshot,reviews){
   if(r.sourceFactsFingerprint!==fingerprint){audit.changed++;continue;}
   r.sourceRevalidations=[...(r.sourceRevalidations||[]),{previousSourceContentHash:r.sourceContentHash,sourceContentHash:p.detailEvidence.sourceContentHash,sourceFactsFingerprint:fingerprint,observedAt:p.attributeObservedAt||snapshot.observedAt}].slice(-5);r.sourceContentHash=p.detailEvidence.sourceContentHash;audit.revalidated++;
  }return audit;
+}
+
+export function springExactOfferFingerprint(p){
+ const exact=springExactVariantSource(p);
+ if(!exact||!/^m\d+$/i.test(p.productCode||'')||!p.id)return null;
+ const gallery=(p.originalImages||[])
+  .filter(frame=>!frame.listingEvidence&&exactNativeGalleryMember(p,frame))
+  .map(frame=>[frame.url,frame.thumbnail,frame.selectedSku,frame.variantId])
+  .sort((a,b)=>String(a[0]).localeCompare(String(b[0])));
+ if(!gallery.length)return null;
+ const facts={
+  sku:String(p.sku),variantId:String(p.variantId),family:String(p.id),
+  productCode:p.productCode,brand:p.brand,variantName:p.variantName,
+  exactText:springSourceText(p),descriptionOverride:exact.descriptionOverride,
+  listingImage:p.listingVariantImageUrl,features:p.features,
+  specifications:p.specifications,sourceColour:p.sourceColour,sourceMaterial:p.sourceMaterial,gallery
+ };
+ return createHash('sha256').update(JSON.stringify(canonical(facts))).digest('hex');
 }

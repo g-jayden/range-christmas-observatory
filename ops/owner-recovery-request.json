@@ -1,8 +1,8 @@
 {
-  "requestId": "owner-recovery-20261129-spring-exact-photo-reviews",
-  "requestedAt": "2026-11-29T09:45:22.141Z",
+  "requestId": "owner-recovery-20261129-spring-apply-verified-only",
+  "requestedAt": "2026-11-29T09:54:31.539Z",
   "authorization": "owner-standing-complete-unfinished-collection",
   "targets": [
-    "spring-classify"
+    "spring-classify-amendments"
   ]
 }

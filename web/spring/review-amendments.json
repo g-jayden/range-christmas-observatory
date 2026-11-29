@@ -77,6 +77,30 @@
         ]
       }
     },
+    "1351076": {
+      "prior": {
+        "sourceContentHash": "6b01b7342fbc2d0f58b668b505a6d5fcd2a5c4fd954d41c8d517b0f5bf0b5f8b",
+        "imageHash": "7caefa986102b91c00bbe9d7f82ac513ed0d3eb87540ffa2c2afa183be7c5ccc",
+        "reviewedAt": "2026-11-24T00:32:37.372Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved.",
+        "imageHash": "7caefa986102b91c00bbe9d7f82ac513ed0d3eb87540ffa2c2afa183be7c5ccc",
+        "sourceContentHash": "19a9957edd0547528c5f1432ccee2376d8ef4b4a899612686dc4882799c695c4",
+        "listingFingerprint": "ec89e36df75ae5f4bdfcabd1027a351dd6bf2d11df386a2953929378a5198a18",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/2/7/1793775946_3480.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 1351076",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "4fc0152702accfc78ec212b8beb3e6adc97e48e21773a6d35b7b0dec84677b9a",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/2/4/1793775946_1964.jpg",
+        "colours": [
+          "绿色"
+        ]
+      }
+    },
     "1395797": {
       "prior": {
         "sourceContentHash": "81fe02bd8b34a0877490f577a1b6d47539faa7c97b1e9bba8a34831cd207aa91",
@@ -182,6 +206,54 @@
         "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
       }
     },
+    "1652800": {
+      "prior": {
+        "sourceContentHash": "357aa5891edaec607411e10530f40b8674d6bbbf0a0c800dbf356412e3045f9e",
+        "imageHash": "ae6b6c934a516b6020865a2f556a29c4053d4baeaf701210506d906e9efa0bb7",
+        "reviewedAt": "2026-11-24T00:32:37.658Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body.",
+        "imageHash": "ae6b6c934a516b6020865a2f556a29c4053d4baeaf701210506d906e9efa0bb7",
+        "sourceContentHash": "15758a4b3c018958fe55a3913bc9112b15d24c88779b85359fb91841e02760b6",
+        "listingFingerprint": "1ba7e2375f3df0db18c7153ca7f9cde6b9334b3028d085dc5fab25822ca7648c",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/5/5/1793407862_5368.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 1652800",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "7dee5b3a3e0da0672de2cd2cdcddc755a0a033ea20b926e8ad6b5fe59f2b9954",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/2/4/1793407863_7135.jpg",
+        "colours": [
+          "绿色"
+        ]
+      }
+    },
+    "1699645": {
+      "prior": {
+        "sourceContentHash": "0f7ca2431f9e38717f79486b181aa28f5ad61cfa3e49226963a4d9b242a9d6a0",
+        "imageHash": "1dc4ea14d1acd35f62fd2ba88a0d735d21c9985bfc929a7f0cc5a11d60d14e70",
+        "reviewedAt": "2026-11-24T00:40:21.706Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved.",
+        "imageHash": "1dc4ea14d1acd35f62fd2ba88a0d735d21c9985bfc929a7f0cc5a11d60d14e70",
+        "sourceContentHash": "54f256c36acd071780409736e914b593063840e208edf248c745aea27f4e6d96",
+        "listingFingerprint": "86053a159b76242c1265a07c0d51768aa66d37dbeda3d6fbaa6dfbb15d094bdc",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/0/2/1794419867_3465.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 1699645",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "58a11822cebdd5aefcd27455936569d10457f0580e283f208a083d61faa93d43",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/0/4/1794419868_3165.jpg",
+        "colours": [
+          "绿色"
+        ]
+      }
+    },
     "1734710": {
       "prior": {
         "sourceContentHash": "c5974a87d14306c88629c09ff0dc28325373deb57c97b1d6705892137b3dac2e",
@@ -206,6 +278,104 @@
         "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
       }
     },
+    "1805180": {
+      "prior": {
+        "sourceContentHash": "0a6740e041323040e13d6f72137fef50d65c0b2a600c1cb3442210e9db94d95e",
+        "imageHash": "15d14233be932e20a781bbf681dbdefc4f94f214a2bc3ee1c20a0aee6f95f80f",
+        "reviewedAt": "2026-11-24T00:32:37.675Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body.",
+        "imageHash": "15d14233be932e20a781bbf681dbdefc4f94f214a2bc3ee1c20a0aee6f95f80f",
+        "sourceContentHash": "8eba5d0c66e72429fbcb1256e42f77a2623c1920dec51426247020056c8a7ddd",
+        "listingFingerprint": "4f7414e59d32616e2f785f0344a73a4c6f20867b8d31d7538086eaca55f9271a",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/9/5/1793396385_8419.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 1805180",
+        "wholeProductFrame": true,
+        "colours": [
+          "粉色",
+          "绿色"
+        ],
+        "sourceFactsFingerprint": "df768d9a16f443e0ae4782f766fd782beb08bbc06b81392ab1dc09545662de5e",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/6/3/1793396386_5375.jpg"
+      }
+    },
+    "1856753": {
+      "prior": {
+        "sourceContentHash": "962d55e4bee3f6a7031497b53657d59f43e1808c70897faa52b4c79c2a69a990",
+        "imageHash": "4d4083665c72ddf873d25cce24c9fdb4eded8091ba74f840d8c143ff7932879e",
+        "reviewedAt": "2026-11-24T00:32:37.408Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body.",
+        "imageHash": "4d4083665c72ddf873d25cce24c9fdb4eded8091ba74f840d8c143ff7932879e",
+        "sourceContentHash": "8b29ce715625ae08960c1c7637cadc86bc33a338922db747cffbb30f8543ec36",
+        "listingFingerprint": "ee0c1f2e3206c7b876bbc9141da9936046f4894091991a0b1f937757bbd59fb9",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/7/1/1793394436_1698.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 1856753",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "74aa0d392a83920bf449fbf9d24d58a05894429a2de5e6e95529b8c258c78da2",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/2/0/1793394436_7041.jpg",
+        "colours": [
+          "绿色",
+          "黄色"
+        ]
+      }
+    },
+    "1903937": {
+      "prior": {
+        "sourceContentHash": "c032b1d66a229ba7931286267ed30459e60e70352b922bdf5024b23f2ce0f47e",
+        "imageHash": "6383f8514d6feb1b1e395095b1cb2656c54d078489a16f57f46af25c0dc2d92f",
+        "reviewedAt": "2026-11-24T00:32:37.410Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved.",
+        "imageHash": "6383f8514d6feb1b1e395095b1cb2656c54d078489a16f57f46af25c0dc2d92f",
+        "sourceContentHash": "a88f6390f3281001b8424295df8591a4451dc8d013f77fc78b76b4e70d798c6d",
+        "listingFingerprint": "1adda0195ae2ae2d256d9a6c776ac407f2b3183698e1703009a0c41b4d49ae33",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/0/5/1792581126_3272.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 1903937",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "b1a2bf326e81399906fd0d2271f9ecd7c43a30774088d04e9c3f0ad2ebde7bc5",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/9/6/1792581126_5079.jpg",
+        "colours": [
+          "绿色"
+        ]
+      }
+    },
+    "1919677": {
+      "prior": {
+        "sourceContentHash": "ff9c43de4e352c70ba6ddb770c174a466458a7a3b0c8748a70c39c2da3627a2c",
+        "imageHash": "f9cd6bd08b0e28bafe5a107c36dd20ba14b18095b06e1257a5c2ee9f93dd8ece",
+        "reviewedAt": "2026-11-24T00:32:37.410Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved.",
+        "imageHash": "f9cd6bd08b0e28bafe5a107c36dd20ba14b18095b06e1257a5c2ee9f93dd8ece",
+        "sourceContentHash": "37a2802f54d3c660a78432560cdacb59d44d5e58a8994ac4600a4d6ae0d6426a",
+        "listingFingerprint": "9e9a3826dc9b51fb33a843043e7b30c72a29de9f6ca215b930163fc41cdfaf2d",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/2/4/1793700758_8403.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 1919677",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "7d98b463dcdafc6237b9f28d0f299c8f75fb1670eb017da7faac51b132dcc2e9",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/6/6/1793700759_9495.jpg",
+        "colours": [
+          "绿色"
+        ]
+      }
+    },
     "1965724": {
       "prior": {
         "sourceContentHash": "5306fc0e5bba49c78409033c37ebf02ebb93b991da58134526a24d01968fcd6d",
@@ -228,6 +398,30 @@
         "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
         "priorSourceContentHash": "5306fc0e5bba49c78409033c37ebf02ebb93b991da58134526a24d01968fcd6d",
         "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "2745350": {
+      "prior": {
+        "sourceContentHash": "4b5076cf84a15278d6aae8f085c7c4612713704cbf23046cf74ba3919ccf41be",
+        "imageHash": "dd09c7599b49f571ec567e71c0a9268a46ff1b8d084f43f0f7b6de34cdc726b0",
+        "reviewedAt": "2026-11-24T00:32:37.689Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-stems",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body. The complete source frame shows the six supplied hanging plants without containers.",
+        "imageHash": "dd09c7599b49f571ec567e71c0a9268a46ff1b8d084f43f0f7b6de34cdc726b0",
+        "sourceContentHash": "7090249485b7cad958a337727469c0469255760ba4b639c0744136f557f08da7",
+        "listingFingerprint": "58c12974146e8cbf8910784ed5c8d0281fa4584d731453f157896392aad48673",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/7/6/1792590127_7385.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 2745350",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "a7d1bd8acc1e306493d3c1a5381d719b39c68e06bcfa23b41efb3cfa80a23029",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/4/2/1792590127_9986.jpg",
+        "colours": [
+          "绿色"
+        ]
       }
     },
     "2815517": {
@@ -350,6 +544,54 @@
         "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
       }
     },
+    "3502783": {
+      "prior": {
+        "sourceContentHash": "df17cedce07c1e741a5b104f1483a188500905e9beaf65aefd7f57f7f2cfa453",
+        "imageHash": "40068d09eec6eb484f8383fb2b6c08b10d8d42386518df3c3ad7b6c719224b40",
+        "reviewedAt": "2026-11-24T00:32:37.183Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body.",
+        "imageHash": "40068d09eec6eb484f8383fb2b6c08b10d8d42386518df3c3ad7b6c719224b40",
+        "sourceContentHash": "6661ca45fc29387534e62df0f5ada499284c4f653e03af73f3146663b242013e",
+        "listingFingerprint": "bea099f4ffd484b1b99bca79da3dcaa936c19754b825aedbd68e27d4cf387ccc",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/4/8/1794420352_3423.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 3502783",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "192ac2eb37a26f0d7a08a2e818069c769778f137dc2a88ee5f74ada8dee88683",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/6/0/1794420353_5352.jpg",
+        "colours": [
+          "绿色"
+        ]
+      }
+    },
+    "3555602": {
+      "prior": {
+        "sourceContentHash": "6aa8769b37bdf4ce573e3dae51cd5dcf95a2bf83b2b816afe41aa58990cab22f",
+        "imageHash": "5518647244a0295ab6a2d86f92e1bbdcc2a7842528bf3ce894879961ec035779",
+        "reviewedAt": "2026-11-24T00:32:37.426Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body.",
+        "imageHash": "5518647244a0295ab6a2d86f92e1bbdcc2a7842528bf3ce894879961ec035779",
+        "sourceContentHash": "7ffedeada96dcb7059f16388204ab4cbea717b7cdaf63a1ac4bb70399ed2284d",
+        "listingFingerprint": "7a445bcbd9084184af29c50567b551057788952a65a74335214d7dc26362eebd",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/4/6/1793397861_3483.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 3555602",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "5ab5c96231f3cae67a2beaf690621a98555814d88fccd2436afe229e04b31123",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/9/4/1793397861_8000.jpg",
+        "colours": [
+          "绿色"
+        ]
+      }
+    },
     "3573524": {
       "prior": {
         "sourceContentHash": "1390c9e1c30cbae024e9bcc0468c4645009f3b01b7c0b04ef668b480cccc653f",
@@ -372,6 +614,54 @@
         "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
         "priorSourceContentHash": "1390c9e1c30cbae024e9bcc0468c4645009f3b01b7c0b04ef668b480cccc653f",
         "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "3655536": {
+      "prior": {
+        "sourceContentHash": "aed33720d29006ba7fc61570ec9b40f98b415887354176959a3430f70dfbf01c",
+        "imageHash": "0c1cc57ce5bb94d0b3a74d612d361ded93d701570d8bc003282a9525aad1b2d8",
+        "reviewedAt": "2026-11-24T00:32:37.428Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved.",
+        "imageHash": "0c1cc57ce5bb94d0b3a74d612d361ded93d701570d8bc003282a9525aad1b2d8",
+        "sourceContentHash": "0bad4097a96a49542d7a39a2a1aba4c52c38d521fa7431cf2251b9075b249b16",
+        "listingFingerprint": "1ed1f09625d33edf0b10cdd10bcdbcccaf5ba7a9a3a594966615c94a0d2c3f54",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/5/2/1793776548_6253.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 3655536",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "773ce39ef92dd35b16b05073bc46849f3f7c6de731e7e79bf63ee14d7242a9de",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/3/3/1793776549_6025.jpg",
+        "colours": [
+          "绿色"
+        ]
+      }
+    },
+    "3794194": {
+      "prior": {
+        "sourceContentHash": "a099855a89b4cd593fd6d4c28c542d8d9496bc904bad6ff0077a83c19bc44670",
+        "imageHash": "c4eb13cfd71c4ba834eddfd7d90c56fa187eb22abb7f23cfe257c534afcaf66a",
+        "reviewedAt": "2026-11-24T00:32:37.429Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body.",
+        "imageHash": "c4eb13cfd71c4ba834eddfd7d90c56fa187eb22abb7f23cfe257c534afcaf66a",
+        "sourceContentHash": "46daab43947411d2402527eceb100ed62e54882a54480514a27aeeb4860a190f",
+        "listingFingerprint": "1501e82df2151e8d4cd9e9128b0281c5a1b9f8edd432a9e298c1c4d461c78972",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/4/0/1793398694_8596.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 3794194",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "e093729c0ccc3d059c307bc6e4fe12b94a40fcc99aae3280db449c4cf446e791",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/0/5/1793398694_8668.jpg",
+        "colours": [
+          "绿色"
+        ]
       }
     },
     "3923337": {
@@ -423,6 +713,30 @@
         "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
         "priorSourceContentHash": "27699625fd91e5e50c3ea8461f77289fd96904a5ba4520b96c219d4444d24f17",
         "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "4177314": {
+      "prior": {
+        "sourceContentHash": "61fd0a9bb1ba35c90b04ffe0db1b581a1e2cb00021fb62b47ab31f2e8fb4b7cf",
+        "imageHash": "e71cdaf6a58f4ea11dc02449f8ea6c3fb16198172382367c264b90ad6992920a",
+        "reviewedAt": "2026-11-24T00:32:37.435Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body.",
+        "imageHash": "e71cdaf6a58f4ea11dc02449f8ea6c3fb16198172382367c264b90ad6992920a",
+        "sourceContentHash": "cb4ed8085ebdb9d5e0d07b7356cb2b5dd73310503aaca5f13dc65885dc4c1eb9",
+        "listingFingerprint": "947bda3fe8a8af8c700f954ab9928aeaea51b6c26baf0961b0cca4f9b23a3a4a",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/1/0/1793353907_7868.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 4177314",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "6115ef9efc22c58832044fd63a8c2e3938e1d23b4ff5506e7ea5ae2032e5c90a",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/0/1/1793353908_6147.jpg",
+        "colours": [
+          "绿色"
+        ]
       }
     },
     "4252634": {
@@ -545,6 +859,31 @@
         ]
       }
     },
+    "4667755": {
+      "prior": {
+        "sourceContentHash": "9bf5d57023d83c36205243f61203894f68e766a612a5130f7872785240e9b388",
+        "imageHash": "95a186440927cfed2c9d68cf23af1c02c07262fd4e55b60c1e7be73549bfda93",
+        "reviewedAt": "2026-11-24T00:32:37.722Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body.",
+        "imageHash": "95a186440927cfed2c9d68cf23af1c02c07262fd4e55b60c1e7be73549bfda93",
+        "sourceContentHash": "804dfb80432a060c8908735def58eea8f195280c4846cf27ef4a4bc30d334d37",
+        "listingFingerprint": "8cb2f529f0c3c88c8212322675a8e3d2f79439a0835dd7969394633729499c06",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/3/5/1789880028_4851.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 4667755",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "be2593ebf517e4b1054b9e452f88f0f5fc75c63566c3ed6d71daca5d68b404fe",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/9/1/1789880029_3994.jpg",
+        "colours": [
+          "黄色",
+          "绿色"
+        ]
+      }
+    },
     "4761837": {
       "prior": {
         "sourceContentHash": "08962eb593d3416520e5999ade81e00bd8eeb2eea0c94924283889c8198ae937",
@@ -567,6 +906,104 @@
         "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
         "priorSourceContentHash": "08962eb593d3416520e5999ade81e00bd8eeb2eea0c94924283889c8198ae937",
         "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "4815699": {
+      "prior": {
+        "sourceContentHash": "d2837af032ac4d5b5dd235d78506017c47a2580b41d89a67e74d2de4c52778a7",
+        "imageHash": "24be8ff8a9c8d0eca0ba4f255b48c5ffaca028003fc0a0ea07e715561bbf1b65",
+        "reviewedAt": "2026-11-24T00:32:37.724Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved.",
+        "imageHash": "24be8ff8a9c8d0eca0ba4f255b48c5ffaca028003fc0a0ea07e715561bbf1b65",
+        "sourceContentHash": "d973633a604aea0d43a0126bc99c89dc2cd4dc74cef7c2428e360599c963ce15",
+        "listingFingerprint": "4e0891e032c099658fca91a80d1101d7368be2c156d521f4787acc4f4b0c76ef",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/9/4/1794420871_9207.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 4815699",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "084ff8c75ea161217e91d3d867e7244036b8f8544d48f229b5127b3754a710d2",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/1/4/1794420872_8978.jpg",
+        "colours": [
+          "绿色"
+        ]
+      }
+    },
+    "4859998": {
+      "prior": {
+        "sourceContentHash": "c10f972c6556a5d9b2b0a64a5943efe78ed164bcd8e650c49ca967c7ba95347d",
+        "imageHash": "625516b34d67f88653f4e92a1c7ded51f68a137bc12593361e2bebd7fca03b64",
+        "reviewedAt": "2026-11-24T00:32:37.194Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body. The source field says Green, the foliage is green, and the exact offer description and native frame show pink orchid flowers.",
+        "imageHash": "625516b34d67f88653f4e92a1c7ded51f68a137bc12593361e2bebd7fca03b64",
+        "sourceContentHash": "165379d01f62bf46c4e839e23e88716c561bfb463f4a7e1f53b2ab5535f8ea3c",
+        "listingFingerprint": "c665a2fbc4f03901a936678a7c0240d3de27db7554651be739c9ec9f49915369",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/2/0/1793394809_4059.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 4859998",
+        "wholeProductFrame": true,
+        "colours": [
+          "粉色",
+          "绿色"
+        ],
+        "sourceFactsFingerprint": "c797fbaade5193279acf67bfcf76057eca8404987c20882143f92efb44906468",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/3/0/1793394809_7192.jpg"
+      }
+    },
+    "4860286": {
+      "prior": {
+        "sourceContentHash": "79dbd6c142df08c53b24680245051895c7259ad5709b8ff51db88090cb72c1c4",
+        "imageHash": "1e3ded5a751a29773206469582ba4656a951c4bbb2e2940ab80f80c72ff1ea6f",
+        "reviewedAt": "2026-11-24T08:21:20.524Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-stems",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body.",
+        "imageHash": "1e3ded5a751a29773206469582ba4656a951c4bbb2e2940ab80f80c72ff1ea6f",
+        "sourceContentHash": "01c651e4ddbb5ce65f94971a89fb48613c28aecbb779ad6480e0dca56b6a1eba",
+        "listingFingerprint": "3cb92c32925c262bd618ce4b7a0c4ac4a71d59be19f328a5ad9a83bcf5a5ced0",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/7/3/1792898443_2744.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 4860286",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "f767e824a023bd2d103373356e8df2d8d28cffd9e447518b17d5aa181b9e4e37",
+        "colours": [
+          "白色",
+          "绿色"
+        ],
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/7/3/1792898443_2744.jpg"
+      }
+    },
+    "4935748": {
+      "prior": {
+        "sourceContentHash": "27e2f9f45ca096dd6f15dfa7cff12fe1dd3d890b3b88d3d62fa5fa2f5c46bb78",
+        "imageHash": "e843184385f2b697f4f736fd6f1822507564a2dfe897f312705c1d404b61cac1",
+        "reviewedAt": "2026-11-24T00:32:37.455Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body.",
+        "imageHash": "e843184385f2b697f4f736fd6f1822507564a2dfe897f312705c1d404b61cac1",
+        "sourceContentHash": "97897af01894aeacf5079964ba216876f794d84fd81af42c89d4d2481801c102",
+        "listingFingerprint": "957b493c87d0af9e851d8de0e6ff8688b9f5c104bc5034af5169f033e2329fe6",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/8/5/1792590123_9329.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 4935748",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "f09d211c79a6b5932bec2ed559f5a3d7aba3a48946be411eeec0ac26b0095ab9",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/3/9/1792590123_3637.jpg",
+        "colours": [
+          "绿色"
+        ]
       }
     },
     "5416127": {
@@ -621,6 +1058,55 @@
         "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
       }
     },
+    "5646479": {
+      "prior": {
+        "sourceContentHash": "2844c968282cf8d6cc0aaddc8ee48c31ccc47f86851e897c05c2e05af697e3a7",
+        "imageHash": "378ce0f1b0db9c394e8b061e8f3cb7f6b1943ef47d2a3a67a8a846c1a0aed943",
+        "reviewedAt": "2026-11-24T00:32:37.742Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body.",
+        "imageHash": "378ce0f1b0db9c394e8b061e8f3cb7f6b1943ef47d2a3a67a8a846c1a0aed943",
+        "sourceContentHash": "bb012d8139cce8aa7d94d9f1f03a5b6aa1e73fcab82d3a0b2cf819f3bbc02a8d",
+        "listingFingerprint": "6ea80828d070900c9c3516c5dc7283a23eb85761d817c976a7450101b882cb97",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/6/0/1793353930_6578.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 5646479",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "0b121da46c3da224264ca755c5bf585343c2ac38fd4cbf490838e20d4a61acaf",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/0/2/1793353931_5818.jpg",
+        "colours": [
+          "绿色"
+        ]
+      }
+    },
+    "5650448": {
+      "prior": {
+        "sourceContentHash": "b152d461bd7864945e289d26955039705ea6c8aab741acf42c0626d5b2bad9dd",
+        "imageHash": "6f84e005216c7fcef503f209aa5f8aa650ef0250c24b315dd268e88a4dd52d17",
+        "reviewedAt": "2026-11-24T00:32:37.204Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body. The source field says Green, the foliage is green, and the exact offer description and native frame show pink orchid flowers.",
+        "imageHash": "6f84e005216c7fcef503f209aa5f8aa650ef0250c24b315dd268e88a4dd52d17",
+        "sourceContentHash": "55cab2fb08e65a415b26cf35702eb5cfd8347462560401e2ad8854e73e7cd88e",
+        "listingFingerprint": "33d36d8adec42bd62d0028362bb98964b5a28b0a930be6032d26a44ef55a2c01",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/4/6/1793313563_7769.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 5650448",
+        "wholeProductFrame": true,
+        "colours": [
+          "粉色",
+          "绿色"
+        ],
+        "sourceFactsFingerprint": "186cc146990ff2baf3ceb3fc6eab033d86ba9b36f8e067e44e9a2abcca3579ee",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/3/4/1793313563_5623.jpg"
+      }
+    },
     "5694128": {
       "prior": {
         "sourceContentHash": "3eaf2392db45ed0cc8e32387c7acaf218b42cf40f61ce53f61700f3d42e48043",
@@ -667,6 +1153,30 @@
         "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
         "priorSourceContentHash": "ae3631fba41621898eb9d30b5b03b69cda1421f7a1ac7d94ff0450a47836887b",
         "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "5962906": {
+      "prior": {
+        "sourceContentHash": "8e22b55c78e38804d83947aba57cf1b83cee66a8282f68808967cec2d9c0590a",
+        "imageHash": "54797c936dc9fa73e8646c6583265dc0a6483d99540848b1cd2759f91274ae3a",
+        "reviewedAt": "2026-11-24T00:32:37.205Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body.",
+        "imageHash": "54797c936dc9fa73e8646c6583265dc0a6483d99540848b1cd2759f91274ae3a",
+        "sourceContentHash": "2a464f5678fc4874d603fa42d83957f99eeb725aa3487c469ec17f4791dc752b",
+        "listingFingerprint": "c0d4ed8dfd3b96ed1992571f1a26d2c268d48a1aca00aeb9f4a7bfb82ce47d52",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/0/9/1793398088_9895.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 5962906",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "50d6d02be4c66f0089adfe5837bd7c6db530521cb61e654e482b04b3dac2fbf9",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/4/7/1793398088_7832.jpg",
+        "colours": [
+          "绿色"
+        ]
       }
     },
     "6224023": {
@@ -748,6 +1258,30 @@
         "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
         "priorSourceContentHash": "026308255a9bd5f8fe0437189ad223326db7cb50403224aaf6bcfdf7488285db",
         "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "6560082": {
+      "prior": {
+        "sourceContentHash": "5237211b228f4ca59ff2480325638393c4bce054fba503049fe29c8cb16d615d",
+        "imageHash": "a30222d9773e2f7c074faa77a84f978ec4f1dfbbaaba5a55a09deda03529c4be",
+        "reviewedAt": "2026-11-24T00:32:37.499Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body.",
+        "imageHash": "a30222d9773e2f7c074faa77a84f978ec4f1dfbbaaba5a55a09deda03529c4be",
+        "sourceContentHash": "21dd7976a4166658bd8d9ecce10f5083e99149611102f5bbb873e975683f15e1",
+        "listingFingerprint": "e1f386815ddbb3f6a9a2839ad6e7583c7a91a8bc4cfb1358257155a38413b40b",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/2/5/1793353818_6154.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 6560082",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "ae818b585cb7beb03ba959049f1cc0361199adc442a9451ad91eb805e3103b43",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/8/2/1793353819_5208.jpg",
+        "colours": [
+          "绿色"
+        ]
       }
     },
     "6606040": {
@@ -898,6 +1432,30 @@
         "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
       }
     },
+    "7297947": {
+      "prior": {
+        "sourceContentHash": "f8a5cf817d6eef2c849f16e56e242ea472bd26ad330a5900874a9f990cb3caab",
+        "imageHash": "1c4cd0c69c5128426c1ef935a4ff32bacc6ad3bd5dadecdcefcc171f0cc3c477",
+        "reviewedAt": "2026-11-24T00:32:37.514Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved.",
+        "imageHash": "1c4cd0c69c5128426c1ef935a4ff32bacc6ad3bd5dadecdcefcc171f0cc3c477",
+        "sourceContentHash": "3f025eb788d5b61a9940879ffc5aba98afe198a7435a898254f8b882ad3662fd",
+        "listingFingerprint": "418b9e33f23f1aa7f7af69649fa0022e6660aa602b3fcab45533d5204d49138a",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/7/2/1793369813_6345.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 7297947",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "2788d83877cb7572464604d11b6018749e4df495f9384992f66879498377f56b",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/0/0/1793369813_3682.jpg",
+        "colours": [
+          "绿色"
+        ]
+      }
+    },
     "7481094": {
       "prior": {
         "sourceContentHash": "5390107132ad1b654dab21554a7f61fa1911ae81ebf60f6b66d58b8ffe1f9d7a",
@@ -953,6 +1511,30 @@
         "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
       }
     },
+    "7937621": {
+      "prior": {
+        "sourceContentHash": "587248b8b2a17ba3068c498db2680916de31ca25bf1ebbb802dc6fd46372e473",
+        "imageHash": "4f4406a2f526a5e1051270111bd2eaccf04db83b6f6f8a70b6c99541866954c0",
+        "reviewedAt": "2026-11-24T00:32:37.526Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body.",
+        "imageHash": "4f4406a2f526a5e1051270111bd2eaccf04db83b6f6f8a70b6c99541866954c0",
+        "sourceContentHash": "bee36d3ae328d7d49a28d5df9af763c6d5a5861ec6af9144408f3a70c42a8997",
+        "listingFingerprint": "85d77a894f5ae1eec0e25778773f26b570d3f768565d76fb1a7bbbe2d1e953a3",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/2/8/1793353865_9455.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 7937621",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "19f8052f80d6ba7beebb53cdaaf2a3b8e35e7acbdd0498f2d336e82bcaf394c1",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/9/9/1793353865_1909.jpg",
+        "colours": [
+          "绿色"
+        ]
+      }
+    },
     "7940825": {
       "prior": {
         "sourceContentHash": "e9e6d65992078337ab8a4b86f12f3092e029408c770591df340b116de8ab5602",
@@ -1001,6 +1583,31 @@
         "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
       }
     },
+    "8090474": {
+      "prior": {
+        "sourceContentHash": "ea063988684c7f55f021601a23f1402905f1c06791ed342f6431f43ff07ccd6f",
+        "imageHash": "453533a65e896f482719352fb83871c9896c51ba06c561f6f82e0c9957bb6792",
+        "reviewedAt": "2026-11-24T00:32:37.529Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body.",
+        "imageHash": "453533a65e896f482719352fb83871c9896c51ba06c561f6f82e0c9957bb6792",
+        "sourceContentHash": "f240f9afd25a770b0feda38f5636463dfd11650fdc7a0d50131b033f99b3f234",
+        "listingFingerprint": "93acdc43e0b60671f9b7894397902004578bde915bc2d5ac3556894b90b9ff04",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/3/6/1793394431_1834.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 8090474",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "1da26038d8e4224e46bb257a17b13580b2f2dc7eba3c6612c70cd653540108f4",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/4/1/1793394431_3472.jpg",
+        "colours": [
+          "绿色",
+          "黄色"
+        ]
+      }
+    },
     "8275975": {
       "prior": {
         "sourceContentHash": "67af19d62098cb0c10866f9ca3f12f8116a91a7e9f94e96285f038efe200ff3d",
@@ -1023,6 +1630,30 @@
         "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
         "priorSourceContentHash": "67af19d62098cb0c10866f9ca3f12f8116a91a7e9f94e96285f038efe200ff3d",
         "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "8666007": {
+      "prior": {
+        "sourceContentHash": "208f65b2bddd2aa2e116ea0635ff4bd4515e4f3c3b4400b80dcb4eecf514cc85",
+        "imageHash": "3ec09ffe7f820f5c798451a1e577030a86abbeb1f42a23f5f35a4a26c2f51ccf",
+        "reviewedAt": "2026-11-24T00:32:37.545Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved.",
+        "imageHash": "3ec09ffe7f820f5c798451a1e577030a86abbeb1f42a23f5f35a4a26c2f51ccf",
+        "sourceContentHash": "cd03f97518f3ddf61e2656be214cab0ccc07f1800ed7d89e95bc1ca81f166bc9",
+        "listingFingerprint": "99544ee4546efb7436b9db7092a25e4964f9c57f3afac81ebda61b8cc81500a4",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/5/6/1793773169_3826.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 8666007",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "370c0fc2d58d73fcb6d02529e3b0b4ef910390d1af5d47d268865aa3319325cc",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/5/8/1793773169_7161.jpg",
+        "colours": [
+          "绿色"
+        ]
       }
     },
     "8788437": {
@@ -1105,6 +1736,30 @@
         "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
       }
     },
+    "8969522": {
+      "prior": {
+        "sourceContentHash": "2f29b1fccf447ea823d6f73632cf37a08fffd89f710ad423e5547a4bb95ee686",
+        "imageHash": "0772d1415c608c68e5ea63a6b6134f2721ae5c2ecf71e071fe6eccb014d103b9",
+        "reviewedAt": "2026-11-24T00:40:21.741Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved.",
+        "imageHash": "0772d1415c608c68e5ea63a6b6134f2721ae5c2ecf71e071fe6eccb014d103b9",
+        "sourceContentHash": "464788e96d3e6be6827ae6a585f86f8c8e1617bc222109b755f2ccc055eec70c",
+        "listingFingerprint": "853348ebad50c878dc79068e7fce7bf37b58a26def89210f7ceac01f85583211",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/8/6/1792898392_4554.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 8969522",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "504ce7a49e90922024960b8af300511c951212de14ce8d3cd7908429b334ef20",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/5/7/1750781017_7136.jpg",
+        "colours": [
+          "绿色"
+        ]
+      }
+    },
     "9012677": {
       "prior": {
         "sourceContentHash": "c0f5f23c579766fd1f1834d0b7535c4a6e77c6341796f5abdcd58b68b41afd1c",
@@ -1131,6 +1786,100 @@
         "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
         "priorSourceContentHash": "c0f5f23c579766fd1f1834d0b7535c4a6e77c6341796f5abdcd58b68b41afd1c",
         "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "9299594": {
+      "prior": {
+        "sourceContentHash": "d2c57508293e6452e9fe8252d8f76eae7237817e53962057a5a8823a8e8022f6",
+        "imageHash": "2426c7368e15e5cd07b133ea98d6d94ba663247de2fda0cde80aecb688bc6a43",
+        "reviewedAt": "2026-11-24T00:32:37.802Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-stems",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body. The complete source frame shows the six supplied hanging plants without containers.",
+        "imageHash": "2426c7368e15e5cd07b133ea98d6d94ba663247de2fda0cde80aecb688bc6a43",
+        "sourceContentHash": "6ad0b384b120633733816dd7a9c9b7eedca1877256778205635cbbb0b76bf903",
+        "listingFingerprint": "d092c1c7a26509b6ff69eff50763a49d0473d5f25387d9e56145277bb4702c45",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/8/5/1792591623_3508.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 9299594",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "4316bf8f1dd283b6f7254fb9f4767df30d094c4f7d565afa3f4f7aa0ad812b2b",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/3/1/1792591623_4853.jpg",
+        "colours": [
+          "绿色"
+        ]
+      }
+    },
+    "9410673": {
+      "prior": {
+        "sourceContentHash": "fb36c54d7a79f5e2edf3752bb80899fc5dd8a95a080cc008a40af17a33e2be22",
+        "imageHash": "c437412a20f2790a2040d42d5bd45169b6793a6d46c1f929e3cb3714f6d44c1c",
+        "reviewedAt": "2026-11-24T00:40:21.683Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-stems",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body. The complete source frame shows the six supplied hanging plants without containers.",
+        "imageHash": "c437412a20f2790a2040d42d5bd45169b6793a6d46c1f929e3cb3714f6d44c1c",
+        "sourceContentHash": "50cc69490d061ddc103ab1d814b10d91147c8f4e55f6f8d35fdd6c6538bb716a",
+        "listingFingerprint": "4a62033dba63d3ec4fa3ec501c5b9dfdcbe9ee9e403b3cd2551d867bf4e95e5b",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/6/5/1792588239_8329.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 9410673",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "bad0c566c601d17ebbcdeeb4c148730bfaa4231060391d6503233de7184b106a",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/0/7/1792588240_1010.jpg",
+        "colours": [
+          "绿色"
+        ]
+      }
+    },
+    "9541464": {
+      "prior": {
+        "sourceContentHash": "cc17a04f527bc24101e02c6244208f14583b7951cf7c521a4b0103ac5bbb7522",
+        "imageHash": "c9d8b768f77821aa768eeaba614e605e17a2de75385767f2abbac92a10d6d609",
+        "reviewedAt": "2026-11-24T07:06:15.622Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body.",
+        "imageHash": "c9d8b768f77821aa768eeaba614e605e17a2de75385767f2abbac92a10d6d609",
+        "sourceContentHash": "5de58e7b3c0d1f0fb8ef1549251649271f0a03afb954e37cf72323590a72e1b6",
+        "listingFingerprint": "5586ba6512d5fe4c59ace884afc10389c168e79334cb5db897e7d2926117851c",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/6/3/1793314214_1977.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 9541464",
+        "wholeProductFrame": true,
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/7/0/1793314214_6376.jpg",
+        "nativeEquivalence": {
+          "equivalent": true,
+          "rms": 2.193226321932771,
+          "meanAbsolute": 1.4711710611979167,
+          "outlierRatio": 0.0005289713541666666,
+          "foregroundRms": 2.1901181060202983,
+          "maxBlockRms": 4.634562187161444,
+          "thumbnailWidth": 300,
+          "thumbnailHeight": 300,
+          "originalWidth": 1500,
+          "originalHeight": 1500,
+          "method": "exact-official-thumbnail-anchor-and-decoded-rgb-pixel-comparison-v1",
+          "sku": "9541464",
+          "variantId": "8044176",
+          "thumbnailUrl": "https://www.therange.co.uk/media/6/3/1793314214_1977.jpg",
+          "reviewedThumbnailHash": "bfd0401923acc1aa5593893b9d7033ade91b6a22b9367cb65fe746bc6e98c62f",
+          "originalUrl": "https://www.therange.co.uk/media/7/0/1793314214_6376.jpg",
+          "originalHash": "c9d8b768f77821aa768eeaba614e605e17a2de75385767f2abbac92a10d6d609",
+          "sourceContentHash": "c64df68398f35daf2070d5a51a044e72ff77a8643096fe2e28ac83e7f8de2da5",
+          "humanReviewArtifact": "extra-human-sheet-09",
+          "verifiedAt": "2026-11-24T04:02:13.770Z"
+        },
+        "sourceFactsFingerprint": "8ccb9db104d77e2ee384b8a8870dcee011b569051cd7c17074af6a8c9608176c",
+        "colours": [
+          "绿色"
+        ]
       }
     },
     "9628758": {
@@ -1180,6 +1929,30 @@
         "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
         "priorSourceContentHash": "389abbf2184986ba52b14e4f3985b67aed2ac5a4f281b6adca0030fe6188f6a1",
         "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "9835038": {
+      "prior": {
+        "sourceContentHash": "3aab0d0d64a013a8756dbb8534c79bb1eb7f477baf0ddcbeb0603e9ee3bc3e70",
+        "imageHash": "e37969d338efe369ca778fac7d042e5413ab2955a7ba9214c688f9f667ee08b5",
+        "reviewedAt": "2026-11-24T00:32:37.812Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-stems",
+        "reason": "The current exact SKU details and complete official original agree on the offered plant and its container where included. The price, size and source fields are preserved. The source Colour field was reviewed against the exact description and the actual botanical body. The complete source frame shows the six supplied hanging plants without containers.",
+        "imageHash": "e37969d338efe369ca778fac7d042e5413ab2955a7ba9214c688f9f667ee08b5",
+        "sourceContentHash": "e7849b55ca4a35a801043b18d2cec0c80d02c189d13044356ae7f9e5b25fdd87",
+        "listingFingerprint": "42f234c76710a16ad80eb888fb884814e0e0cf3f81af98d2618d47abdb71ee07",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/6/0/1792587083_6537.jpg",
+        "reviewedAt": "2026-11-29T09:53:33.797Z",
+        "reviewArtifact": "2026-11-29 native exact-variant recheck, SKU 9835038",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "59e9445dd659d112359d4023b7c6c5863d090af9fb440d4ff5e6ac78f481c9e4",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/2/1/1792587084_1209.jpg",
+        "colours": [
+          "绿色"
+        ]
       }
     }
   }

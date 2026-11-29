@@ -10,3 +10,25 @@ const changedFacts=structuredClone(fresh);changedFacts.products[0].specification
 const forged=structuredClone(bindings);forged.products[1].imageHash='wrong-image';forged.products[1].disposition='exclude';assert.equal(boundSpringReviews(fresh,authored,forged).reviews.products[1].imageHash,'human-image');assert.equal(boundSpringReviews(fresh,authored,forged).reviews.products[1].disposition,'include','Bindings cannot replace human decisions or image identities');
 assert.equal(bindings.products[1].sourceFactsFingerprint,springReviewFingerprint(p));console.log('PASS: machine source bindings preserve human files, survive metadata refresh, reject changed human decisions or facts and cannot override image identity or disposition.');
 const archive=effectiveSpringReviews(fresh,authored,bindings);assert.equal(archive.reviews.products[1].sourceContentHash,'new');assert.equal(JSON.stringify(authored),before);assert.equal(archive.reviews.products[1].imageHash,'human-image');assert.equal(effectiveSpringReviews(changedFacts,authored,bindings).reviews.products[1].sourceContentHash,'old');assert.equal(effectiveSpringReviews(fresh,changedHuman,bindings).reviews.products[1].disposition,'review');console.log('PASS: the pre-review archive restore can reuse unchanged exact factual/native bindings after a price refresh, without changing human authority or accepting changed facts.');
+
+const aliasSource=structuredClone(source),offer=aliasSource.products[0],picture=offer.originalImages[0].url;
+Object.assign(offer,{id:'912',productCode:'M1234',name:'First family label',brand:'Example',originalImageEvidence:{sha256:'human-image',sourceUrl:picture}});
+offer.detailEvidence.exactVariantSource={selectedSku:offer.sku,variantId:offer.variantId,sourceUrl:offer.sourceUrl,sha256:'a'.repeat(64),description:'Complete exact pink blossom',features:[]};
+const aliasAuth=structuredClone(authored);aliasAuth.products[1].wholeProductFrame=true;
+const oldEvidence=effectiveSpringReviews(aliasSource,aliasAuth).reviews;
+const aliasBindings=springReviewBindings(aliasSource,aliasAuth,oldEvidence);
+const moved=structuredClone(aliasSource),changed=moved.products[0];
+changed.name='Other family label';changed.sourceUrl='https://www.therange.co.uk/new-alias/#1';changed.sourceDescription='Changed family description';
+changed.detailEvidence.sourceContentHash='new-alias';changed.detailEvidence.exactVariantSource.sourceUrl=changed.sourceUrl;
+assert.equal(effectiveSpringReviews(moved,aliasAuth,aliasBindings).reviews.products[1].sourceContentHash,'new-alias');
+for(const mutate of [
+ p=>p.specifications.Height='90cm',
+ p=>p.detailEvidence.exactVariantSource.description='Different SKU contents',
+ p=>p.originalImageEvidence.sha256='other-image',
+ p=>p.originalImages.push({url:'https://www.therange.co.uk/media/other.jpg',selectedSku:p.sku,variantId:p.variantId}),
+ p=>p.productCode='M4321'
+]){
+ const changedOffer=structuredClone(moved);mutate(changedOffer.products[0]);
+ assert.equal(effectiveSpringReviews(changedOffer,aliasAuth,aliasBindings).reviews.products[1].sourceContentHash,'old');
+}
+console.log('PASS: a family page rename preserves the exact reviewed offer only while specifications, source text, gallery and native pixels agree.');

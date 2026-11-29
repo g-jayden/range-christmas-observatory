@@ -11,6 +11,10 @@ on:
       resume:
         type: boolean
         default: false
+      amendmentsOnly:
+        description: Rebuild only the images of reviewed SKUs during source-free classification
+        type: boolean
+        default: false
 permissions:
   contents: write
   actions: write
@@ -33,7 +37,7 @@ jobs:
       COLLECTION_BUDGET_PHASE: spring-source
       SPRING_RESUME: ${{ inputs.resume && '1' || '0' }}
       SPRING_LOCAL_ONLY: ${{ (inputs.phase == 'classify' || inputs.phase == 'daily' || github.event_name == 'schedule') && '1' || '0' }}
-      SPRING_MODE: ${{ (inputs.phase == 'daily' || github.event_name == 'schedule') && 'daily' || 'all' }}
+      SPRING_MODE: ${{ (inputs.phase == 'classify' && inputs.amendmentsOnly) && 'amendments' || (inputs.phase == 'daily' || github.event_name == 'schedule') && 'daily' || 'all' }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:

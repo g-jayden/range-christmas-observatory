@@ -13,3 +13,7 @@ const records=springDailyNativeImageProducts([native]);assert.equal(records.leng
 for(const old of [{...native,arrivalEvidence:'initial-baseline'},{...native,everNew:false},{...native,firstNewObservedAt:null},{...native,springAudit:{disposition:'exclude'}}])assert.equal(springDailyNativeImageProducts([old]).length,1,'An old baseline or excluded SKU must not start a full gallery acquisition');
 assert.equal(springDailyNativeImageProducts([{...native,originalImages:[{url:other,selectedSku:'1',variantId:'wrong'}]}]).length,1);
 console.log('PASS: genuine post-baseline NEW products acquire every observed exact-SKU original in the shared image batch, deduplicate alternate URLs, preserve main selection/facts/history and reject other variants; old historical NEW never triggers a gallery recrawl.');
+
+assert.deepEqual(springDailyReviewProducts(source,{mode:'amendments',amendmentSkus:['2','4','no-longer-listed']}).map(p=>p.sku),['2','4']);
+assert.throws(()=>springDailyReviewProducts(source,{mode:'amendments'}),/reviewed SKUs/);
+assert.equal(JSON.stringify(source),before);
