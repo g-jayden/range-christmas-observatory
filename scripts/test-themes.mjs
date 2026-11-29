@@ -1,5 +1,7 @@
+import {SPRING_DEPARTMENTS} from '../web/spring-model.mjs';
+import {AUTUMN_DEPARTMENTS} from '../web/autumn-model.mjs';
 import {retailerEnabled} from '../web/retailer-activation.mjs';
-const addedDepartments=ACTIVE_EXTERNAL_DEPARTMENTS.length-34;
+const addedDepartments=ACTIVE_EXTERNAL_DEPARTMENTS.length-34+SPRING_DEPARTMENTS.length-4+AUTUMN_DEPARTMENTS.length;
 import assert from 'node:assert/strict';
 import {THEME_DEFINITIONS,DEPARTMENTS,ACTIVE_EXTERNAL_DEPARTMENTS,ROOT_DEPARTMENTS,scopeProducts,decorationDepartments} from '../web/catalogue-model.mjs';
 import {mergeThemes,THEME_SOURCES} from '../server/themes.mjs';

@@ -21,6 +21,9 @@ const otherProduct=/\b(?:scented|potpourri|wax melts?|mugs?|bowls?|trays?|jugs?|
 // keeps the category of the item actually being sold.
 export function autumnDepartment(product){
  const name=String(product.variantName||product.name||'');
+ const path=String(product.variantPath||product.sourceUrl||'');
+ if(/\/(?:curtains|voile-curtains|ceiling-lights)\//i.test(path)||
+    /\b(?:craft kits?|art print|canvas print|coasters?|placemats?|serving boards?|oil burners?|wax (?:burners?|warmers?)|ceiling pendant|light shade|mushroom ornaments?)\b/i.test(name))return null;
  if(otherProduct.test(name)||/\b(?:wreath|garland) (?:hanger|hook|holder|kit)\b/i.test(name))return null;
  if(/\b(?:swags?|teardrops?|tear[- ]drops?)\b/i.test(name))return 'autumn-hanging';
  const form=name.match(/\b(wreaths?|garlands?)\b/i)?.[0];

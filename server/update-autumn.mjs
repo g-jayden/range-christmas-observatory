@@ -21,7 +21,8 @@ import {publishCollectionCheckpoint} from './collection-checkpoints.mjs';
 
 const sources=[
  {id:'4127867',url:'https://www.therange.co.uk/autumn-trends/home-decor/floristry-and-wreaths/'},
- {id:'4127870',url:'https://www.therange.co.uk/autumn-trends/home-decor/ornaments-and-decoration/'}
+ {id:'4127870',url:'https://www.therange.co.uk/autumn-trends/home-decor/ornaments-and-decoration/'},
+ {id:'4308818',url:'https://www.therange.co.uk/home-furnishings-and-lighting/home-furnishings/home-decor-trends/the-autumn-collection/'}
 ];
 const read=(file,fallback)=>fs.readFile('web/'+file,'utf8').then(JSON.parse).catch(e=>{if(e.code!=='ENOENT')throw e;return fallback;});
 const explicit=/(?:^|\b)(?:autumn(?:al)?|fall foliage|harvest (?:wreath|garland))\b/i;

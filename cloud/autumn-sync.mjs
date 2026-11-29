@@ -11,8 +11,10 @@ export async function syncAutumnInventory({body,storage,ownerId,verifyProduct,no
  const at=iso(body?.observedAt),time=iso(now);
  if(!Number.isFinite(at)||at>time||!body.collectionComplete||!/^[a-f0-9]{40}$/.test(body.committedRevision||'')||
     !Array.isArray(body.products)||!Array.isArray(body.pending)||!body.products.length||
-    body.reviewPending!==body.pending.length||body.officialSources?.length!==2||
-    !['4127867','4127870'].every(id=>body.officialSources.some(x=>x.id===id&&x.complete===true&&x.expected===x.unique&&x.expected===x.observed)))
+    body.reviewPending!==body.pending.length||![2,3].includes(body.officialSources?.length)||
+    new Set(body.officialSources.map(x=>x.id)).size!==body.officialSources.length||
+    !['4127867','4127870'].every(id=>body.officialSources.some(x=>x.id===id))||
+    !body.officialSources.every(x=>['4127867','4127870','4308818'].includes(x.id)&&x.complete===true&&x.expected===x.unique&&x.expected===x.observed))
   throw Error('Committed official autumn inventory required');
  const unique=new Map();
  for(const p of body.products){
