@@ -26,6 +26,7 @@ function chineseProductName(p,en){
  if(/tree[ -]?skirt/i.test(en))noun='圣诞树裙';else if(/tree[ -]?collar/i.test(en))noun='圣诞树围';else if(/tree[ -]?top(?:per)?\b/i.test(en))noun='圣诞树顶装饰';else if(/tree stand/i.test(en))noun='圣诞树底座';else if(/storage bag/i.test(en))noun='圣诞树收纳袋';
  else if(/wreath (?:hanger|hook)/i.test(en))noun='花环挂钩';
  else if(/\bfairground\b.*\bmodel\b/i.test(en))noun='圣诞游乐场模型';
+ else if(/\b(?:LED )?bulb lights?\b/i.test(en))noun='灯泡灯饰';
  else if(/\bgarland (?:string )?lights?\b/i.test(en))noun='圣诞灯饰';
  else if(/garland/i.test(en))noun='圣诞长藤';
  else if(/wreath/i.test(en))noun=smallTreeDecoration?'花环造型挂饰':'圣诞圈';
@@ -43,6 +44,7 @@ function chineseProductName(p,en){
  // official English title and translate the named character before attributes.
  const namingText=(character?en.replace(character[0],''):en).replace(/\bwarm white\b/ig,'暖白光').replace(/\bcool white\b/ig,'冷白光'),spans=[],shape=[];for(const[pattern,zh]of concepts){const found=pattern.exec(namingText);if(!found||spans.some(([a,b])=>found.index<b&&found.index+found[0].length>a))continue;spans.push([found.index,found.index+found[0].length]);if(!noun.includes(zh)&&!(zh==='球饰'&&noun.includes('球')))shape.push(zh);}
  const attributes=features.filter(([pattern,zh])=>pattern.test(en)&&!noun.includes(zh)).map(([,zh])=>zh);
+ if(noun==='灯泡灯饰'&&/\bretro\b/i.test(en))attributes.unshift('复古');
  if(/\bnon[ -]flocked\b/i.test(en)){const at=attributes.indexOf('覆雪');if(at>=0)attributes.splice(at,1);}
  const size=en.match(/\b(\d+(?:\.\d+)?(?:\s*[x×]\s*\d+(?:\.\d+)?){0,3})\s*(ft|feet|foot|cm|mm|inch|inches|m)\b/i),unit={ft:'英尺',feet:'英尺',foot:'英尺',cm:'厘米',mm:'毫米',inch:'英寸',inches:'英寸',m:'米'};
  const pack=en.match(/\b(?:set|pack)\s+of\s+(\d+)\b/i)||en.match(/\b(\d+)\s*(?:[ -]pack|pieces?|pcs?)\b/i),led=en.match(/\b(\d+)\s*(?:(?:warm|cool) white\s*)?(?:[ -])?leds?\b/i);

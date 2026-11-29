@@ -60,3 +60,5 @@ assert.equal(builds,3);assert.equal(new Set(keys).size,3);assert(keys.every(k=>J
 const {STATIC_FRONTEND_ENTRIES}=await import('../server/static-front-end-assets.mjs');assert(STATIC_FRONTEND_ENTRIES.includes('product-names.mjs'));
 const daily=await fs.readFile('scripts/prepare-daily-digests.mjs','utf8');assert(daily.includes('names:productNames(p)'));assert(daily.includes('layoutVersion:PDF_LAYOUT_VERSION'));
 console.log('Bilingual names: exact official English, source-bound Chinese, unchanged source price/size, eight native photos per page, favorites cache migration and both report entry points passed.');
+
+assert.deepEqual(productNames({department:'lights',variantName:'Retro LED Bulb Light'}),{en:'Retro LED Bulb Light',zh:'复古LED灯泡灯饰'});
