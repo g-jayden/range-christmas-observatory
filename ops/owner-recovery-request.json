@@ -1,8 +1,14 @@
 {
-  "requestId": "owner-recovery-20261129-autumn-final-physical-review",
-  "requestedAt": "2026-11-29T15:35:01.231Z",
+  "requestId": "owner-recovery-20261129-final-autumn-static-priority",
+  "requestedAt": "2026-11-29T15:37:46.788Z",
   "authorization": "owner-standing-complete-unfinished-collection",
   "targets": [
-    "autumn-sync-saved"
+    "static-pages-current"
+  ],
+  "supersedeReadOnlyPagesBeforeDeployment": [
+    {
+      "runId": 46277388930,
+      "expectedCommit": "ff41041e9d609a9813e8231e38c86f9c9172c49c"
+    }
   ]
 }
