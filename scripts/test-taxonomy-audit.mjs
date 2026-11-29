@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';import {offeredObject,christmasEligibility,objectMemberships,TAXONOMY_VERSION} from '../web/taxonomy.mjs';import {scopeProducts,availableProducts} from '../web/catalogue-model.mjs';import {Control} from '../cloud/worker.mjs';
+import {applyPublishedRangeReview} from '../server/published-range-reviews.mjs';
 const classify=(variantName,specifications={},sourceDescription='')=>offeredObject({variantName,specifications,sourceDescription});
 assert.equal(offeredObject({variantName:'LED Multi action Pine Cone Christmas Lights - Warm White',department:'wall',sourceDescription:'Hang on a tree or wall.',dimensions:{values:{Length:750,Width:2,Height:2}}}).id,'lights','The actual 7.5m pine-cone light set is lighting; hanging instructions cannot classify it as wall decoration');
 assert.equal(classify('Christmas Lights Wall Canvas').id,'wall','A canvas depicting lights remains a canvas');assert.equal(classify('Christmas Lights Printed Stocking').id,'ornaments','A printed stocking remains a stocking');
@@ -34,3 +35,17 @@ assert.equal(offeredObject({kind:'tree',variantName:'42cm Grey Wooden LED Christ
 assert.equal(christmasEligibility({variantName:'24K Gold Plated 500 Euro Flexible Poker Playing Cards Christmas Gifts'}).disposition,'exclude','A card game marketed as a Christmas gift is not a present-shaped decoration');assert.equal(christmasEligibility({variantName:'Playing Cards Christmas Tree Decoration Bauble',specifications:{Height:'8cm'}}).disposition,'include','A genuine miniature game-shaped bauble remains eligible');
 for(const kind of ['tree','decoration']){const picks={kind,variantName:'50 cm White Artificial Berry Picks for Christmas Tree - Wreath and Garland Decorations',specifications:{Height:'60cm',Length:'60cm','Pack Size':'6'},sourceDescription:'Includes 6 matching 50 cm white artificial berry stems for Christmas trees, wreaths, garlands and vase displays.'};assert.equal(offeredObject(picks).id,'spray');assert.deepEqual(objectMemberships(picks,offeredObject(picks)),['spray'],'The tree, wreath and garland are use contexts, not three extra physical product classes');}
 assert.equal(offeredObject({kind:'tree',variantName:'6ft Pre-Lit Pine Christmas Tree with Berry Sprays and Poinsettia Flowers'}).id,'tree','A complete tree stays a tree when sprays decorate it');assert.equal(offeredObject({variantName:'Glitter Poinsettia Flower with Clip'}).id,'tree-decorations');
+
+const oldLamp={sku:'522744',variantId:'9814199',variantName:'Retro LED Bulb Light',kind:'decoration',department:'wall',
+ sourceUrl:'https://www.therange.co.uk/p/retro-led-bulb-light/p522744/#522744',listingVariantImageUrl:'https://www.therange.co.uk/media/bulb.jpg',
+ observedAt:'2026-11-29T01:00:00Z',priceGBP:9.99,firstNewObservedAt:'2026-11-29T01:00:00Z',arrivalEvidence:'observed-after-baseline'};
+const currentLamp={...oldLamp,department:'lights',departmentIds:['lights','indoor-lights'],priceGBP:8.99,observedAt:'2026-11-28T23:00:00Z',
+ taxonomyAudit:{version:TAXONOMY_VERSION,primary:'lights',memberships:['lights','indoor-lights'],disposition:'include'}};
+const arrival=structuredClone(oldLamp);
+assert.equal(applyPublishedRangeReview(arrival,currentLamp),true);
+assert.deepEqual(scopeProducts(availableProducts({products:[],observedAt:currentLamp.observedAt},{products:[arrival],observedAt:arrival.observedAt}), 'wall'),[]);
+assert.equal(scopeProducts([arrival],'indoor-lights','today',oldLamp.observedAt).length,1);
+assert.equal(arrival.priceGBP,oldLamp.priceGBP);assert.equal(arrival.observedAt,oldLamp.observedAt);
+assert.equal(arrival.firstNewObservedAt,oldLamp.firstNewObservedAt);
+assert.equal(applyPublishedRangeReview({...oldLamp,variantId:'different'},currentLamp),false);
+assert.equal(applyPublishedRangeReview({...oldLamp,listingVariantImageUrl:'changed'},currentLamp),false);
