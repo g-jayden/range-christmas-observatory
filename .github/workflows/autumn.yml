@@ -63,6 +63,12 @@ jobs:
         run: |
           node server/reclassify-autumn.mjs
           node --input-type=module -e "import {publishCollectionCheckpoint} from './server/collection-checkpoints.mjs'; await publishCollectionCheckpoint({stage:'autumn-source-free-reclassification'});"
+      - name: Upgrade only the source-confirmed lower-resolution images
+        if: ${{ inputs.syncOnly }}
+        continue-on-error: true
+        run: |
+          node server/upgrade-autumn-native.mjs
+          node --input-type=module -e "import {publishCollectionCheckpoint} from './server/collection-checkpoints.mjs'; await publishCollectionCheckpoint({stage:'autumn-exact-native-upgrade'});"
       - name: Synchronise the committed inventory into the existing daily digest
         run: |
           node scripts/sync-autumn-service.mjs
