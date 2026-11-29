@@ -1,8 +1,24 @@
 import {productDimensions,toCentimetres,fieldLabel} from '../web/catalogue-model.mjs';
 import {springSourceText,springExactVariantSource} from '../web/spring-source-facts.mjs';
+import {exactNativeGalleryMember} from './native-gallery-identity.mjs';
 const unit='(?:cm|mm|metres?|meters?|ft|feet|inches?|in|m)',close=(a,b)=>a>0&&b>0&&Math.abs(a-b)<=Math.max(2,b*.025);
-export function springDimensionFacts(p,department,{products=[]}={}){
+export function springDimensionFacts(p,department,{products=[],review}={}){
  const dimensions=productDimensions(p.specifications||{},springSourceText(p));if(department!=='spring-tree')return{dimensions,status:'source-specifications'};
+ const proof=review?.reviewedHeight;
+ if(proof){
+  const exact=springExactVariantSource(p),native=p.originalImageEvidence;
+  const diagram=p.originalImages?.find(frame=>frame.url===proof.diagramUrl&&frame.nativeSha256===proof.diagramSha256&&exactNativeGalleryMember(p,frame));
+  const listing=p.originalImages?.find(frame=>frame.url===native?.sourceUrl&&frame.thumbnail===p.listingVariantImageUrl&&exactNativeGalleryMember(p,frame));
+  const declared=exact?.features?.some(feature=>new RegExp('^'+proof.heightCm+'\\s*cm\\s+(?:tall|high)\\b','i').test(String(feature)));
+  if(!declared||!listing||!diagram||review.sourceContentHash!==p.detailEvidence?.sourceContentHash||
+   review.imageHash!==native?.sha256||p.specifications?.Length!==proof.rawSourceLength||
+   !Number.isFinite(proof.heightCm)||proof.heightCm<=0)return{dimensions,status:'unresolved'};
+  const reviewed=productDimensions({Height:proof.heightCm+'cm'},'');
+  const audit={selectedSku:p.sku,sourceContentHash:review.sourceContentHash,rawSourceLength:proof.rawSourceLength,
+   heightCm:proof.heightCm,diagramUrl:diagram.url,method:'exact-variant-height-and-matching-native-dimension-diagram'};
+  reviewed.sourceDisagreement=audit;
+  return {dimensions:reviewed,status:'corroborated-source-height',audit};
+ }
  const title=String(p.variantName||p.name||'').split(/\s+-\s+/)[0],readings=[...title.matchAll(new RegExp('(\\d+(?:\\.\\d+)?)\\s*('+unit+')(?![a-z])','ig'))];
  if(readings.length!==1)return{dimensions,status:'source-specifications'};
  const m=readings[0],after=title.slice(m.index+m[0].length),before=title.slice(0,m.index),explicit=/\b(?:high|tall|height)\b/i.test(after.slice(0,14))||/\b(?:tree|plant|palm|ficus|topiary|potted|dracaena|monstera|cypress|olive|fiddle)\b/i.test(after)&&!/\d\s*[x×*]\s*\d/.test(before+after);

@@ -27,16 +27,18 @@
     "516027": {
       "prior": null,
       "record": {
-        "disposition": "review",
+        "disposition": "exclude",
         "department": "spring-stems",
-        "reason": "Assorted single magnolia stem. The source shows cream-white and deep burgundy with festive shimmer and does not provide a selectable spring-colour SKU. Keep pending seasonal scope.",
+        "reason": "The single exact SKU supplies one assorted shimmering stem. The official description and native photos show an unselectable assortment of pale cream and deep metallic burgundy, marketed for festive decoration. No separately selectable spring-only offer is present.",
         "imageHash": "2734decc1bd118fc294991cc138e9b0000f7031693a62ddb28c82cc4b4ce4e74",
         "sourceContentHash": "7d82c0b0f04063419fec72cf185771ea85898e2485b7d3ba61c10ba8303fdf0b",
         "sourceFactsFingerprint": "6dc32be5b3e6f06b24429f7ab016e30c928e7ffd133d8e6b087a04dc19ff1639",
         "wholeProductFrame": false,
         "reviewedAt": "2026-11-29T09:44:37.288Z",
         "reviewArtifact": "2026-11-29 exact native review, SKU 516027",
-        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/3/3/1784303725_8056.jpg"
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/3/3/1784303725_8056.jpg",
+        "listingFingerprint": "f2c4790ef70115bedd45194cf720c5e9a4bf769d7311bfc6117aea4fd8b2416e",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/3/3/1784303726_8625.jpg"
       }
     },
     "523066": {
@@ -1368,16 +1370,39 @@
     "6979650": {
       "prior": null,
       "record": {
-        "disposition": "review",
+        "disposition": "include",
         "department": "spring-tree",
-        "reason": "Exact text says 100 cm assembled with a pot. A matching thick-trunk image says 100 cm, while other source frames depict a different thin-trunk palm marked 90 cm and No pots, and the specification says Length 90 cm. Do not choose one unsupported offer size.",
+        "reason": "The exact SKU listing thumbnail identifies the thick-trunk potted palm. Its full photograph and the 100cm diagram show the same pot, trunk and crown. The exact selected offer says 100cm tall. Three thin-trunk plant frames marked 90cm and No pots are separate mismatched frames. The source Length 90cm is preserved as a raw specification, not used for the corroborated height.",
         "imageHash": "b78dc6a79bf552c3fa057b9cb74ce8b0619d24c695de240a5fafbf554a523cdc",
         "sourceContentHash": "a02875a99fac960a52799faf7700a617fd478f18469f97f2a6375e6c48486579",
         "sourceFactsFingerprint": "c03950b3cb6e3a8b82f6aef8b35d93ac3f4d6788ac5ae5d878c419e6d988a98c",
-        "wholeProductFrame": false,
+        "wholeProductFrame": true,
         "reviewedAt": "2026-11-29T09:44:37.288Z",
         "reviewArtifact": "2026-11-29 exact native review, SKU 6979650",
-        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/8/4/1787876524_2811.jpg"
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/8/4/1787876524_2811.jpg",
+        "colours": [
+          "绿色"
+        ],
+        "reviewedHeight": {
+          "heightCm": 100,
+          "rawSourceLength": "90cm",
+          "diagramUrl": "https://www.therange.co.uk/media/6/5/1781671045_8823.jpg",
+          "diagramSha256": "48f9b0cbdf794ff829a85a4045a8e513d437b7cf4e97f4a6cf6ca2c80725e09c"
+        },
+        "sourceFamilyReferences": [
+          {
+            "url": "https://www.therange.co.uk/media/2/0/1787881374_6715.jpg",
+            "reason": "A thin-trunk palm in mismatched 90 cm / no-pot images, separate from the selected thick-trunk 100 cm potted offer."
+          },
+          {
+            "url": "https://www.therange.co.uk/media/8/9/1777381121_2299.jpg",
+            "reason": "A thin-trunk palm in mismatched 90 cm / no-pot images, separate from the selected thick-trunk 100 cm potted offer."
+          },
+          {
+            "url": "https://www.therange.co.uk/media/8/8/1777381134_5305.jpg",
+            "reason": "A thin-trunk palm in mismatched 90 cm / no-pot images, separate from the selected thick-trunk 100 cm potted offer."
+          }
+        ]
       }
     },
     "7110191": {
