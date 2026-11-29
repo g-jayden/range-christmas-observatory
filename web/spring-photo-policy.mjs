@@ -25,9 +25,9 @@ export function identifiableSpringPhoto(product,visual,{department,sourceText,al
  const top=visual.objects?.[0];
  const recognisablePlant=/\b(?:garlands?|wreaths?|stems?|sprays?|picks?|bouquets?|potted|trees?|ivy|ferns?|foliage|flowers?|artificial plants?)\b/i.test(sourceText||'');
  if(!recognisablePlant||top?.id==='other'&&top.score>=.65||fresh<.33||seasonal>=fresh*.85)return null;
- if(allowListing&&objectScore<.24)return null;
- if(!allowListing&&objectScore<.12&&fresh<.54)return null;
- const partial=flags.some(flag=>partialIssues.includes(flag))||!['kept','selected'].includes(product.previewAudit?.status);
+ const partial=flags.some(flag=>partialIssues.includes(flag));
+ if(allowListing&&(objectScore<.24||visual.imageHash!==(product.originalImageEvidence?.sha256||product.imageCacheEvidence?.sha256)))return null;
+ if(!allowListing&&(objectScore<.12||top?.id!==department&&(top?.score||0)-objectScore>.24&&(!partial||fresh<.55)))return null;
  return {kind:partial?'identifiable-partial':'recognisable-botanical',imageHash:visual.imageHash,
   method:'exact-product-photo-with-listed-object-and-visible-botanical-features'};
 }

@@ -34,6 +34,7 @@ export function titleDimensionFallback(p){
  if(!p.titleResolvedConflict?.size&&!conflict&&(!tree||tree.usableHeightCm))return null;
  const title=String(p.variantName||p.name||'');
  const stated=titleSizeFacts(p);
+ if(!stated&&conflict?.method==='exact-SKU-human-reviewed-source-specification-and-image-disagreement')return p.dimensions;
  const match=title.match(/\b\d+(?:\.\d+)?\s*(?:cm|mm|m|ft|feet|inches?|in)\b/i);
  const height=tree&&!tree.usableHeightCm&&match?tree.titleHeightCm:null;
  const multiple=title.match(/\b\d+(?:\.\d+)?(?:\s*[x×]\s*\d+(?:\.\d+)?){1,2}\s*(?:cm|mm|m|ft|inches?)\b/i);

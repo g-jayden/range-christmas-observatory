@@ -23,7 +23,9 @@ export function springSpecialDepartment(product,form,description=springSourceTex
  const title=String(product.variantName||product.name||'');
  const accessory=/\b(?:brackets?|hooks?|wreath hangers?|hanging chains?|empty|replacement liners?)\b/i.test(title);
  const hanging=/\b(?:wall[ -]?(?:mounted|hanging)|wall foliage|hanging (?:flower )?(?:plants?|baskets?|fern|ivy|trailing greenery)|hanging [a-z-]+ (?:fern|plant|foliage|basket)|swags?|tear[ -]?drops?)\b/i;
- if(!accessory&&(hanging.test(title)||/\b(?:supplied as|sold as|this is|the product is)\b.{0,38}\b(?:a )?(?:hanging plant|wall hanging|swag|teardrop)/i.test(description)))return 'spring-hanging';
+ const bare=form==='spring-stems'&&/\b(?:bare[- ]stem|unpotted|no (?:planter(?: or pot)?|pot(?: or planter)?|hanging basket)(?: is)? included|supplied without (?:a )?(?:planter|pot|basket))\b/i.test(description)&&
+  !/\b(?:wall[ -]mounted|swags?|tear[ -]?drops?)\b/i.test(title);
+ if(!accessory&&!bare&&(hanging.test(title)||/\b(?:supplied as|sold as|this is|the product is)\b.{0,38}\b(?:a )?(?:hanging plant|wall hanging|swag|teardrop)/i.test(description)))return 'spring-hanging';
  const use=product.specifications?.['Indoor/Outdoor']||product.specifications?.['Indoor / Outdoor']||product.specifications?.['Suitable For']||'';
  if(/\b(?:not (?:rated|suitable|intended|recommended|designed) for outdoor|indoors? only|indoor use only)\b/i.test(title+' '+use+' '+description))return form;
  const outdoors=/\boutdoor\b|\b(?:garden|patio) (?:topiary|artificial plant)\b/i.test(title)||/\boutdoor\b/i.test(String(use))||
@@ -33,7 +35,7 @@ export function springSpecialDepartment(product,form,description=springSourceTex
 // A botanical subject sold already arranged in a vase is included. An empty
 // vase, planter, flower rack, live plant or craft component is not the object.
 export function springSourceDecision(p){
- const title=String(p.variantName||p.name||''),description=springSourceText(p),category=String(p.breadcrumb||p.productPath||p.variantPath||p.sourceUrl||''),text=title+' '+description;
+ const title=String(p.variantName||p.name||''),description=p.detailsReady===false?'':springSourceText(p),category=String(p.breadcrumb||p.productPath||p.variantPath||p.sourceUrl||''),text=title+' '+description;
  // Sea holly is Eryngium, a flowering botanical species, not Christmas holly.
  // Keep explicit occasion/season fields intact when removing that title alias.
  const seasonalIdentity=title.replace(/\bsea[ -]holly\b/gi,'Eryngium')+' '+String(p.specifications?.Season||p.specifications?.Occasion||'');if(seasonWords.test(seasonalIdentity))return{disposition:'exclude',reason:'explicit-non-spring-season',evidence:seasonalIdentity.match(seasonWords)[0]};
