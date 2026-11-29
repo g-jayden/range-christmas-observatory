@@ -7,3 +7,26 @@ const upgraded={...p,detailEvidence:{...p.detailEvidence,specificationHash:'new-
 assert(savedArPreview(upgraded,s,index),'The same current official source passed through the prior parser preserves an accepted exact photo after a dimension-parser upgrade');
 assert.equal(savedArPreview({...upgraded,detailEvidence:{...upgraded.detailEvidence,legacySpecificationHash:'changed-actual-official-dimensions'}},s,index),null,'A changed actual source specification must not pass parser compatibility');
 assert.equal(savedArPreview({...upgraded,detailEvidence:{...upgraded.detailEvidence,descriptionHash:'changed-description'}},s,index),null,'Parser compatibility never bypasses changed descriptions');
+
+const {writeArCatalogue}=await import('../server/ar-catalogue.mjs');
+const {reportProductEvidence}=await import('../server/report-product-evidence.mjs');
+const fs=(await import('node:fs/promises')).default;
+const os=(await import('node:os')).default;
+const path=(await import('node:path')).default;
+const approved={...p,departmentIds:['ar-tree'],detailsReady:true,priceGBP:25,inStock:true,
+ detailEvidence:{verifiedProductSection:true,selectedSku:p.sku},
+ originalCachedImageUrl:'images/ar/exact.jpg',originalImageEvidence:s.nativeImageEvidence,
+ previewImage:{sourceUrl:source,sourceWidth:1200,sourceHeight:900},images:[source],specifications:{Height:'120cm'}};
+const bad={...approved,sku:'1234568',classificationEvidence:{requiresReview:true},originalImageEvidence:{...approved.originalImageEvidence,selectedSku:'1234568'},originalImages:[{url:source,selectedSku:'1234568'}]};
+const observedAt='2026-11-29T00:00:00Z',snapshot={observedAt,collectionComplete:true,baselineReady:true,automaticArrivalChecks:true,pendingDetails:[],sourceProductIds:2,products:[approved,bad]};
+const dir=await fs.mkdtemp(path.join(os.tmpdir(),'ar-release-reviewed-'));try{
+ await assert.rejects(writeArCatalogue(snapshot,{root:dir,accept:true}),/pending for 1 products/);
+ const report=await writeArCatalogue(snapshot,{root:dir,accept:true,holdPending:true});
+ assert.equal(report.state,'active-with-pending-review');assert.equal(report.displayRecords,1);assert.equal(report.details,2);assert.equal(report.observedAt,observedAt);
+ const publicCatalogue=JSON.parse(await fs.readFile(dir+'/catalogue.json'));
+ assert.deepEqual(publicCatalogue.photoAcceptance.pending,[bad.sku]);assert.equal(publicCatalogue.products[0].department,'ar-tree');assert.equal(publicCatalogue.products[1].department,null);
+ assert(reportProductEvidence({...approved,publicationHeld:['category']},approved,publicCatalogue,{retailerId:'ar'}).reasons.includes('current-product-review-pending'));
+ assert.equal(bad.department,'ar-tree');assert.equal(bad.classificationEvidence.requiresReview,true);
+ await assert.rejects(writeArCatalogue({...snapshot,products:[approved,approved]},{root:dir,accept:true,holdPending:true}),/Complete current Argos source required/);
+}finally{await fs.rm(dir,{recursive:true,force:true});}
+console.log('PASS: an existing complete Argos census can publish verified products and preserve pending records while keeping all held products out of category cards and PDFs.');

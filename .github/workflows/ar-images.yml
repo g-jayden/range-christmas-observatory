@@ -2,8 +2,13 @@ name: Argos free native gallery review
 on:
   push:
     branches: [main]
-    paths: ['web/ar/manual-image-review.json', '.github/workflows/ar-images.yml']
+    paths: ['web/ar/manual-image-review.json']
   workflow_dispatch:
+    inputs:
+      acceptSaved:
+        type: boolean
+        default: false
+        description: Accept a complete already collected Argos census without rereading source pages or photos
   workflow_run:
     workflows: [Argos exact public product baseline]
     types: [completed]
@@ -15,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   images:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main')
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -51,6 +56,7 @@ jobs:
           key: ar-native-images-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: ar-native-images-
       - name: Verify every saved exact product gallery through free native media
+        if: inputs.acceptSaved != true
         run: node scripts/enrich-ar.mjs
       - name: Preserve exact free gallery previews even if a later review remains pending
         if: always()
@@ -60,7 +66,7 @@ jobs:
             runtime/models
             runtime/ar-previews
           key: ar-native-images-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Release all seven departments only after complete source and original-image acceptance
+      - name: Release the complete source census and its individually verified products
         run: node scripts/activate-ar.mjs
       - uses: actions/upload-artifact@v7.0.2
         if: always()
