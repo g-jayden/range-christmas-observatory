@@ -1,8 +1,9 @@
 {
-  "requestId": "owner-recovery-20261129-single-digest-current-inventory",
-  "requestedAt": "2026-11-29T10:24:22.109Z",
+  "requestId": "owner-recovery-20261129-seasonal-catalogue",
+  "requestedAt": "2026-11-29T14:34:03.744Z",
   "authorization": "owner-standing-complete-unfinished-collection",
   "targets": [
-    "daily-digest-current"
+    "autumn-current",
+    "spring-classify"
   ]
 }
