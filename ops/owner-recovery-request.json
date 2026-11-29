@@ -1,8 +1,8 @@
 {
-  "requestId": "owner-recovery-20261129-spring-final-native-scope",
-  "requestedAt": "2026-11-29T10:04:48.125Z",
+  "requestId": "owner-recovery-20261129-single-digest-current-inventory",
+  "requestedAt": "2026-11-29T10:24:22.109Z",
   "authorization": "owner-standing-complete-unfinished-collection",
   "targets": [
-    "spring-classify-amendments"
+    "daily-digest-current"
   ]
 }
