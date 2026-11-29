@@ -1,0 +1,56 @@
+name: The Range autumn catalogue
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 22 * * *'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: range-autumn-source
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      COLLECTION_CHECKPOINTS: '1'
+      EVIDENCE_NATIVE_ONLY: '1'
+      EVIDENCE_ISOLATE_WORKTREE: '1'
+      COLLECTION_BUDGET_PHASE: autumn-source
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/web/images/
+            !/web/bq/paid-source-checkpoints/
+            !/web/bq/source-billing-history/
+            !/web/reports/
+            !/web/mail-assets/
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/cache@v6.1.0
+        with:
+          path: runtime/models
+          key: local-clip-vit-base-patch32-q8-preflight-v2
+      - run: node scripts/prepare-local-vision-model.mjs
+      - name: Reserve existing owner-authorised access
+        run: |
+          node scripts/reserve-credits.mjs
+          node --input-type=module -e "import {publishCollectionCheckpoint} from './server/collection-checkpoints.mjs'; await publishCollectionCheckpoint({stage:'autumn-reservation'});"
+      - run: node server/update-autumn.mjs
+      - name: Preserve reusable native bytes and verified billing on failure
+        if: failure()
+        run: node --input-type=module -e "import {publishCollectionCheckpoint} from './server/collection-checkpoints.mjs'; await publishCollectionCheckpoint({stage:'autumn-checkpoint'});"
+      - name: Publish verified catalogue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/request-nx-site-publish.mjs

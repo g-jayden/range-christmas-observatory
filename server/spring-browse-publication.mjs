@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {SPRING_VERSION,isSpringScope} from '../web/spring-model.mjs';
+import {springListingPhotoEvidence,springPhotoFlags} from '../web/spring-photo-policy.mjs';
 import {exactNativeGalleryMember} from './native-gallery-identity.mjs';
 import {bindSpringSavedGalleryNatives} from './spring-native-preview.mjs';
 import {execFileSync} from 'node:child_process';
@@ -22,9 +23,13 @@ export function verifiedSpringBrowse(catalogue,review,status){
   const sku=String(p.sku),photo=p.originalImageEvidence,detail=p.detailEvidence,audit=p.springAudit;
   if(seen.has(sku)||held.has(sku))fail('duplicate or held SKU '+sku);seen.add(sku);
   if(p.retailerId!=='the-range'||p.collectionId!=='spring'||p.recordType!=='sku'||p.inStock!==true||!Number.isFinite(p.priceGBP)||p.priceGBP<0||!isSpringScope(p.department)||p.departmentIds?.length!==1||p.departmentIds[0]!==p.department)fail('invalid offered product '+sku);
-  if(p.detailsReady!==true||detail?.verifiedProductSection!==true||String(detail.selectedSku)!==sku||audit?.version!==SPRING_VERSION||audit.disposition!=='include'||audit.sourceContentHash!==detail.sourceContentHash||!detail.sourceContentHash)fail('unaccepted exact-SKU detail '+sku);
+  const completeDetail=p.detailsReady===true&&detail?.verifiedProductSection===true&&String(detail.selectedSku)===sku&&detail.sourceContentHash&&audit?.sourceContentHash===detail.sourceContentHash;
+  if(audit?.version!==SPRING_VERSION||audit.disposition!=='include'||!completeDetail&&!springListingPhotoEvidence(p))fail('unaccepted exact-SKU detail or listing '+sku);
   if(p.springNativePhotoVerified!==true||!/^[a-f0-9]{64}$/.test(photo?.sha256||'')||audit.imageHash!==photo.sha256||!p.originalCachedImageUrl||!p.originalImages?.some(g=>g.url===photo.sourceUrl&&exactNativeGalleryMember(p,g)))fail('unaccepted native photo '+sku);
-  if(!['kept','selected'].includes(p.previewAudit?.status)||(p.previewAudit.issues||[]).some(i=>['logo','diagram','detail','cropped'].includes(i))||p.previewImage&&(p.previewImage.sourceUrl!==photo.sourceUrl||p.previewImage.originalSha256!==photo.sha256)||p.springDimensionAudit?.status==='unresolved')fail('unaccepted full frame or dimensions '+sku);
+  const partial=audit.photoEvidence?.kind==='identifiable-partial'&&audit.photoEvidence.imageHash===photo.sha256;
+  if(!partial&&!['kept','selected'].includes(p.previewAudit?.status)||springPhotoFlags(p).some(i=>['logo','diagram','packaging','banner','watermark-only'].includes(i)||!partial&&['detail','cropped'].includes(i))||
+     p.previewImage&&(p.previewImage.sourceUrl!==photo.sourceUrl||p.previewImage.originalSha256!==photo.sha256)||
+     p.springDimensionAudit?.status==='unresolved'&&!p.titleResolvedConflict?.size)fail('unaccepted full frame or dimensions '+sku);
   counts[p.department]=(counts[p.department]||0)+1;
  }
  for(const [id,n]of Object.entries(review.counts||{}))if((counts[id]||0)!==n)fail('category totals disagree: '+id);

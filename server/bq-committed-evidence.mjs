@@ -4,6 +4,7 @@ import {applyBqReviewedAmendments} from './bq-reviewed-amendments.mjs';
 import {readBqSnapshot,writeBqCatalogue} from './bq-catalogue.mjs';
 import {enrichBqProducts} from './bq-appearance.mjs';
 import {bqPendingReviewReasons,validateBqRelease} from './bq-release.mjs';
+import {unrelatedProductPhoto} from '../web/sku-source-policy.mjs';
 
 async function deriveBqCommittedEvidence({sourceRoot,outputRoot,publicCatalogue}){
  const read=(name,packed=false)=>fs.readFile(sourceRoot+'/bq/'+name)
@@ -35,6 +36,11 @@ async function deriveBqCommittedEvidence({sourceRoot,outputRoot,publicCatalogue}
  if(publicCatalogue){
   snapshot.publicationReviewPending=[];
   for(const product of snapshot.products){
+   if(unrelatedProductPhoto(product)){
+    product.department=null;
+    product.departmentIds=[];
+    continue;
+   }
    const reasons=bqPendingReviewReasons(product,index);
    if(!reasons.length)continue;
    snapshot.publicationReviewPending.push({

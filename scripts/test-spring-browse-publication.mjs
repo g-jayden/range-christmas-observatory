@@ -40,7 +40,7 @@ try{
 // overwrite the active Spring observation or its outstanding review count.
 const dashboard=await fs.readFile(new URL('../web/dashboard-full.js',import.meta.url),'utf8'),pollCode=dashboard.slice(dashboard.indexOf('async function poll(){'),dashboard.indexOf('setInterval(()=>{const day=beijingDay();'));
 const elements={},none=()=>false,noop=()=>{};
-const context={scope:'spring-stems',E:id=>elements[id]??={textContent:''},readStatus:async()=>({}),read:async name=>name==='spring/status.json'?{...status,products:2804,reviewPending:161}:name==='collection-ledger.json'?{}:null,isSpringScope:()=>true,externalScope:none,sourceFor:()=>({observedAt}),A:{},D:{},C:null,L:null,T:null,AR:null,MT:null,BQ:null,NX:null,JL:null,DU:null,HB:null,BM:null,MS:null,AS:null,browseLoader:{check:async()=>[]},date:String,beijingDay:()=>observedAt.slice(0,10),Promise,departmentViews:new Map};
+const context={scope:'spring-stems',E:id=>elements[id]??={textContent:''},readStatus:async()=>({}),read:async name=>name==='spring/status.json'?{...status,products:2804,reviewPending:161}:name==='collection-ledger.json'?{}:null,isSpringScope:()=>true,isAutumnScope:none,externalScope:none,sourceFor:()=>({observedAt}),A:{},D:{},C:null,L:null,T:null,AR:null,MT:null,BQ:null,NX:null,JL:null,DU:null,HB:null,BM:null,MS:null,AS:null,browseLoader:{check:async()=>[]},date:String,beijingDay:()=>observedAt.slice(0,10),Promise,departmentViews:new Map};
 for(const id of ['Ar','Mt','Bq','Nx','Jl','Du','Hb','Bm','Ms','Asda'])context['is'+id+'Scope']=none;
 for(const id of ['Ar','Mt','Bq','Nx','Jl'])context['load'+id]=noop;
 await runInNewContext(pollCode+'\npoll();',context);

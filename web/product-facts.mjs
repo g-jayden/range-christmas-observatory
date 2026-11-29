@@ -1,13 +1,14 @@
 import {productDimensions,treeHeightConflict} from './catalogue-model.mjs';
 import {retailerForScope,retailerName} from './retailers.mjs';
 import {knownForeignProductPhoto} from './bq-foreign-photo-model.mjs';
+import {listingPhotoAndPriceOnly,unrelatedProductPhoto} from './sku-source-policy.mjs';
 
 export const productRetailer=p=>p.retailerId==='the-range-gb'?'the-range':p.retailerId||retailerForScope(p.department||p.kind);
 export const productKey=p=>productRetailer(p)+':'+String(p.canonicalSku||p.sku);
 export const productPrice=p=>Number.isFinite(p.priceGBP)?'£'+p.priceGBP.toFixed(2):'官网未标价 · Price not specified';
 export function assertProductPhoto(p){
  if(knownForeignProductPhoto(p))throw Error('官网所选图片为无关宠物笼，不能导出 · Unrelated official pet-crate photo cannot be exported');
- if(p.sourceImageConflict)throw Error(p.sourceImageConflict.note||'官网标题与配图冲突 · Official title and photo disagree');
+ if(unrelatedProductPhoto(p)||p.sourceImageConflict&&!p.titleResolvedConflict)throw Error(p.sourceImageConflict?.note||'官网标题与配图冲突 · Official title and photo disagree');
 }
 export function componentSizeFacts(p){
  const text=String(p.sourceDescription||p.productSummary||'');
@@ -27,10 +28,23 @@ export function titleSizeFacts(p){
  if(unique.length!==1||!/^\d/.test(unique[0])||!(parseFloat(unique[0])>0))return null;
  return{values:{},axes:[],maxCm:null,evidence:{source:'exact-SKU official listing title',excerpt:title},label:'标题标注尺寸 · Size in source title: '+unique[0]};
 }
+export function titleDimensionFallback(p){
+ const tree=treeHeightConflict(p);
+ const conflict=p.dimensions?.sourceConflict||productDimensions(p.specifications||{}).sourceConflict;
+ if(!p.titleResolvedConflict?.size&&!conflict&&(!tree||tree.usableHeightCm))return null;
+ const title=String(p.variantName||p.name||'');
+ const stated=titleSizeFacts(p);
+ const match=title.match(/\b\d+(?:\.\d+)?\s*(?:cm|mm|m|ft|feet|inches?|in)\b/i);
+ const height=tree&&!tree.usableHeightCm&&match?tree.titleHeightCm:null;
+ const multiple=title.match(/\b\d+(?:\.\d+)?(?:\s*[x×]\s*\d+(?:\.\d+)?){1,2}\s*(?:cm|mm|m|ft|inches?)\b/i);
+ const value=stated?.label||((height&&match||multiple)?'标题标注尺寸 · Size in source title: '+(height&&match?match[0]:multiple[0]):'标题未明确尺寸 · Size unspecified in source title');
+ return {label:value,values:height?{Height:height}:{},axes:[],maxCm:height,
+  evidence:{source:'exact-SKU official listing title',excerpt:title}};
+}
 export function productSize(p){
- const checked=productDimensions(p.specifications||{});if(checked.sourceConflict)return checked.label;if(p.dimensions?.sourceConflict)return p.dimensions.label;
+ if(listingPhotoAndPriceOnly(p))return '详情待核验 · Product details unavailable';
+ const fallback=titleDimensionFallback(p);if(fallback)return fallback.label;
  const conflict=treeHeightConflict(p);
- if(conflict&&!conflict.usableHeightCm){const titleValue=String(p.variantName||p.name||'').match(/\b\d+(?:\.\d+)?\s*(?:cm|mm|metres?|meters?|m|ft|feet|inches?|in)\b/i)?.[0]||conflict.titleHeightCm+'cm',other=checked.axes.filter(a=>a.key!=='Height').map(a=>a.label+' '+a.cm+'cm');return '官网尺寸冲突 · Conflicting source dimensions: 标题 · Title '+titleValue+' / 规格高度 · Source height '+conflict.sourceValue+(other.length?'；'+other.join(' × '):'');}
  if(conflict)return conflict.usableHeightCm+'cm';
  const d=p.dimensions?.label?p.dimensions:productDimensions(p.specifications||{});
  if(d.axes?.length)return d.label;

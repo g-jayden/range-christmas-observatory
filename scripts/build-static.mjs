@@ -14,6 +14,14 @@ await fs.rm('public',{recursive:true,force:true});
 await fs.mkdir('public',{recursive:true});
 for(const name of ['catalogue.json','status.json','settings.json','service.json','next-collection-authorization.json','argos-collection-authorization.json','argos-acquisition-status.json','collection-policy.json','collection-ledger.json','monitor-state.json','new-arrivals.json','monitor-proof.json'])JSON.parse(await fs.readFile('web/'+name,'utf8'));
 await copyStaticFrontendAssets('web','public');
+const autumnStatus=await fs.readFile('web/autumn/status.json','utf8').then(JSON.parse).catch(e=>{if(e.code!=='ENOENT')throw e;return null;});
+if(autumnStatus?.collectionComplete&&autumnStatus.products>0){
+ await fs.mkdir('public/autumn',{recursive:true});
+ for(const name of ['catalogue.json','status.json'])await fs.copyFile('web/autumn/'+name,'public/autumn/'+name);
+}else{
+ const autumn=await fs.readFile('public/autumn-model.mjs','utf8');
+ await fs.writeFile('public/autumn-model.mjs',autumn.replace('export const AUTUMN_AVAILABLE=true;','export const AUTUMN_AVAILABLE=false;'));
+}
 const{publishVerifiedSpringBrowse}=await import('../server/spring-browse-publication.mjs');const springBrowse=await publishVerifiedSpringBrowse();console.log(JSON.stringify({phase:'Publish individually verified spring products without waiting for unrelated pending SKUs',...springBrowse}));
 if(!springBrowse.browseReady){const spring=await fs.readFile('public/spring-model.mjs','utf8');await fs.writeFile('public/spring-model.mjs',spring.replace('export const SPRING_AVAILABLE=true;','export const SPRING_AVAILABLE=false;'));const html=await fs.readFile('public/index.html','utf8');await fs.writeFile('public/index.html',html.replace('<option value="spring">春季产品 · Spring</option>','<option value="spring" disabled>春季产品 · Spring — 正在核验</option>'));}
 

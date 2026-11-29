@@ -1,4 +1,6 @@
+import{isAutumnScope}from'./autumn-model.mjs';
 import{springSourceText}from'./spring-source-facts.mjs';
+import {identifiableSpringPhoto,springTrendEvidence} from './spring-photo-policy.mjs';
 export const SPRING_AVAILABLE=true;
 // Website browsing and confirmed server-side email monitoring are independent.
 export const SPRING_ALERTS_AVAILABLE=true;
@@ -7,12 +9,27 @@ export const SPRING_DEPARTMENTS=[
  {id:'spring-stems',zh:'花束／单枝',en:'Bouquets / Picks / Stems / Sprays'},
  {id:'spring-potted',zh:'绿植盆栽／花盆栽',en:'Potted Plants / Flowers'},
  {id:'spring-wreath-garland',zh:'长藤／圈',en:'Garlands / Wreaths'},
- {id:'spring-tree',zh:'仿真树',en:'Artificial Trees'}
+ {id:'spring-tree',zh:'仿真树',en:'Artificial Trees'},
+ {id:'spring-outdoor',zh:'户外仿真绿植',en:'Outdoor Plants'},
+ {id:'spring-hanging',zh:'壁挂吊挂',en:'Hanging / Swag / Teardrop'}
 ].map(d=>({...d,collectionId:'spring',label:d.zh+' · '+d.en,charts:false}));
 export const isSpringScope=id=>SPRING_DEPARTMENTS.some(d=>d.id===id);
-export const collectionForScope=id=>isSpringScope(id)?'spring':'christmas';
+export const collectionForScope=id=>isSpringScope(id)?'spring':isAutumnScope(id)?'autumn':'christmas';
 const seasonWords=/\b(?:autumn(?:al)?|fall[ -](?:colou?r|foliage|wreath|garland)|halloween|harvest|thanksgiving|pumpkins?|christmas|xmas|festive|poinsettia|winter|snowy|frosted|snow[ -]?(?:covered|flocked)|holly|mistletoe)\b/i;
 const dried=/\b(?:dried|dried[ -]look|pampas|burnt orange|rust[ -]colou?red|copper[ -]foliage)\b/i;
+
+export function springSpecialDepartment(product,form,description=springSourceText(product)){
+ if(!form)return form;
+ const title=String(product.variantName||product.name||'');
+ const accessory=/\b(?:brackets?|hooks?|wreath hangers?|hanging chains?|empty|replacement liners?)\b/i.test(title);
+ const hanging=/\b(?:wall[ -]?(?:mounted|hanging)|wall foliage|hanging (?:flower )?(?:plants?|baskets?|fern|ivy|trailing greenery)|hanging [a-z-]+ (?:fern|plant|foliage|basket)|swags?|tear[ -]?drops?)\b/i;
+ if(!accessory&&(hanging.test(title)||/\b(?:supplied as|sold as|this is|the product is)\b.{0,38}\b(?:a )?(?:hanging plant|wall hanging|swag|teardrop)/i.test(description)))return 'spring-hanging';
+ const use=product.specifications?.['Indoor/Outdoor']||product.specifications?.['Indoor / Outdoor']||product.specifications?.['Suitable For']||'';
+ if(/\b(?:not (?:rated|suitable|intended|recommended|designed) for outdoor|indoors? only|indoor use only)\b/i.test(title+' '+use+' '+description))return form;
+ const outdoors=/\boutdoor\b|\b(?:garden|patio) (?:topiary|artificial plant)\b/i.test(title)||/\boutdoor\b/i.test(String(use))||
+  /\b(?:designed|safe|suitable|intended|made|rated)\s+(?:for\s+)?(?:both\s+|indoor\s+(?:and|&)\s+)?outdoor (?:use|display|placement)|\bUV[ -]?(?:resistant|protected|stable)\b.{0,80}\boutdoor\b/i.test(description);
+ return outdoors&&form!=='spring-wreath-garland'?'spring-outdoor':form;
+}
 // A botanical subject sold already arranged in a vase is included. An empty
 // vase, planter, flower rack, live plant or craft component is not the object.
 export function springSourceDecision(p){
@@ -57,7 +74,7 @@ export function springSourceDecision(p){
  // candidate only; genuine branches/stems earlier in the offer still win.
  const treeFormTitle=title.replace(/\bArtificial Flower Stem\b(?=\s*(?:-|$))/i,'');
  let department;
- if(/\b(?:garlands?|wreaths?|swags?)\b/i.test(title))department='spring-wreath-garland';
+ if(/\b(?:garlands?|wreaths?|swags?|tear[ -]?drops?)\b/i.test(title))department='spring-wreath-garland';
  else if((/\btrees?\b/i.test(treeFormTitle)||!bare&&/\b(?:artificial\s+(?:bay\s+)?tree|natural\s+(?:wood\s+)?trunk|authentic\s+trunk)\b/i.test(String(p.specifications?.Type||'')+' '+exactText)||/\btopiar(?:y|ies)\b/i.test(title)&&/\b(?:trees?|trunk)\b/i.test(featureHead))&&!/\b(?:stems?|sprays?|picks?|branches|branch)\b/i.test(treeFormTitle))department='spring-tree';
  else if(bare)department='spring-stems';
  else if(/\b(?:potted|hanging\s+(?:flower\s+)?baskets?|window\s+box|(?:in|with)\s+(?:(?!not\b|no\b)\w+\s+){0,5}(?:pots?|vases?|planters?|baskets?|jugs?)|vase arrangement|pot arrangement)\b/i.test(title))department='spring-potted';
@@ -70,19 +87,35 @@ export function springSourceDecision(p){
  if(!department&&/\b(?:bouquet only|flower stem only|(?:supplied|pack|set)\b.{0,45}\bstems?\b|single stem|leaf stem|leaf spray|foliage spray)\b/i.test(offered))department='spring-stems';
  if(!department&&/\b(?:supplied\b.{0,50}\b(?:hanging basket|weighted pot|planter)|fully assembled\b.{0,35}\bhanging basket|flowers? in (?:a )?(?:basket|pot|vase))\b/i.test(offered))department='spring-potted';
  if(department==='spring-stems'&&!bare&&!/\b(?:bouquets?|picks?|stems?|sprays?|branches|branch|bunches|bunch|bundle)\b/i.test(title)&&/\b(?:arrives? potted|potted in|comes? in|supplied in|delivered in)\b.{0,55}\bpot\b/i.test(exactText))department='spring-potted';
- return{disposition:department?'candidate':'review',department,reason:department?'offered-botanical-object-needs-photo':'object-needs-source-and-photo-review',evidence:title,...(usageOnly?{seasonalUsageEvidence:{text:context[0],method:'retailer-end-use-suggestion-requires-native-review'}}:{})};
+ if(!department&&/\b(?:hanging (?:plant|ivy|fern|foliage)|wall[ -]mounted plant)\b/i.test(title))department='spring-potted';
+ return{disposition:department?'candidate':'review',department:springSpecialDepartment(p,department,description),formDepartment:department,reason:department?'offered-botanical-object-needs-photo':'object-needs-source-and-photo-review',evidence:title,...(usageOnly?{seasonalUsageEvidence:{text:context[0],method:'retailer-end-use-suggestion-requires-native-review'}}:{})};
 }
 export function springImageDecision(p,visual){
  const source=springSourceDecision(p);if(source.disposition==='exclude')return source;
- if(!p.detailsReady||!visual?.imageHash||p.springNativePhotoVerified!==true)return{...source,disposition:'review',reason:'exact-SKU-description-or-photo-missing'};
+ if(!visual?.imageHash||p.springNativePhotoVerified!==true)return{...source,disposition:'review',reason:'exact-SKU-description-or-photo-missing'};
+ const context={department:source.formDepartment||source.department,sourceText:(p.variantName||p.name||'')+' '+(p.detailsReady?springSourceText(p):''),allowListing:!p.detailsReady};
+ const photoEvidence=identifiableSpringPhoto(p,visual,context);
+ const trendEvidence=springTrendEvidence(visual);
  if(source.seasonalUsageEvidence)return{...source,disposition:'review',reason:'seasonal-end-use-text-requires-exact-source-and-native-photo-review',visual};
+ if(photoEvidence&&(photoEvidence.kind==='identifiable-partial'||!p.detailsReady)){
+  return {...source,disposition:'include',reason:'recognisable-official-SKU-photo-and-listed-botanical-form',visual,photoEvidence,
+   ...(!p.detailsReady&&{sourceDetailMode:'listing-photo-and-price'})};
+ }
+ if(!p.detailsReady)return{...source,disposition:'review',reason:'exact-SKU-description-or-photo-missing'};
  const scores=visual.season||{},bad=Math.max(scores.autumn||0,scores.christmas||0,scores.dried||0,scores.other||0),good=Math.max(scores.freshFlowers||0,scores.greenFoliage||0),top=visual.objects?.[0];
+ const normalForm=source.formDepartment||source.department,matchingForm=visual.objects?.find(o=>o.id===normalForm)?.score||0;
+ if(trendEvidence?.season==='spring'&&source.department&&matchingForm>=.25&&top?.id!=='other'&&(scores.other||0)<.42){
+  return {...source,disposition:'include',reason:'source-form-and-botanical-photo-with-seasonal-palette-support',visual,trendEvidence};
+ }
+ if(trendEvidence?.season==='autumn'&&top?.id!=='other'&&(scores.autumn||0)>.35&&source.department){
+  return {...source,disposition:'exclude',reason:'autumn-botanical-photo-with-seasonal-palette-support',visual,trendEvidence};
+ }
  if((scores.other||0)>good&&(scores.other||0)>.33){const complete=['kept','selected'].includes(p.previewAudit?.status)&&!(p.previewAudit.issues||[]).some(i=>['logo','diagram','detail','cropped'].includes(i)),other=top?.id==='other'&&top.score>=.65&&/\b(?:vases?|planters?|bottles?|mugs?|jugs?|ceramic|pottery|ornament|holders?|watering cans?)\b/i.test((p.variantName||'')+' '+(p.sourceDescription||''));return{...source,disposition:complete&&other?'exclude':'review',reason:complete&&other?'whole-source-photo-and-description-confirm-non-botanical-object':'non-product-photo-needs-replacement',visual};}
  if(bad>good&&bad>.33)return{...source,disposition:'review',reason:'source-photo-non-spring-or-source-conflict',visual};
  // A circular arrangement of loose stems, a basket or a logo can all look
  // like a wreath to a similarity model. The offered form must come from
  // product facts or an exact source-and-photo human review, never shape alone.
- const objectScore=visual.objects?.find(o=>o.id===source.department)?.score||0;
- if(!source.department||good<.30||bad>=good*.85||objectScore<.25||top?.id!==source.department&&objectScore<top.score-.12)return{...source,disposition:'review',reason:'source-photo-or-object-conflict',visual};
+ const objectScore=matchingForm;
+ if(!source.department||good<.30||bad>=good*.85||objectScore<.25||top?.id!==normalForm&&objectScore<(top?.score||0)-.12)return{...source,disposition:'review',reason:'source-photo-or-object-conflict',visual};
  return{...source,disposition:'include',reason:'exact-SKU-description-and-source-photo-agree',visual};
 }

@@ -6,7 +6,9 @@ import{applySpringManufacturerPhotos}from'./spring-manufacturer-photo.mjs';
 import{revalidateSpringReviews}from'./spring-review-fingerprint.mjs';
 import{applySpringReviewAmendments,boundSpringReviews,springReviewBindings}from'./spring-review-bindings.mjs';
 import fs from'node:fs/promises';import{springBodyColourFacts}from'./spring-colours.mjs';import{springReviewExcludes,springReviewedFamilyReferences}from'./spring-review-evidence.mjs';import{catalogueIdentityIndex}from'./catalogue-identities.mjs';import path from'node:path';import{createHash}from'node:crypto';import{fileURLToPath}from'node:url';
-import{SPRING_VERSION,SPRING_DEPARTMENTS,springSourceDecision,springImageDecision}from'../web/spring-model.mjs';
+import{SPRING_VERSION,SPRING_DEPARTMENTS,springSourceDecision,springImageDecision,springSpecialDepartment}from'../web/spring-model.mjs';
+import {springPhotoFlags} from '../web/spring-photo-policy.mjs';
+import {unrelatedProductPhoto} from '../web/sku-source-policy.mjs';
 import{exactNativeGalleryMember}from'./native-gallery-identity.mjs';
 import{readSpring}from'./update-spring.mjs';import{atomicJson}from'./sync.mjs';import{loadPolicy,detailFingerprint}from'./collection-policy.mjs';import{openCreditBudget}from'./credit-budget.mjs';import{createFirecrawlBrowserReader}from'./firecrawl-browser.mjs';
 import{materializeCommittedImage}from'./committed-image-file.mjs';import{optimiseProductPreviews,applyProductPreviews}from'./product-previews.mjs';
@@ -56,12 +58,45 @@ export async function reviewSpring({repair=true}={}){
   }
   const included=[],excluded=[],pending=[];
   for(const p of snapshot.products){const hash=p.originalImageEvidence?.sha256||p.imageCacheEvidence?.sha256,visual=cache.entries[hash],photoUrl=p.originalImageEvidence?.sourceUrl||p.imageCacheEvidence?.sourceUrl;p.springNativePhotoVerified=Boolean(p.originalImages?.some(g=>g.url===photoUrl&&exactNativeGalleryMember(p,g)));let decision=springImageDecision(p,visual);const manual=reviews.products[p.sku];
-   const listingBound=springReviewExcludes(p,manual);const manualBound=manual?.disposition==='exclude'?listingBound:(p.detailsReady&&p.springNativePhotoVerified&&manual?.imageHash===hash&&manual.sourceContentHash===p.detailEvidence?.sourceContentHash);if(manual&&manualBound&&['include','exclude','review'].includes(manual.disposition)&&manual.reason){decision={...decision,...manual,method:'human-source-description-and-native-photo-review'};}
+   const listingBound=springReviewExcludes(p,manual);const manualBound=manual?.disposition==='exclude'?listingBound:(p.detailsReady&&p.springNativePhotoVerified&&manual?.imageHash===hash&&manual.sourceContentHash===p.detailEvidence?.sourceContentHash);
+   const partialEnough=decision.photoEvidence?.kind==='identifiable-partial'&&manual?.disposition==='review'&&
+    /close-up|cropp|partially obscured|stem ends|whole-product|whole plant|full-product/i.test(manual.reason||'')&&
+    !/unrelated|different.*variant|logo|disagree|conflict|ambiguous|only.*(?:pot|planter)/i.test(manual.reason||'');
+   if(manual&&manualBound&&!partialEnough&&['include','exclude','review'].includes(manual.disposition)&&manual.reason){decision={...decision,...manual,method:'human-source-description-and-native-photo-review'};}
    const humanFrame=manualBound&&springHumanFrameAudit(p,manual);if(humanFrame)p.previewAudit=humanFrame;
-   if(decision.disposition==='include'&&p.previewImage?.originalSha256&&p.previewImage.originalSha256!==p.originalImageEvidence?.sha256)decision={...decision,disposition:'review',reason:'preview-native-body-digest-changed'};
-   if(decision.disposition==='include'&&p.previewImage?.sourceUrl&&p.previewImage.sourceUrl!==p.originalImageEvidence?.sourceUrl)decision={...decision,disposition:'review',reason:'selected-preview-native-original-not-verified'};
-   if(decision.disposition==='include'&&(!['kept','selected'].includes(p.previewAudit?.status)||(p.previewAudit?.issues||[]).some(i=>['logo','diagram','detail','cropped'].includes(i))))decision={...decision,disposition:'review',reason:'native-photo-preview-needs-full-product-frame'};
-   if(decision.disposition==='include'){const facts=springDimensionFacts(p,decision.department,{products:snapshot.products,review:manualBound?manual:null});p.springDimensionAudit={status:facts.status,...facts.audit};p.dimensions=facts.dimensions;if(facts.status==='unresolved')decision={...decision,disposition:'review',reason:'exact-SKU-tree-height-source-conflict'};}
+   if(unrelatedProductPhoto(p))decision={...decision,disposition:'exclude',reason:'unrelated-product-photo'};
+   const partial=decision.photoEvidence?.kind==='identifiable-partial';
+   const mismatchedPreview=(p.previewImage?.originalSha256&&p.previewImage.originalSha256!==p.originalImageEvidence?.sha256)||
+    (p.previewImage?.sourceUrl&&p.previewImage.sourceUrl!==p.originalImageEvidence?.sourceUrl);
+   if(decision.disposition==='include'&&mismatchedPreview){
+    if(partial&&p.originalCachedImageUrl){
+     delete p.previewImage;
+     p.cachedImageUrl=p.originalCachedImageUrl;
+    }else decision={...decision,disposition:'review',reason:'selected-preview-native-original-not-verified'};
+   }
+   const unacceptable=springPhotoFlags(p).some(i=>['logo','diagram','packaging','banner','watermark-only'].includes(i)||!partial&&['detail','cropped'].includes(i));
+   if(decision.disposition==='include'&&(unacceptable||!partial&&!['kept','selected'].includes(p.previewAudit?.status)))
+    decision={...decision,disposition:'review',reason:'recognisable-exact-product-photo-required'};
+   if(decision.disposition==='include'){
+    const physicalForm=decision.formDepartment||decision.department;
+    const photoFacts=manualBound?manual.photoFacts:null;
+    if(photoFacts?.imageHash===hash&&photoFacts?.sourceContentHash===p.detailEvidence?.sourceContentHash){
+     const {speciesZh,speciesEn,quantity,completeSetVisible}=photoFacts;
+     p.springPhotoFacts={
+      ...(typeof speciesZh==='string'&&/^[\p{Script=Han}／、· -]{1,40}$/u.test(speciesZh)&&typeof speciesEn==='string'&&/^[a-z][a-z .'-]{1,60}$/i.test(speciesEn)?{speciesZh,speciesEn}:{}),
+      ...(completeSetVisible===true&&Number.isInteger(quantity)&&quantity>0?{quantity}:{})
+     };
+    }else delete p.springPhotoFacts;
+    decision.department=springSpecialDepartment(p,decision.department);
+    if(decision.sourceDetailMode)p.sourceDetailMode=decision.sourceDetailMode;
+    else delete p.sourceDetailMode;
+    if(!decision.sourceDetailMode){
+     const facts=springDimensionFacts(p,physicalForm,{products:snapshot.products,review:manualBound?manual:null});
+     p.springDimensionAudit={status:facts.status,...facts.audit};p.dimensions=facts.dimensions;
+     if(facts.status==='unresolved')p.titleResolvedConflict={source:'official-listing-title',size:true,note:'The recorded size disagreement uses the exact listing title in product views.'};
+     else if(p.titleResolvedConflict?.size)delete p.titleResolvedConflict;
+    }
+   }
    p.springAudit={version:SPRING_VERSION,...decision,visual:undefined,imageHash:hash||null,sourceContentHash:p.detailEvidence?.sourceContentHash||null,checkedAt:new Date().toISOString()};
    if(decision.disposition==='include'){const material=materialFacts(p.specifications||{},springSourceText(p));p.material=material.label;p.materialEvidence=material;const originalGallery=p.originalImages?.filter(g=>exactNativeGalleryMember(p,g))||[],nativeUrls=new Set(originalGallery.map(g=>g.url)),thumbUrls=new Set(originalGallery.map(g=>g.thumbnail));p.sourceFamilyReferenceImages=[...new Set(p.images||[])].filter(u=>!nativeUrls.has(u)&&!thumbUrls.has(u)).map(url=>({url,reason:'官网同系列参考图；不作为此 SKU 的商品原图 · Source family reference, not this SKU native photo'}));p.sourceFamilyReferenceImages.push(...springReviewedFamilyReferences(p,manual));delete p.style;p.department=decision.department;p.departmentIds=[decision.department];p.classificationEvidence={id:decision.department,method:'exact-SKU-description-and-local-image-season-audit',requiresReview:false};
     p.paletteEvidence=springBodyColourFacts(p,visual);if(manualBound&&manual?.disposition==='include'&&Array.isArray(manual.colours)&&manual.colours.length)p.paletteEvidence={...p.paletteEvidence,colours:manual.colours,method:'human-source-description-and-exact-native-photo-colour-review',reviewed:true};p.colorValues=p.paletteEvidence.colours;p.treeColor=p.colorValues?.join(' / ')||'颜色待核验';
