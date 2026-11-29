@@ -1,3 +1,4 @@
+import {autumnHumanReview} from './autumn-reviewed-evidence.mjs';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {AUTUMN_DEPARTMENTS,autumnDepartment,autumnPhotoDecision,autumnTextSupportsPalette} from '../web/autumn-model.mjs';
@@ -39,6 +40,7 @@ function listedProduct(row,observedAt,old){
 }
 
 export async function updateAutumn(){
+ const reviewed=await read('autumn/verified-reviews.json',{});
  const previous=await read('autumn/catalogue.json',{}),spring=await read('spring/source.json',{}),
   priorVisual=await read('spring/visual-cache.json',{}),cache=await read('autumn/visual-cache.json',{entries:{}}),
   previousPhotos=await read('autumn/native-index.json',{entries:{}});
@@ -128,7 +130,8 @@ export async function updateAutumn(){
     }
    }
    for(const {product:p,officialAutumn,photoFailure} of batch){
-    const visual=visualFor(p.originalImageEvidence?.sha256),result=autumnPhotoDecision(p,visual,{officialAutumn});
+    const visual=visualFor(p.originalImageEvidence?.sha256),human=autumnHumanReview(p,reviewed.products?.[p.sku],p.originalImageEvidence);
+    const result=human&&(!springSkus.has(p.sku)||explicit.test(p.variantName||p.name))?human:autumnPhotoDecision(p,visual,{officialAutumn});
     if(result.state==='exclude')continue;
     if(result.state==='review'){pending.push({sku:p.sku,name:p.variantName,sourceUrl:p.sourceUrl,firstNewObservedAt:p.firstNewObservedAt,...result,...(photoFailure?{photoFailure}:{})});continue;}
     p.autumnEvidence={...result,officialAutumn,imageHash:visual.imageHash};

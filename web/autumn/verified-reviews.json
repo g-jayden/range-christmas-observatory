@@ -1,0 +1,890 @@
+{
+  "observedAt": "2026-11-29T14:36:14.955Z",
+  "products": {
+    "94924": {
+      "row": {
+        "sku": "94924",
+        "variantName": "Pampas in Amber Vase Arrangement - Neutral",
+        "name": "Pampas in Amber Vase Arrangement",
+        "variantId": "6674632",
+        "variantPath": "home-furnishings-and-decor/vases-and-artificial-plants/artificial-plants/pampas-in-amber-vase-arrangement#94924",
+        "price": 999,
+        "inStock": true,
+        "variantImageUrl": "https://www.therange.co.uk/media/2/1/1716213005_11_7689.jpg",
+        "listingVariantImageUrl": null,
+        "brand": "N/A",
+        "id": "1323073",
+        "originalPrice": 999,
+        "newIn": false
+      },
+      "matchedOfficialOffer": {
+        "sku": "94924",
+        "priceGBP": 9.99,
+        "inStock": true,
+        "sourceUrl": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-plants/pampas-in-amber-vase-arrangement#94924"
+      },
+      "selected": {
+        "url": "https://www.therange.co.uk/media/2/1/1716213004_11_1897.jpg",
+        "thumbnail": "https://www.therange.co.uk/media/2/1/1716213005_11_7689.jpg",
+        "variantId": "6674632",
+        "selectedSku": "94924"
+      },
+      "images": [
+        {
+          "url": "https://www.therange.co.uk/media/2/1/1716213004_11_1897.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/2/1/1716213005_11_7689.jpg",
+          "variantId": "6674632",
+          "selectedSku": "94924",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-plants/pampas-in-amber-vase-arrangement#94924"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/2/0/1716213023_11_5972.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/2/0/1716213024_11_6505.jpg",
+          "variantId": "6674632",
+          "selectedSku": "94924",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-plants/pampas-in-amber-vase-arrangement#94924"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/9/4/1716213037_11_5673.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/9/4/1716213037_11_5679.jpg",
+          "variantId": "6674632",
+          "selectedSku": "94924",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-plants/pampas-in-amber-vase-arrangement#94924"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/5/2/1716213049_11_4082.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/5/2/1716213050_11_2774.jpg",
+          "variantId": "6674632",
+          "selectedSku": "94924",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-plants/pampas-in-amber-vase-arrangement#94924"
+        }
+      ],
+      "scrapeId": "01a227c7-b7bd-7192-b276-12fb7cf416c0",
+      "imageHash": "750aa228d0a8c4b743dd4eacf383e90d125266bb1ec2d61cb5d13d7a5ef84291",
+      "reviewedForm": "autumn-potted",
+      "colours": [
+        "褐色"
+      ],
+      "frameNote": "Exact original shows dried-look beige pampas supplied in the amber vase; the complete offered arrangement is visible.",
+      "reviewedAt": "2026-11-29T14:52:45.418Z",
+      "description": {
+        "exactSingleSku": true,
+        "sourceText": "## Features\n- Neutral colour scheme\n- Large fluffy pampas grass\n- Ideal for any living space\n\n## Information\nThe Pampas in Amber Vase Arrangement is the perfect Pampas arrangement for your home, adding a pop of colour and a natural feel to any space. The stunning piece will help to add interest to spare corners of your room thanks to the large fluffy pampas stems and will provide a great finishing touch thanks to the neutral tones and amber glass. It's sure to look gorgeous on accent tables, shelves, and mantelpieces.",
+        "specifications": {
+          "Height": "73cm",
+          "Width": "28cm",
+          "Depth": "28cm",
+          "Weight": "500g",
+          "Material": "Glass",
+          "Colour": "Neutral"
+        }
+      }
+    },
+    "1174179": {
+      "row": {
+        "sku": "1174179",
+        "variantName": "Halloween Pumpkin Maple Leaves Wreath - Orange",
+        "name": "Halloween Pumpkin Maple Leaves Wreath",
+        "variantId": "526132",
+        "variantPath": "occasions-and-themes/halloween/halloween-decorations/halloween-home-decorations/window-and-door-decorations/halloween-pumpkin-maple-leaves-wreath#1174179",
+        "price": 1386,
+        "inStock": true,
+        "variantImageUrl": "https://www.therange.co.uk/media/0/3/1789946440_9898.jpg",
+        "listingVariantImageUrl": null,
+        "brand": "Livingandhome",
+        "id": "380488",
+        "originalPrice": 1386,
+        "newIn": false
+      },
+      "matchedOfficialOffer": {
+        "sku": "1174179",
+        "priceGBP": 13.86,
+        "inStock": true,
+        "sourceUrl": "https://www.therange.co.uk/occasions-and-themes/halloween/halloween-decorations/halloween-home-decorations/window-and-door-decorations/halloween-pumpkin-maple-leaves-wreath"
+      },
+      "selected": {
+        "url": "https://www.therange.co.uk/media/3/0/1789946440_9798.jpg",
+        "thumbnail": "https://www.therange.co.uk/media/0/3/1789946440_9898.jpg",
+        "variantId": "526132",
+        "selectedSku": "1174179"
+      },
+      "images": [
+        {
+          "url": "https://www.therange.co.uk/media/1/3/1631161234_12_8491.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/1/3/1631161236_12_8055.jpg",
+          "variantId": "526132",
+          "selectedSku": "1174179",
+          "source": "https://www.therange.co.uk/occasions-and-themes/halloween/halloween-decorations/halloween-home-decorations/window-and-door-decorations/halloween-pumpkin-maple-leaves-wreath"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/3/0/1789946440_9798.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/0/3/1789946440_9898.jpg",
+          "variantId": "526132",
+          "selectedSku": "1174179",
+          "source": "https://www.therange.co.uk/occasions-and-themes/halloween/halloween-decorations/halloween-home-decorations/window-and-door-decorations/halloween-pumpkin-maple-leaves-wreath"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/1/6/1631161185_12_5689.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/1/6/1631161187_12_2456.jpg",
+          "variantId": "526132",
+          "selectedSku": "1174179",
+          "source": "https://www.therange.co.uk/occasions-and-themes/halloween/halloween-decorations/halloween-home-decorations/window-and-door-decorations/halloween-pumpkin-maple-leaves-wreath"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/2/9/1631161200_12_7907.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/2/9/1631161202_12_7764.jpg",
+          "variantId": "526132",
+          "selectedSku": "1174179",
+          "source": "https://www.therange.co.uk/occasions-and-themes/halloween/halloween-decorations/halloween-home-decorations/window-and-door-decorations/halloween-pumpkin-maple-leaves-wreath"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/2/8/1631161204_12_1459.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/2/8/1631161205_12_9209.jpg",
+          "variantId": "526132",
+          "selectedSku": "1174179",
+          "source": "https://www.therange.co.uk/occasions-and-themes/halloween/halloween-decorations/halloween-home-decorations/window-and-door-decorations/halloween-pumpkin-maple-leaves-wreath"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/3/0/1631161210_12_8212.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/3/0/1631161212_12_4423.jpg",
+          "variantId": "526132",
+          "selectedSku": "1174179",
+          "source": "https://www.therange.co.uk/occasions-and-themes/halloween/halloween-decorations/halloween-home-decorations/window-and-door-decorations/halloween-pumpkin-maple-leaves-wreath"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/2/2/1631161229_12_7902.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/2/2/1631161231_12_6507.jpg",
+          "variantId": "526132",
+          "selectedSku": "1174179",
+          "source": "https://www.therange.co.uk/occasions-and-themes/halloween/halloween-decorations/halloween-home-decorations/window-and-door-decorations/halloween-pumpkin-maple-leaves-wreath"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/2/4/1789946443_5900.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/9/7/1789946443_7601.jpg",
+          "variantId": "526132",
+          "selectedSku": "1174179",
+          "source": "https://www.therange.co.uk/occasions-and-themes/halloween/halloween-decorations/halloween-home-decorations/window-and-door-decorations/halloween-pumpkin-maple-leaves-wreath"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/0/7/1789946481_6227.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/8/4/1789946480_8037.jpg",
+          "variantId": "526132",
+          "selectedSku": "1174179",
+          "source": "https://www.therange.co.uk/occasions-and-themes/halloween/halloween-decorations/halloween-home-decorations/window-and-door-decorations/halloween-pumpkin-maple-leaves-wreath"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/8/5/1789946725_2955.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/0/9/1789946724_2986.jpg",
+          "variantId": "526132",
+          "selectedSku": "1174179",
+          "source": "https://www.therange.co.uk/occasions-and-themes/halloween/halloween-decorations/halloween-home-decorations/window-and-door-decorations/halloween-pumpkin-maple-leaves-wreath"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/0/4/1789946727_5066.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/1/2/1789946727_4539.jpg",
+          "variantId": "526132",
+          "selectedSku": "1174179",
+          "source": "https://www.therange.co.uk/occasions-and-themes/halloween/halloween-decorations/halloween-home-decorations/window-and-door-decorations/halloween-pumpkin-maple-leaves-wreath"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/0/4/1789946730_2825.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/5/9/1789946729_2713.jpg",
+          "variantId": "526132",
+          "selectedSku": "1174179",
+          "source": "https://www.therange.co.uk/occasions-and-themes/halloween/halloween-decorations/halloween-home-decorations/window-and-door-decorations/halloween-pumpkin-maple-leaves-wreath"
+        }
+      ],
+      "scrapeId": "01a227c7-b3d3-7785-90bd-3a9cd3b65fb8",
+      "imageHash": "d867b784a42e5dd060c0d6cd4fd01a70a2c571c83a61ecf35a85eee7bf88f46f",
+      "reviewedForm": "autumn-wreath",
+      "colours": [
+        "橙色",
+        "褐色"
+      ],
+      "frameNote": "The complete lit autumn leaf-and-pumpkin ring hangs above the fireplace. The mantel garland is room styling.",
+      "reviewedAt": "2026-11-29T14:52:45.418Z",
+      "description": {
+        "exactSingleSku": true,
+        "sourceText": "## Information\nFeaturing an assortment of natural-looking maple leaves, ripe pumpkins and berries springing from a woven branch ring, our wreath exudes strong festive vibes. When lit at night, the wreath looks even more amazing and oozes an eerie atmosphere with the spooky pumpkin, bet you will love it. Hang it on the door for a delightful addition.",
+        "specifications": {
+          "Length": "40cm",
+          "Width": "40cm",
+          "Height": "40cm",
+          "Weight": "0.15kg",
+          "Batteries Required": "Yes",
+          "Suitable for Ages": "10+",
+          "Material": "Plastic",
+          "Shipping Weight": "0.15kg",
+          "Depth": "40cm"
+        }
+      }
+    },
+    "1720008": {
+      "row": {
+        "sku": "1720008",
+        "variantName": "Autumn Harvest Pumpkin Door Wreath",
+        "name": "Autumn Wreath with Pumpkins - 30cm",
+        "variantId": "11913954",
+        "variantPath": "home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/autumn-wreath-with-pumpkins-30cm#1720008",
+        "price": 2399,
+        "inStock": true,
+        "variantImageUrl": "https://www.therange.co.uk/media/9/9/1795018215_8187.png",
+        "listingVariantImageUrl": "https://www.therange.co.uk/media/9/9/1795018215_8187.png",
+        "brand": "NoBrand",
+        "id": "4834704",
+        "originalPrice": 2399,
+        "newIn": false
+      },
+      "selected": {
+        "url": "https://www.therange.co.uk/media/7/4/1795018215_2859.png",
+        "thumbnail": "https://www.therange.co.uk/media/9/9/1795018215_8187.png",
+        "variantId": "11913954",
+        "selectedSku": "1720008",
+        "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/autumn-wreath-with-pumpkins-30cm#1720008"
+      },
+      "images": [
+        {
+          "url": "https://www.therange.co.uk/media/7/4/1795018215_2859.png",
+          "thumbnail": "https://www.therange.co.uk/media/9/9/1795018215_8187.png",
+          "variantId": "11913954",
+          "selectedSku": "1720008",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/autumn-wreath-with-pumpkins-30cm#1720008"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/2/3/1795018218_8958.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/5/9/1795018217_8309.jpg",
+          "variantId": "11913954",
+          "selectedSku": "1720008",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/autumn-wreath-with-pumpkins-30cm#1720008"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/4/8/1795018221_1796.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/1/0/1795018220_8676.jpg",
+          "variantId": "11913954",
+          "selectedSku": "1720008",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/autumn-wreath-with-pumpkins-30cm#1720008"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/4/2/1795018222_5631.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/8/5/1795018221_5920.jpg",
+          "variantId": "11913954",
+          "selectedSku": "1720008",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/autumn-wreath-with-pumpkins-30cm#1720008"
+        }
+      ],
+      "matchedOfficialOffer": {
+        "sku": "1720008",
+        "priceGBP": 23.99,
+        "inStock": true,
+        "sourceUrl": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/autumn-wreath-with-pumpkins-30cm#1720008"
+      },
+      "scrapeId": "01a227c9-7716-7275-b4c5-62fd64f0dcfb",
+      "imageHash": "390f4ab849a87de4cd25538f20148cd1f7669219f796023fbfa32f5b41b90fbc",
+      "reviewedForm": "autumn-wreath",
+      "colours": [
+        "褐色",
+        "橙色",
+        "红色",
+        "绿色"
+      ],
+      "frameNote": "The complete harvest wreath contains brown pine cones, muted olive leaves, orange pumpkins and red berries.",
+      "reviewedAt": "2026-11-29T14:52:45.420Z",
+      "description": {
+        "exactSingleSku": true,
+        "sourceText": "## Features\n- Realistic pumpkin details\n- Rich autumn foliage\n- Ideal for front doors and porches\n- Suits indoor display too\n- Warm welcoming harvest style\n- Reusable every autumn\n\n## Information\nThis pumpkin wreath brings warmth, colour and character to the home during the harvest season. It combines rich autumn foliage, seasonal accents and realistic pumpkins for a welcoming display. Hang it on a front door, wall or porch, or use it indoors. Durable materials allow it to be reused season after season.",
+        "specifications": {
+          "Height": "10cm",
+          "Length": "30cm",
+          "Width": "30cm",
+          "Weight": "1kg",
+          "Shipping Weight": "1.1kg",
+          "Colour": "Autumn Orange"
+        }
+      }
+    },
+    "4554637": {
+      "row": {
+        "sku": "4554637",
+        "variantName": "Artificial Luxury Pampas Stem 116cm - Tan",
+        "name": "Artificial Luxury Pampas Stem 116cm",
+        "variantId": "2742621",
+        "variantPath": "home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm#4554637",
+        "price": 999,
+        "inStock": true,
+        "variantImageUrl": "https://www.therange.co.uk/media/3/5/1778857278_4578.jpg",
+        "listingVariantImageUrl": null,
+        "brand": "Kingsbury Gifts",
+        "id": "873486",
+        "originalPrice": 999,
+        "newIn": false
+      },
+      "matchedOfficialOffer": {
+        "sku": "4554637",
+        "priceGBP": 9.99,
+        "inStock": true,
+        "sourceUrl": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm/"
+      },
+      "selected": {
+        "url": "https://www.therange.co.uk/media/7/6/1778857278_9484.jpg",
+        "thumbnail": "https://www.therange.co.uk/media/3/5/1778857278_4578.jpg",
+        "variantId": "2742621",
+        "selectedSku": "4554637"
+      },
+      "images": [
+        {
+          "url": "https://www.therange.co.uk/media/7/6/1778857278_9484.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/3/5/1778857278_4578.jpg",
+          "variantId": "2742621",
+          "selectedSku": "4554637",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm/"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/2/4/1681840213_12_2572.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/2/4/1681840215_12_8907.jpg",
+          "variantId": "2742621",
+          "selectedSku": "4554637",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm/"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/8/4/1681840230_12_4709.png",
+          "thumbnail": "https://www.therange.co.uk/media/8/4/1681840236_12_5106.png",
+          "variantId": "2742621",
+          "selectedSku": "4554637",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm/"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/9/1/1778857428_5136.png",
+          "thumbnail": "https://www.therange.co.uk/media/4/9/1778857428_3007.png",
+          "variantId": "2742621",
+          "selectedSku": "4554637",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm/"
+        }
+      ],
+      "scrapeId": "01a227c7-ad52-776d-b241-14e420d5fdc4",
+      "imageHash": "f731398b16b33aa13886d64d0381d89940690cec9d68602880b7eb407deb4334",
+      "reviewedForm": "autumn-stems",
+      "colours": [
+        "褐色"
+      ],
+      "frameNote": "Whole individual dried-look tan pampas plume with stem. Exact variant and source offer agree.",
+      "reviewedAt": "2026-11-29T14:52:45.415Z"
+    },
+    "4881556": {
+      "row": {
+        "sku": "4881556",
+        "variantName": "Artificial Luxury Pampas Stem 116cm - Sage Green",
+        "name": "Artificial Luxury Pampas Stem 116cm",
+        "variantId": "2742603",
+        "variantPath": "home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm#4881556",
+        "price": 999,
+        "inStock": true,
+        "variantImageUrl": "https://www.therange.co.uk/media/5/7/1778858504_2455.jpg",
+        "listingVariantImageUrl": null,
+        "brand": "Kingsbury Gifts",
+        "id": "873486",
+        "originalPrice": 999,
+        "newIn": false
+      },
+      "matchedOfficialOffer": {
+        "sku": "4881556",
+        "priceGBP": 9.99,
+        "inStock": true,
+        "sourceUrl": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm/"
+      },
+      "selected": {
+        "url": "https://www.therange.co.uk/media/5/0/1778858504_4027.jpg",
+        "thumbnail": "https://www.therange.co.uk/media/5/7/1778858504_2455.jpg",
+        "variantId": "2742603",
+        "selectedSku": "4881556"
+      },
+      "images": [
+        {
+          "url": "https://www.therange.co.uk/media/5/0/1778858504_4027.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/5/7/1778858504_2455.jpg",
+          "variantId": "2742603",
+          "selectedSku": "4881556",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm/"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/9/2/1681839002_12_1636.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/9/2/1681839004_12_7115.jpg",
+          "variantId": "2742603",
+          "selectedSku": "4881556",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm/"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/8/5/1681839090_12_4709.png",
+          "thumbnail": "https://www.therange.co.uk/media/8/5/1681839096_12_7979.png",
+          "variantId": "2742603",
+          "selectedSku": "4881556",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm/"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/7/5/1778858506_9282.png",
+          "thumbnail": "https://www.therange.co.uk/media/2/7/1778858506_4154.png",
+          "variantId": "2742603",
+          "selectedSku": "4881556",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm/"
+        }
+      ],
+      "scrapeId": "01a227c7-ad52-776d-b241-14e420d5fdc4",
+      "imageHash": "5e19b74ff324d2d09b8c466253419dfe494ee41fd20dc1e83f60e4124cf1d008",
+      "reviewedForm": "autumn-stems",
+      "colours": [
+        "绿色",
+        "褐色"
+      ],
+      "frameNote": "Muted grey-olive and tan dried-look pampas, with the entire loose plume and stem visible. The exact SKU is the supplier's Sage Green option.",
+      "reviewedAt": "2026-11-29T14:52:45.415Z"
+    },
+    "6396665": {
+      "row": {
+        "sku": "6396665",
+        "variantName": "Artificial Luxury Pampas Stem 116cm - Biscotti",
+        "name": "Artificial Luxury Pampas Stem 116cm",
+        "variantId": "2742594",
+        "variantPath": "home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm#6396665",
+        "price": 999,
+        "inStock": true,
+        "variantImageUrl": "https://www.therange.co.uk/media/5/8/1778858838_3784.jpg",
+        "listingVariantImageUrl": null,
+        "brand": "Kingsbury Gifts",
+        "id": "873486",
+        "originalPrice": 999,
+        "newIn": false
+      },
+      "matchedOfficialOffer": {
+        "sku": "6396665",
+        "priceGBP": 9.99,
+        "inStock": true,
+        "sourceUrl": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm/"
+      },
+      "selected": {
+        "url": "https://www.therange.co.uk/media/1/3/1778858838_2912.jpg",
+        "thumbnail": "https://www.therange.co.uk/media/5/8/1778858838_3784.jpg",
+        "variantId": "2742594",
+        "selectedSku": "6396665"
+      },
+      "images": [
+        {
+          "url": "https://www.therange.co.uk/media/1/3/1778858838_2912.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/5/8/1778858838_3784.jpg",
+          "variantId": "2742594",
+          "selectedSku": "6396665",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm/"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/8/9/1681838365_12_6705.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/8/9/1681838368_12_7560.jpg",
+          "variantId": "2742594",
+          "selectedSku": "6396665",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm/"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/6/5/1681838380_12_6951.png",
+          "thumbnail": "https://www.therange.co.uk/media/6/5/1681838387_12_5889.png",
+          "variantId": "2742594",
+          "selectedSku": "6396665",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm/"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/3/1/1778858840_2182.png",
+          "thumbnail": "https://www.therange.co.uk/media/2/1/1778858840_9924.png",
+          "variantId": "2742594",
+          "selectedSku": "6396665",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm/"
+        }
+      ],
+      "scrapeId": "01a227c7-ad52-776d-b241-14e420d5fdc4",
+      "imageHash": "e42a88fb4afafbc3bf0af5faf85b3c9a2f591ef5061ca2f24b93be09cdec4930",
+      "reviewedForm": "autumn-stems",
+      "colours": [
+        "褐色"
+      ],
+      "frameNote": "Whole biscuit-gold dried-look pampas plume. The stem is sold without a container.",
+      "reviewedAt": "2026-11-29T14:52:45.415Z"
+    },
+    "6471707": {
+      "row": {
+        "sku": "6471707",
+        "variantName": "Halloween Wreath Hanging Pumpkin Ghost Face Spider Maple Leaves - Orange",
+        "name": "Halloween Wreath Hanging Pumpkin Ghost Face Spider Maple Leaves",
+        "variantId": "2238843",
+        "variantPath": "p/halloween-wreath-hanging-pumpkin-ghost-face-spider-maple-leaves/m6471707#6471707",
+        "price": 1472,
+        "inStock": true,
+        "variantImageUrl": "https://www.therange.co.uk/media/3/9/1789857331_1720.jpg",
+        "listingVariantImageUrl": null,
+        "brand": "Livingandhome",
+        "id": "584676",
+        "originalPrice": 1472,
+        "newIn": false
+      },
+      "matchedOfficialOffer": {
+        "sku": "6471707",
+        "priceGBP": 14.72,
+        "inStock": true,
+        "sourceUrl": "https://www.therange.co.uk/p/halloween-wreath-hanging-pumpkin-ghost-face-spider-maple-leaves/m6471707#6471707"
+      },
+      "selected": {
+        "url": "https://www.therange.co.uk/media/2/1/1789857331_2249.jpg",
+        "thumbnail": "https://www.therange.co.uk/media/3/9/1789857331_1720.jpg",
+        "variantId": "2238843",
+        "selectedSku": "6471707"
+      },
+      "images": [
+        {
+          "url": "https://www.therange.co.uk/media/2/4/1692761310_12_4275.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/2/4/1692761312_12_9013.jpg",
+          "variantId": "2238843",
+          "selectedSku": "6471707",
+          "source": "https://www.therange.co.uk/p/halloween-wreath-hanging-pumpkin-ghost-face-spider-maple-leaves/m6471707#6471707"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/2/1/1789857331_2249.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/3/9/1789857331_1720.jpg",
+          "variantId": "2238843",
+          "selectedSku": "6471707",
+          "source": "https://www.therange.co.uk/p/halloween-wreath-hanging-pumpkin-ghost-face-spider-maple-leaves/m6471707#6471707"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/0/3/1662518167_12_3932.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/0/3/1662518170_12_7145.jpg",
+          "variantId": "2238843",
+          "selectedSku": "6471707",
+          "source": "https://www.therange.co.uk/p/halloween-wreath-hanging-pumpkin-ghost-face-spider-maple-leaves/m6471707#6471707"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/9/0/1662518173_12_6889.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/9/0/1662518175_12_9995.jpg",
+          "variantId": "2238843",
+          "selectedSku": "6471707",
+          "source": "https://www.therange.co.uk/p/halloween-wreath-hanging-pumpkin-ghost-face-spider-maple-leaves/m6471707#6471707"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/4/7/1662518197_12_3715.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/4/7/1662518199_12_7637.jpg",
+          "variantId": "2238843",
+          "selectedSku": "6471707",
+          "source": "https://www.therange.co.uk/p/halloween-wreath-hanging-pumpkin-ghost-face-spider-maple-leaves/m6471707#6471707"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/0/4/1692761290_12_1734.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/0/4/1692761292_12_3718.jpg",
+          "variantId": "2238843",
+          "selectedSku": "6471707",
+          "source": "https://www.therange.co.uk/p/halloween-wreath-hanging-pumpkin-ghost-face-spider-maple-leaves/m6471707#6471707"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/7/0/1789857334_2065.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/3/2/1789857333_7394.jpg",
+          "variantId": "2238843",
+          "selectedSku": "6471707",
+          "source": "https://www.therange.co.uk/p/halloween-wreath-hanging-pumpkin-ghost-face-spider-maple-leaves/m6471707#6471707"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/7/9/1789857336_4645.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/8/6/1789857336_1276.jpg",
+          "variantId": "2238843",
+          "selectedSku": "6471707",
+          "source": "https://www.therange.co.uk/p/halloween-wreath-hanging-pumpkin-ghost-face-spider-maple-leaves/m6471707#6471707"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/6/0/1789857338_9775.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/5/6/1789857338_1372.jpg",
+          "variantId": "2238843",
+          "selectedSku": "6471707",
+          "source": "https://www.therange.co.uk/p/halloween-wreath-hanging-pumpkin-ghost-face-spider-maple-leaves/m6471707#6471707"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/4/3/1789857341_3364.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/6/1/1789857341_5123.jpg",
+          "variantId": "2238843",
+          "selectedSku": "6471707",
+          "source": "https://www.therange.co.uk/p/halloween-wreath-hanging-pumpkin-ghost-face-spider-maple-leaves/m6471707#6471707"
+        }
+      ],
+      "scrapeId": "01a227c7-b496-72f6-a3b9-5a73192b72dc",
+      "imageHash": "7462340c976365692c2901d0b0a5bdadf1919662498a228fb347f9187fd5b049",
+      "reviewedForm": "autumn-wreath",
+      "colours": [
+        "橙色",
+        "黄色"
+      ],
+      "frameNote": "Complete orange-and-yellow leaf ring on the door. The large pumpkin outside and surrounding decor are separate styling props.",
+      "reviewedAt": "2026-11-29T14:52:45.419Z",
+      "description": {
+        "exactSingleSku": true,
+        "sourceText": "## Features\n- 40 cm autumn maple leaf wreath with pumpkins\n- High-quality durable materials for long-time use\n- Lightweight to hang on doors, trees etc\n- Suitable for indoor and outdoor decoration\n\n## Information\nThis wreath features fall orange maple leaves, pumpkins and a Halloween skull flowing from a woven branch ring base. A backing of twig tips and berry cluster trimmings create added seasonal appeal. Display this autumn accented wreath on doors, walls and windows in indoor or covered outdoor locations.",
+        "specifications": {
+          "Length": "40cm",
+          "Width": "40cm",
+          "Weight": "0.3kg",
+          "Shipping Weight": "0.4kg",
+          "Waterproof": "Yes",
+          "Fire Retardant": "Yes",
+          "Height": "40cm",
+          "Assembly Required": "Yes",
+          "Material": "Plastic"
+        }
+      }
+    },
+    "6533277": {
+      "row": {
+        "sku": "6533277",
+        "variantName": "Artificial Luxury Pampas Stem 116cm - Taupe",
+        "name": "Artificial Luxury Pampas Stem 116cm",
+        "variantId": "2742609",
+        "variantPath": "home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm#6533277",
+        "price": 999,
+        "inStock": true,
+        "variantImageUrl": "https://www.therange.co.uk/media/2/3/1778857219_6886.jpg",
+        "listingVariantImageUrl": null,
+        "brand": "Kingsbury Gifts",
+        "id": "873486",
+        "originalPrice": 999,
+        "newIn": false
+      },
+      "matchedOfficialOffer": {
+        "sku": "6533277",
+        "priceGBP": 9.99,
+        "inStock": true,
+        "sourceUrl": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm/"
+      },
+      "selected": {
+        "url": "https://www.therange.co.uk/media/8/4/1778857219_4521.jpg",
+        "thumbnail": "https://www.therange.co.uk/media/2/3/1778857219_6886.jpg",
+        "variantId": "2742609",
+        "selectedSku": "6533277"
+      },
+      "images": [
+        {
+          "url": "https://www.therange.co.uk/media/8/4/1778857219_4521.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/2/3/1778857219_6886.jpg",
+          "variantId": "2742609",
+          "selectedSku": "6533277",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm/"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/8/3/1681839357_12_7877.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/8/3/1681839360_12_8824.jpg",
+          "variantId": "2742609",
+          "selectedSku": "6533277",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm/"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/4/5/1681839413_12_5231.png",
+          "thumbnail": "https://www.therange.co.uk/media/4/5/1681839419_12_1461.png",
+          "variantId": "2742609",
+          "selectedSku": "6533277",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm/"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/0/0/1778857221_5482.png",
+          "thumbnail": "https://www.therange.co.uk/media/5/5/1778857221_7640.png",
+          "variantId": "2742609",
+          "selectedSku": "6533277",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/artificial-luxury-pampas-stem-116cm/"
+        }
+      ],
+      "scrapeId": "01a227c7-ad52-776d-b241-14e420d5fdc4",
+      "imageHash": "c6c90574be6e7f5c83974d391a51ea03cd478ceeb1fb445f7fadce38969efc12",
+      "reviewedForm": "autumn-stems",
+      "colours": [
+        "褐色"
+      ],
+      "frameNote": "Whole dark taupe dried-look pampas plume and single stem.",
+      "reviewedAt": "2026-11-29T14:52:45.415Z"
+    },
+    "8683423": {
+      "row": {
+        "sku": "8683423",
+        "variantName": "Large Faux Pampas Grass Stem Botanical Decor - Rodeo Dust",
+        "name": "Large Faux Pampas Grass Stem Botanical Decor",
+        "variantId": "2983911",
+        "variantPath": "home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/large-faux-pampas-grass-stem-botanical-decor#8683423",
+        "price": 2199,
+        "inStock": true,
+        "variantImageUrl": "https://www.therange.co.uk/media/0/3/1790865258_8433.jpg",
+        "listingVariantImageUrl": null,
+        "brand": "KDMK",
+        "id": "1018863",
+        "originalPrice": 2199,
+        "newIn": false
+      },
+      "matchedOfficialOffer": {
+        "sku": "8683423",
+        "priceGBP": 21.99,
+        "inStock": true,
+        "sourceUrl": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/large-faux-pampas-grass-stem-botanical-decor#8683423"
+      },
+      "selected": {
+        "url": "https://www.therange.co.uk/media/9/4/1790865258_4506.jpg",
+        "thumbnail": "https://www.therange.co.uk/media/0/3/1790865258_8433.jpg",
+        "variantId": "2983911",
+        "selectedSku": "8683423"
+      },
+      "images": [
+        {
+          "url": "https://www.therange.co.uk/media/5/7/1690992669_2607.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/5/7/1690992669_3091.jpg",
+          "variantId": "2983911",
+          "selectedSku": "8683423",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/large-faux-pampas-grass-stem-botanical-decor#8683423"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/9/4/1790865258_4506.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/0/3/1790865258_8433.jpg",
+          "variantId": "2983911",
+          "selectedSku": "8683423",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-flowers/large-faux-pampas-grass-stem-botanical-decor#8683423"
+        }
+      ],
+      "scrapeId": "01a227c7-b34c-75bb-a2ab-c402faff95d9",
+      "imageHash": "df7abac7fbc0618b467a5bd10e587fdc60ef80076f709de10aa1addf44f6b02a",
+      "reviewedForm": "autumn-stems",
+      "colours": [
+        "褐色"
+      ],
+      "frameNote": "Whole separate pale tan dried-look pampas stem; the photo and product text show one loose stem.",
+      "reviewedAt": "2026-11-29T14:52:45.417Z",
+      "description": {
+        "exactSingleSku": true,
+        "sourceText": "## Features\n- Large Faux Pampas Stem\n- On-Trend and Stylish\n- Shed-Free and Allergy-Friendly\n- Versatile for Neutral Decor\n- Perfect with Stoneware Vases\n\n## Information\nThis is the Large Faux Pampas Grass Stem. A plume of on-trend faux pampas that will tone beautifully with neutral and contemporary decor styles. On-trend and simple to style, this single stem of artificial pampas will not shed and is the ideal alternative to dried for anyone with allergies. Team it with our stoneware vases for a soft and timeless arrangement.",
+        "specifications": {
+          "Depth": "30cm",
+          "Length": "30cm",
+          "Material": "Plastic",
+          "Pack Size": "1",
+          "Width": "30cm",
+          "Shipping Weight": "0.08kg",
+          "Height": "120cm",
+          "Pot Size": "N/Acm3",
+          "Weight": "0.06kg",
+          "Colour": "Rodeo Dust"
+        }
+      }
+    },
+    "9902273": {
+      "row": {
+        "sku": "9902273",
+        "variantName": "Autumn Front Door Decor Artificial Sunflower Wreath with LED - Orange",
+        "name": "Autumn Front Door Decor Artificial Sunflower Wreath with LED",
+        "variantId": "528702",
+        "variantPath": "home-furnishings-and-decor/vases-and-artificial-plants/artificial-plants/autumn-front-door-decor-artificial-sunflower-wreath-with-led#9902273",
+        "price": 1350,
+        "inStock": true,
+        "variantImageUrl": "https://www.therange.co.uk/media/0/1/1789636818_6803.jpg",
+        "listingVariantImageUrl": null,
+        "brand": "Livingandhome",
+        "id": "382845",
+        "originalPrice": 2999,
+        "newIn": false
+      },
+      "matchedOfficialOffer": {
+        "sku": "9902273",
+        "priceGBP": 13.5,
+        "inStock": true,
+        "sourceUrl": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-plants/autumn-front-door-decor-artificial-sunflower-wreath-with-led"
+      },
+      "selected": {
+        "url": "https://www.therange.co.uk/media/6/7/1789636818_3905.jpg",
+        "thumbnail": "https://www.therange.co.uk/media/0/1/1789636818_6803.jpg",
+        "variantId": "528702",
+        "selectedSku": "9902273"
+      },
+      "images": [
+        {
+          "url": "https://www.therange.co.uk/media/1/0/1631698725_12_7434.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/1/0/1631698727_12_7919.jpg",
+          "variantId": "528702",
+          "selectedSku": "9902273",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-plants/autumn-front-door-decor-artificial-sunflower-wreath-with-led"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/6/7/1789636818_3905.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/0/1/1789636818_6803.jpg",
+          "variantId": "528702",
+          "selectedSku": "9902273",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-plants/autumn-front-door-decor-artificial-sunflower-wreath-with-led"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/5/7/1631698696_12_3085.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/5/7/1631698698_12_1995.jpg",
+          "variantId": "528702",
+          "selectedSku": "9902273",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-plants/autumn-front-door-decor-artificial-sunflower-wreath-with-led"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/6/5/1631698705_12_2276.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/6/5/1631698707_12_6645.jpg",
+          "variantId": "528702",
+          "selectedSku": "9902273",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-plants/autumn-front-door-decor-artificial-sunflower-wreath-with-led"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/0/1/1631698712_12_9674.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/0/1/1631698714_12_1641.jpg",
+          "variantId": "528702",
+          "selectedSku": "9902273",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-plants/autumn-front-door-decor-artificial-sunflower-wreath-with-led"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/3/8/1631698716_12_8531.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/3/8/1631698718_12_7582.jpg",
+          "variantId": "528702",
+          "selectedSku": "9902273",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-plants/autumn-front-door-decor-artificial-sunflower-wreath-with-led"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/6/4/1789705455_5641.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/7/6/1789705455_2498.jpg",
+          "variantId": "528702",
+          "selectedSku": "9902273",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-plants/autumn-front-door-decor-artificial-sunflower-wreath-with-led"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/6/4/1789705458_1560.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/6/8/1789705457_4180.jpg",
+          "variantId": "528702",
+          "selectedSku": "9902273",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-plants/autumn-front-door-decor-artificial-sunflower-wreath-with-led"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/8/8/1789705461_7289.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/4/1/1789705460_1754.jpg",
+          "variantId": "528702",
+          "selectedSku": "9902273",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-plants/autumn-front-door-decor-artificial-sunflower-wreath-with-led"
+        },
+        {
+          "url": "https://www.therange.co.uk/media/1/0/1789705463_5348.jpg",
+          "thumbnail": "https://www.therange.co.uk/media/9/7/1789705463_5847.jpg",
+          "variantId": "528702",
+          "selectedSku": "9902273",
+          "source": "https://www.therange.co.uk/home-furnishings-and-decor/vases-and-artificial-plants/artificial-plants/autumn-front-door-decor-artificial-sunflower-wreath-with-led"
+        }
+      ],
+      "scrapeId": "01a227c7-b85a-747d-866f-07c4bcd5e589",
+      "imageHash": "9c1c69f6b92da192766adf6ea0a7c8745678adeb5ebfab6bf474370c18ee6c7f",
+      "reviewedForm": "autumn-wreath",
+      "colours": [
+        "橙色",
+        "褐色",
+        "绿色"
+      ],
+      "frameNote": "A complete ring wreath with orange sunflowers and leaf sprays; its bow, lit ring and autumn palette match the source description.",
+      "reviewedAt": "2026-11-29T14:52:45.417Z",
+      "description": {
+        "exactSingleSku": true,
+        "sourceText": "## Information\nHang our delicate wreath on your front door as a sign for the coming Thanksgiving or Halloween. You can see an inviting orange, a calming green as well as a rustic brown on this wreath, with the diversity, it is autumn vibes. Every bit of this wreath is crafted from premium materials, it is wonderful in building up a striking seasonal flair and rich layers.",
+        "specifications": {
+          "Length": "35cm",
+          "Width": "35cm",
+          "Height": "35cm",
+          "Material": "Plastic"
+        }
+      }
+    }
+  }
+}
