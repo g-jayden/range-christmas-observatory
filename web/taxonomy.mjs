@@ -139,7 +139,7 @@ export function objectMemberships(p,object){
  // Official lighting/theme membership is an additional view, not evidence that
  // a bell, stocking or house is a full wreath.
  const light=(p.lightingDepartmentIds||[]).filter(id=>['lights','string-lights','indoor-lights','outdoor-lights','christmas-lanterns','acrylic-lights','christmas-tree-lights'].includes(id));
- if(object.id==='lights'||light.length){ids.push('lights',...light);if(!light.length){if(/\blantern/i.test(title))ids.push('christmas-lanterns');else if(/\b(?:string|fairy|cluster|icicle|net|curtain|rope)\b/i.test(title))ids.push('string-lights');if(ids.includes('outdoor'))ids.push('outdoor-lights');else ids.push('indoor-lights');if(/\btree lights?|lights? for (?:a |the )?christmas tree\b/i.test(title))ids.push('christmas-tree-lights');}}
+ if(object.id==='lights'||light.length){ids.push('lights',...light);if(!light.length){if(/\blantern/i.test(title))ids.push('christmas-lanterns');else if(/\b(?:string|fairy|cluster|icicle|net|curtain|rope)\b/i.test(title))ids.push('string-lights');if(ids.includes('outdoor'))ids.push('outdoor-lights');else ids.push('indoor-lights');if(object.subtype!=='wall-mounted-tree-silhouette'&&/\btree lights?|lights? for (?:a |the )?christmas tree\b/i.test(title))ids.push('christmas-tree-lights');}}
  ids.push(...(p.themeIds||[]).filter(id=>id==='themes'||id.startsWith('theme-')));
  return [...new Set(ids)];
 }

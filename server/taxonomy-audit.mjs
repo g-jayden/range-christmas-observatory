@@ -9,7 +9,7 @@ import {DEPARTMENTS} from '../web/catalogue-model.mjs';
 import {TAXONOMY_VERSION,offeredObject,christmasEligibility,objectMemberships,productBody,productDescription} from '../web/taxonomy.mjs';
 import {auditProductImages,readTaxonomyImageCache,VISION_VERSION} from './taxonomy-vision.mjs';
 import {applyProductPreviews} from './product-previews.mjs';
-import {reviewedTaxonomyOverride} from './taxonomy-override.mjs';
+import {matchesReviewedDimensionEvidence,reviewedTaxonomyOverride} from './taxonomy-override.mjs';
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 export const taxonomyFingerprint=p=>hash([TAXONOMY_VERSION,p.sku,productBody(p),productDescription(p),p.specifications||{},p.displayImage?.sha256||p.imageCacheEvidence?.sha256,p.kind,p.lightingDepartmentIds,p.themeIds]);
 const read=async(file,fallback)=>fs.readFile(file,'utf8').then(JSON.parse).catch(e=>{if(e.code!=='ENOENT')throw e;return fallback;});
@@ -36,9 +36,9 @@ export async function auditTaxonomy(snapshots,{infer=true,writeViews=true,persis
    if(verifyImageFiles){const bytes=await fs.readFile('web/'+d.cachePath);if(createHash('sha256').update(bytes).digest('hex')!==d.sha256)throw Error('Reviewed source image digest mismatch: '+p.sku);}
    p.displayImage=d;p.originalImageUrl=d.sourceUrl;p.originalCachedImageUrl=d.cachePath;
    if(d.colors){p.colorValues=d.colors;p.treeColor=d.colors.join(' / ');}
-   if(d.verifiedSpecifications){p.retailerSpecificationConflicts||={};for(const [k,v]of Object.entries(d.verifiedSpecifications))if(p.specifications?.[k]!==v)p.retailerSpecificationConflicts[k]=p.specifications?.[k]||null;
+   if(d.verifiedSpecifications&&(!d.dimensionEvidence||matchesReviewedDimensionEvidence(p,d.dimensionEvidence))){p.retailerSpecificationConflicts||={};for(const [k,v]of Object.entries(d.verifiedSpecifications))if(p.specifications?.[k]!==v)p.retailerSpecificationConflicts[k]=p.specifications?.[k]||null;
     p.specifications={...p.specifications,...d.verifiedSpecifications};for(const k of d.invalidSourceFields||[]){p.retailerSpecificationConflicts[k]??=p.specifications[k];p.specifications[k]='原站数据异常，未采用 · Invalid source value; not used';}
-    p.specificationCorrections={source:d.sourceProductUrl,model:d.manufacturerModel,verifiedAt:d.verifiedAt,fields:Object.keys(d.verifiedSpecifications),invalidSourceFields:d.invalidSourceFields};p.material=materialFacts(p.specifications,productDescription(p)).label;p.dimensions=productDimensions(p.specifications,productDescription(p));
+    p.specificationCorrections={source:d.sourceProductUrl,model:d.manufacturerModel,verifiedAt:d.verifiedAt,fields:Object.keys(d.verifiedSpecifications),invalidSourceFields:d.invalidSourceFields,...d.dimensionEvidence&&{dimensionEvidence:d.dimensionEvidence}};p.material=materialFacts(p.specifications,productDescription(p)).label;p.dimensions=productDimensions(p.specifications,productDescription(p));
    }
   }else delete p.displayImage;
  }
