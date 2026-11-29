@@ -1,0 +1,1186 @@
+{
+  "version": 1,
+  "sourceObservedAt": "2026-11-28T22:03:03.750Z",
+  "products": {
+    "429516": {
+      "prior": {
+        "sourceContentHash": "76261bb5812724672daabbabac4e36247581af74b882ff26fd3c4dccfaa9f839",
+        "imageHash": "68c8fc19639370372ed5a5b9e70e7ba8a94afd6aa675dd7edbc00edfab8a7bd0",
+        "reviewedAt": "2026-11-24T00:32:37.191Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "Official 48 cm Eucalyptus in White Ceramic Pot. The complete 1500px original shows green foliage and the supplied white ceramic pot; the pot colour does not describe the plant body.",
+        "imageHash": "68c8fc19639370372ed5a5b9e70e7ba8a94afd6aa675dd7edbc00edfab8a7bd0",
+        "sourceContentHash": "9aab56530a483042cb8449df1c69581641c02f3f3411d15464915b22df56706e",
+        "sourceFactsFingerprint": "881ec9a2eb21e4ead279ab6317eeefbe9b9a73fc2ce59e4301b2f8330e49a761",
+        "wholeProductFrame": true,
+        "reviewedAt": "2026-11-29T09:44:37.288Z",
+        "reviewArtifact": "2026-11-29 exact native review, SKU 429516",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/1/9/1735903498_11_6959.jpg",
+        "colours": [
+          "绿色"
+        ]
+      }
+    },
+    "516027": {
+      "prior": null,
+      "record": {
+        "disposition": "review",
+        "department": "spring-stems",
+        "reason": "Assorted single magnolia stem. The source shows cream-white and deep burgundy with festive shimmer and does not provide a selectable spring-colour SKU. Keep pending seasonal scope.",
+        "imageHash": "2734decc1bd118fc294991cc138e9b0000f7031693a62ddb28c82cc4b4ce4e74",
+        "sourceContentHash": "7d82c0b0f04063419fec72cf185771ea85898e2485b7d3ba61c10ba8303fdf0b",
+        "sourceFactsFingerprint": "6dc32be5b3e6f06b24429f7ab016e30c928e7ffd133d8e6b087a04dc19ff1639",
+        "wholeProductFrame": false,
+        "reviewedAt": "2026-11-29T09:44:37.288Z",
+        "reviewArtifact": "2026-11-29 exact native review, SKU 516027",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/3/3/1784303725_8056.jpg"
+      }
+    },
+    "523066": {
+      "prior": null,
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "Exact offer is the White faux orchid and succulent in pot. The first official original shows the entire pot, both supplied botanicals, white orchid flowers and green body. The other four images are details of the same offered arrangement.",
+        "imageHash": "a3eb0b9727159f8668deb1d29c85cffac34405fe9ab7372eb8a96c7a27f7e277",
+        "sourceContentHash": "289a58cd0edd9bf49993de9498627da3a6f18e7a265ebb66787e86e0741c23bf",
+        "sourceFactsFingerprint": "7ccba7498732dec1ce057d07235aa3ac9797affd2981eb3d00c6b1d286bb831e",
+        "wholeProductFrame": true,
+        "reviewedAt": "2026-11-29T09:44:37.288Z",
+        "reviewArtifact": "2026-11-29 exact native review, SKU 523066",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/4/3/1794477160_4485.jpg",
+        "colours": [
+          "白色",
+          "绿色"
+        ]
+      }
+    },
+    "523801": {
+      "prior": null,
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "Exact offer is a 70 cm eucalyptus arrangement supplied in a textured vase. The inspected second full original shows the whole vase and green eucalyptus with small white floral accents. The two close-up frames are additional gallery views.",
+        "imageHash": "a85c2ec9a885fbb34cff6fbc6d9de018099cf21f080fa4a2e8ec6a201bd5f111",
+        "sourceContentHash": "6daae6af651689631e2c1eebc1f1c90be87938e1f4ba1630bfa264cf0b565646",
+        "sourceFactsFingerprint": "9d3cb159789ebd7f5c6868516ca9c7a41274c38e5a07d6e4815ec87c93b06dbc",
+        "wholeProductFrame": true,
+        "reviewedAt": "2026-11-29T09:44:37.288Z",
+        "reviewArtifact": "2026-11-29 exact native review, SKU 523801",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/5/6/1792515703_4744.jpg",
+        "colours": [
+          "绿色",
+          "白色"
+        ]
+      }
+    },
+    "1395797": {
+      "prior": {
+        "sourceContentHash": "81fe02bd8b34a0877490f577a1b6d47539faa7c97b1e9bba8a34831cd207aa91",
+        "imageHash": "a6ddc748575d7493f77f23a066ccf006addd209e9edb67bf04a95fdf6b4b14cb",
+        "reviewedAt": "2026-11-24T07:06:15.621Z"
+      },
+      "record": {
+        "imageHash": "a6ddc748575d7493f77f23a066ccf006addd209e9edb67bf04a95fdf6b4b14cb",
+        "sourceContentHash": "3127544dbf7845cf891e6993eb1b988230fc6c2c73747154c7113a5ff6dfaae1",
+        "listingFingerprint": "abb62babe9e949d608ff502e2350df1f6a5fb41db8fc30b8eee86ab9355cb8b9",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/3/6/1793314238_8378.jpg",
+        "reviewedAt": "2026-11-24T07:06:15.621Z",
+        "reviewArtifact": "renewed-source-human-sheet-02-20261124",
+        "disposition": "include",
+        "department": "spring-tree",
+        "colours": [
+          "绿色"
+        ],
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/2/7/1786960755_4007.jpg",
+        "wholeProductFrame": true,
+        "reason": "Viewed this current whole native product photograph and re-read the newly collected exact-SKU description, features, supplied pot/quantity and specifications. Fresh floral/green foliage is suitable for Spring; this SKU is classified by the actual supplied form, excluding unrelated display accessories.",
+        "sourceFactsFingerprint": "67298924ffd8fb685f27c746013f9d8f5a3ef5bad0874ebaae3f0d84514ed3d9",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "81fe02bd8b34a0877490f577a1b6d47539faa7c97b1e9bba8a34831cd207aa91",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "1549241": {
+      "prior": {
+        "sourceContentHash": "d43c5e4246f17f78c08e1775285f668107dbe378f40fe370dd1014c36e28220a",
+        "imageHash": "2feb81536e9195936f8b1bc488d56f1110c5846488227355ed8242e6eb6c96e0",
+        "reviewedAt": "2026-11-24T00:32:37.157Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-potted description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "2feb81536e9195936f8b1bc488d56f1110c5846488227355ed8242e6eb6c96e0",
+        "sourceContentHash": "85ace68026697a182cff5c1fc99cfe120931b91f02cfb62037e66dd8c3fa3433",
+        "listingFingerprint": "6267b747806b58c84af8c372af23388a540aa6dd7e70c1c966500effea688592",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/9/9/1793406645_9994.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.157Z",
+        "reviewArtifact": "native-human-sheet-02",
+        "wholeProductFrame": true,
+        "colours": [
+          "绿色"
+        ],
+        "sourceFactsFingerprint": "e07808d3531576d9b635191c1eb30c52b6386c8b359c9205abb9699bb43ab5cb",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/1/0/1793406646_7449.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "d43c5e4246f17f78c08e1775285f668107dbe378f40fe370dd1014c36e28220a",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "1558151": {
+      "prior": {
+        "sourceContentHash": "a5d61e8ad70df1a65bc5e30e3cda1c9ecd6b4286a9dd299bd46b4e95bda01fe6",
+        "imageHash": "9492fb1ce54ad699fd9fbfecbe58e9d55d155af0788f4a188cc3fb8a476c48be",
+        "reviewedAt": "2026-11-24T00:32:37.266Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-potted description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "9492fb1ce54ad699fd9fbfecbe58e9d55d155af0788f4a188cc3fb8a476c48be",
+        "sourceContentHash": "0748981344d2d750aa38508f9109c80a28c36c3708f122ae2246ba8844855f9b",
+        "listingFingerprint": "7aede693ff7b135b6a474c99495c8ac2af84eefd44bb75b920c1bb22694beaf7",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/3/2/1793350349_1176.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.266Z",
+        "reviewArtifact": "native-human-sheet-11",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "419bf8b0dde60c8bd768fc1cbfbf3b534dbc30351ddfbfae1b9b8e158727e9eb",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/5/8/1793350350_8994.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "a5d61e8ad70df1a65bc5e30e3cda1c9ecd6b4286a9dd299bd46b4e95bda01fe6",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "1601047": {
+      "prior": {
+        "sourceContentHash": "f6afa94b2ed90bd01e5f6ff7ff8450025e3764feefeb5457c4be9267787de619",
+        "imageHash": "f2b111a8b095e2094211740ab703f36a621827f159d01693188e1a443e1f971c",
+        "reviewedAt": "2026-11-24T00:32:37.159Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-potted description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "f2b111a8b095e2094211740ab703f36a621827f159d01693188e1a443e1f971c",
+        "sourceContentHash": "c26f7584495fe8d254e7436ea3c888c587825e7ae0ea30d8b0924085b5256501",
+        "listingFingerprint": "5597e80e8e873cf98917499aeafd81bf362fdce50093249f17af20bab4fc48bb",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/5/3/1793771899_6872.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.159Z",
+        "reviewArtifact": "native-human-sheet-02",
+        "wholeProductFrame": true,
+        "colours": [
+          "绿色"
+        ],
+        "sourceFactsFingerprint": "55767e33bfe0d455f9033e3478a5693db55cef6db4b0d83a93c302396ead1f0d",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/8/2/1793771899_6866.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "f6afa94b2ed90bd01e5f6ff7ff8450025e3764feefeb5457c4be9267787de619",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "1734710": {
+      "prior": {
+        "sourceContentHash": "c5974a87d14306c88629c09ff0dc28325373deb57c97b1d6705892137b3dac2e",
+        "imageHash": "cf7a5bcb5c049a7b256a1c754effb694ae5b63191901d27d5d9c5c9f31e36257",
+        "reviewedAt": "2026-11-24T00:32:37.165Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-stems",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-stems description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "cf7a5bcb5c049a7b256a1c754effb694ae5b63191901d27d5d9c5c9f31e36257",
+        "sourceContentHash": "18a673ed56992cf37fcfb4ae770e529a8767857b0228d6426a0c9e6b6c444491",
+        "listingFingerprint": "85ac5174aa335e3bbebae55b2a8de13d3c6f6a6ef0e4ed69c66e84d2b946fb4a",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/2/5/1793395273_1112.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.165Z",
+        "reviewArtifact": "native-human-sheet-03",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "fe97f1fba7eb3caff80518e13e5c06452d6b90dda5e684fb79c99e621e0ea864",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/6/2/1793395273_8534.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "c5974a87d14306c88629c09ff0dc28325373deb57c97b1d6705892137b3dac2e",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "1965724": {
+      "prior": {
+        "sourceContentHash": "5306fc0e5bba49c78409033c37ebf02ebb93b991da58134526a24d01968fcd6d",
+        "imageHash": "3ca3145c0921fc48d3b2b1b9dc2de416aa0edc221f74a89035cb2dcc06bfa9e4",
+        "reviewedAt": "2026-11-24T00:32:37.681Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-stems",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-stems description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "3ca3145c0921fc48d3b2b1b9dc2de416aa0edc221f74a89035cb2dcc06bfa9e4",
+        "sourceContentHash": "f74e30cd76f20d4fddc509f6ce5393f5c5ae4d2dfa12ca661a211622ffc69285",
+        "listingFingerprint": "bc4d39ead5181aeb29d0f9ff7a9c307b9f27c430cced8b8bea9c60953b4faed8",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/4/8/1793350356_2557.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.681Z",
+        "reviewArtifact": "native-human-sheet-37",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "aa71f3060fd121662d8ab9dcf24761d39cae149efd1a6256a8dfbc400210559e",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/2/5/1793350357_7179.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "5306fc0e5bba49c78409033c37ebf02ebb93b991da58134526a24d01968fcd6d",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "2815517": {
+      "prior": {
+        "sourceContentHash": "7bd57245db63ff18f0237652f0b81eeff54b183ed065eac5746f5874ebe7312c",
+        "imageHash": "407b28c773d2dc5f5c680f385ba08ffe233fcc6db9ffde26c22294acb33d072d",
+        "reviewedAt": "2026-11-24T00:32:37.294Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-stems",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-stems description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "407b28c773d2dc5f5c680f385ba08ffe233fcc6db9ffde26c22294acb33d072d",
+        "sourceContentHash": "3def202bd0eae50b1ba058d989877ee64326f36ec686f8280e557599ab3151d7",
+        "listingFingerprint": "5dfabf97634b86397a48d87511b0deb34c26bde889c8ef649cedce013acb4464",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/6/0/1793822719_3829.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.294Z",
+        "reviewArtifact": "native-human-sheet-15",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "d2e2374c44a0a8d7eda34f165f9503c1d8721213b71c28bd2bdf091bb6ee93d0",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/0/8/1793822720_5366.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "7bd57245db63ff18f0237652f0b81eeff54b183ed065eac5746f5874ebe7312c",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "2898753": {
+      "prior": {
+        "sourceContentHash": "4280f9533afe4cebf6fa70ac35666cdf3ce7e7478ba141de1eb7db6d2ce701be",
+        "imageHash": "190ba44893819ecbe6774648935200e9009c2f1641a6c98a7739599e861461d4",
+        "reviewedAt": "2026-11-24T00:32:37.417Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-tree description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "190ba44893819ecbe6774648935200e9009c2f1641a6c98a7739599e861461d4",
+        "sourceContentHash": "3951559780da8403c016c7c3e1426f5f16079ceef54e5b1865509b831ae23a16",
+        "listingFingerprint": "3f4ddec0acea6624b09180b21804f01deecde2c5ea0f5afdc15fb128043ffed5",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/7/4/1793353874_6886.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.417Z",
+        "reviewArtifact": "native-human-sheet-26",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "f38a089410deae4d9620f257b258f6a60dfa94a7651d3a7713fd45966e6917c5",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/9/9/1793353874_4080.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "4280f9533afe4cebf6fa70ac35666cdf3ce7e7478ba141de1eb7db6d2ce701be",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "2907441": {
+      "prior": {
+        "sourceContentHash": "4c1f5a6ec0658fdd7bacc6d9202c89d7a82ba3684af83837127e9d0b841e4a68",
+        "imageHash": "e7e5742323db87c9fe5abdb877264da403273780e691018080c0f63565b7eac8",
+        "reviewedAt": "2026-11-24T00:32:37.296Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-stems",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-stems description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "e7e5742323db87c9fe5abdb877264da403273780e691018080c0f63565b7eac8",
+        "sourceContentHash": "57e9e3cea7c975e24b9feb24afdcae5eea71fd16240e7a81c30769d29b1e3d58",
+        "listingFingerprint": "1f3b095570571c795cee7744d8f88550df75497541418b02a59d727db098da39",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/8/8/1793821819_8020.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.296Z",
+        "reviewArtifact": "native-human-sheet-15",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "898cea2ca3ce38333814c79a12c71d6159728ce93fdcf8a436c4d7b78f4f79b7",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/6/5/1793821820_9731.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "4c1f5a6ec0658fdd7bacc6d9202c89d7a82ba3684af83837127e9d0b841e4a68",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "3267328": {
+      "prior": {
+        "sourceContentHash": "dca5389b2a45df99f932cae8837cc2b664d83355be43a7b334e5d895d0c74d99",
+        "imageHash": "b5925c7af19914b15b0820235b9c3c4d3d7b282c83b35aa520a0432428a88fe5",
+        "reviewedAt": "2026-11-24T00:32:37.695Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-potted description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "b5925c7af19914b15b0820235b9c3c4d3d7b282c83b35aa520a0432428a88fe5",
+        "sourceContentHash": "1048d38601f65c9a3ae69910198a9a997a3b7718bb11e4f94f47348a364c3a72",
+        "listingFingerprint": "ed916f417356a1167a32572f67b1917ddddb2f6f87d3dc06717d80a0b0e31b99",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/9/6/1793353880_1775.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.695Z",
+        "reviewArtifact": "native-human-sheet-37",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "9cd83bc151510d2f9236995b05fd65355bf201e0e96007fa8fe0dd59b9217dac",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/1/8/1793353881_3725.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "dca5389b2a45df99f932cae8837cc2b664d83355be43a7b334e5d895d0c74d99",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "3281746": {
+      "prior": {
+        "sourceContentHash": "27052d2abdbd1dfc5507e9687a11b2a2e82f06c5ceb71953e706f9f580e997c7",
+        "imageHash": "052190675af502855c5bbebadeaf15015fe3e1bcd51642f2ea9a4f84077bc410",
+        "reviewedAt": "2026-11-24T00:32:37.300Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-stems",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-stems description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "052190675af502855c5bbebadeaf15015fe3e1bcd51642f2ea9a4f84077bc410",
+        "sourceContentHash": "f91f576e5bfc51845b9f59d819d3111c4693c12b4b4b3d1e20b6a85cc89c2b34",
+        "listingFingerprint": "2060f09c7affc32fafe89679a135e9b32700a5889cd9d0e81e4523e70a38d55c",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/4/7/1793824508_2286.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.300Z",
+        "reviewArtifact": "native-human-sheet-16",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "b92641ec2d9e925f797d073bbac96c252a0419c91e496a22da2bf39dadeab4df",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/2/0/1793824508_3547.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "27052d2abdbd1dfc5507e9687a11b2a2e82f06c5ceb71953e706f9f580e997c7",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "3573524": {
+      "prior": {
+        "sourceContentHash": "1390c9e1c30cbae024e9bcc0468c4645009f3b01b7c0b04ef668b480cccc653f",
+        "imageHash": "bbdf6dc2b2c70a4164b16a2c241c99cf07e85e392ad72f1672f932ae1418a899",
+        "reviewedAt": "2026-11-24T00:32:37.701Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-stems",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-stems description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "bbdf6dc2b2c70a4164b16a2c241c99cf07e85e392ad72f1672f932ae1418a899",
+        "sourceContentHash": "0f0a9892994f559fc703199c1d0ffa20397171017999ea210728a8cc9d07b3e5",
+        "listingFingerprint": "c7a24391b88fc74a470fed3939425812a47fb86a85009f20df94ac466f744dbf",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/5/9/1793394065_3347.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.701Z",
+        "reviewArtifact": "native-human-sheet-38",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "efc3c8444c47bcb895431b554e2d321f25c4b572cd1c8d0f7720b0db24fc6dc4",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/1/8/1793394065_2796.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "1390c9e1c30cbae024e9bcc0468c4645009f3b01b7c0b04ef668b480cccc653f",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "3923337": {
+      "prior": {
+        "sourceContentHash": "6700c953ea7fa0eafb404c5b0dea5bbbae2a77eaad6a41479f05c88d8880e4db",
+        "imageHash": "20fd432c0fcaf66d88c4f820c322dee554698a1adb7d87ec56f68f735e9fb6a9",
+        "reviewedAt": "2026-11-24T00:32:37.432Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-tree description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "20fd432c0fcaf66d88c4f820c322dee554698a1adb7d87ec56f68f735e9fb6a9",
+        "sourceContentHash": "5b98c1dba3ac85ac10db39d3b74e809b779469d6d25fddb6d32dc176e1ed2917",
+        "listingFingerprint": "ae8bcd7fdc2cd5ed421c564ea8ed5b2c9a6fe80c89d6bed65b3a7b65efaf965f",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/9/0/1793313565_5241.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.432Z",
+        "reviewArtifact": "native-human-sheet-27",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "fc943e6ef750c71498673bf6201a1ea8ebb1a09bd180dbb376e0aa37c6d49436",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/7/6/1793313565_3911.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "6700c953ea7fa0eafb404c5b0dea5bbbae2a77eaad6a41479f05c88d8880e4db",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "4162662": {
+      "prior": {
+        "sourceContentHash": "27699625fd91e5e50c3ea8461f77289fd96904a5ba4520b96c219d4444d24f17",
+        "imageHash": "52f97ac7f85f40211df46431853cd7d4af7ae59582158fd82b7cc42a21eca9d2",
+        "reviewedAt": "2026-11-24T07:06:15.621Z"
+      },
+      "record": {
+        "imageHash": "52f97ac7f85f40211df46431853cd7d4af7ae59582158fd82b7cc42a21eca9d2",
+        "sourceContentHash": "86c47da403c8ab13b4ee61cf013db904c510765ab737ac95e0746537b3fc0d5f",
+        "listingFingerprint": "604630b7df74d82c614f72ee6c016963a2184438a8b79dc16a18d7023c74003d",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/5/4/1793776148_5942.jpg",
+        "reviewedAt": "2026-11-24T07:06:15.621Z",
+        "reviewArtifact": "renewed-source-human-sheet-04-20261124",
+        "disposition": "include",
+        "department": "spring-tree",
+        "colours": [
+          "绿色"
+        ],
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/8/0/1669122126_7936.jpg",
+        "wholeProductFrame": true,
+        "reason": "Viewed this current whole native product photograph and re-read the newly collected exact-SKU description, features, supplied pot/quantity and specifications. Fresh floral/green foliage is suitable for Spring; this SKU is classified by the actual supplied form, excluding unrelated display accessories.",
+        "sourceFactsFingerprint": "2e7b7075d79491144ac8f53d625c2306bf7e82397f64d0ea7e6c40c2c901601b",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "27699625fd91e5e50c3ea8461f77289fd96904a5ba4520b96c219d4444d24f17",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "4252634": {
+      "prior": {
+        "sourceContentHash": "fca9f43bdf475d75f5a8d337690f281d210297d04888ddc2c6339806f0259aff",
+        "imageHash": "0c8dcdb83a36bf78e27189ecd7557cda89f8798357faf945545ee33cf5f917a2",
+        "reviewedAt": "2026-11-24T00:32:37.189Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-stems",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-stems description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "0c8dcdb83a36bf78e27189ecd7557cda89f8798357faf945545ee33cf5f917a2",
+        "sourceContentHash": "0d80036c08791eacf4b9e8add56a520f34de7bbcdd5dc2e69950b01bdab9b3f9",
+        "listingFingerprint": "64b10fb8af0ec08ac7cb834c01e5d81719c5de5827f3322bd483fc44de749e4d",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/4/8/1791492856_4097.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.189Z",
+        "reviewArtifact": "native-human-sheet-04",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "faf8143ba40575005d5a8587de63c6f30d14d002257dd4c1e664542d7ffd29bb",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/7/8/1791492857_5772.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "fca9f43bdf475d75f5a8d337690f281d210297d04888ddc2c6339806f0259aff",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "4434444": {
+      "prior": {
+        "sourceContentHash": "8b39c03eb89ed130e048b93e6cb1106209000633c5a6b9ea624420bfdf6c2b19",
+        "imageHash": "feed312b124f05f18ed09f8c1814d9862309ea367503918beac95e81045d99b3",
+        "reviewedAt": "2026-11-24T00:32:37.443Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-tree description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "feed312b124f05f18ed09f8c1814d9862309ea367503918beac95e81045d99b3",
+        "sourceContentHash": "192999c40acd3b5bce7b3e85d5fc2fd0a0f70748e57065cfee13360f991b4980",
+        "listingFingerprint": "ff3d2d074f8918a16155b5d26b1ce44c4a9ef39262befcf98a496639dd5674d6",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/8/9/1793369950_7311.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.443Z",
+        "reviewArtifact": "native-human-sheet-28",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "fded14a14285d528c132922a3c40d788d93b89ec49dcce02116b2783dc7afafe",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/3/3/1793369950_5312.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "8b39c03eb89ed130e048b93e6cb1106209000633c5a6b9ea624420bfdf6c2b19",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "4454207": {
+      "prior": {
+        "sourceContentHash": "651d74165b508f4a585d2db3c36f9bd5cfa9510367916a4834394bfd6e49fd4f",
+        "imageHash": "de90ad8b5525a2eada878d41d314ac7fb2f32b3a9acd03a0dd8c40a517e87560",
+        "reviewedAt": "2026-11-24T00:32:37.310Z"
+      },
+      "record": {
+        "disposition": "review",
+        "department": "spring-stems",
+        "reason": "The exact current SKU describes six yellow sunflower stems. The stored photograph shows a vase arrangement with stem ends cut off, and the shared family title now says white. A whole photo of the supplied yellow stems is required.",
+        "imageHash": "de90ad8b5525a2eada878d41d314ac7fb2f32b3a9acd03a0dd8c40a517e87560",
+        "sourceContentHash": "28ac98de4516dfc4417ccbbfd37c55083ff3bc21ec95331c629fef10c4af2e02",
+        "sourceFactsFingerprint": "ebe6f4baec047d29869f5a2bbfe6813d96ef96c57ad26c8cc8b60a4e2f41cb82",
+        "wholeProductFrame": false,
+        "reviewedAt": "2026-11-29T09:44:37.288Z",
+        "reviewArtifact": "2026-11-29 exact native review, SKU 4454207",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/8/7/1793774299_2076.jpg"
+      }
+    },
+    "4643344": {
+      "prior": {
+        "sourceContentHash": "001df488b1344c2242ff40b881f7da6d13981240b9b4f7eba6e7c28503631be8",
+        "imageHash": "0d21cb264c68761e5494638feb5cd7d8a1f66d52ea7616e3b036cbde7f101a3e",
+        "reviewedAt": "2026-11-24T00:32:37.312Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-stems",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-stems description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "0d21cb264c68761e5494638feb5cd7d8a1f66d52ea7616e3b036cbde7f101a3e",
+        "sourceContentHash": "5ad6cd903bdbc46b0354a9afd4c10f2e11edae6e9de4e6146189471045aa5b92",
+        "listingFingerprint": "43dfa4fabc27d5aa771c48734f54aac3ba95f1c2124c951db8a6807ab9c0521a",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/0/1/1793821834_4192.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.312Z",
+        "reviewArtifact": "native-human-sheet-17",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "3232f406b6d9b594adbc4bab85d1993dfb0dbce78927f5858c67721e7d08dd74",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/9/7/1793821834_5204.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "001df488b1344c2242ff40b881f7da6d13981240b9b4f7eba6e7c28503631be8",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "4659568": {
+      "prior": {
+        "sourceContentHash": "988135861cd0e110840e1d83d2f0b6a49ef72949bd4c43adba400310309fcc60",
+        "imageHash": "09f030fe84359269a5bc35f19f081f3a1685a9f5b2e961a9ce6864d322f6f526",
+        "reviewedAt": "2026-11-24T00:32:37.721Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "The exact selected variant and its own features agree on a white 46 cm orchid in a silver pot. The whole native image matches. The shared family headline describes another size and colour. The gold pot detail is retained separately as a family reference.",
+        "imageHash": "09f030fe84359269a5bc35f19f081f3a1685a9f5b2e961a9ce6864d322f6f526",
+        "sourceContentHash": "031fa06e05744c3a36b710178a52099ad07c0b5d7c5b2ef0e3c8c47317ecd749",
+        "sourceFactsFingerprint": "4e10112f563d669c53916c20de1370e191db41d5a0cce8ec6ff34855f80d4c2f",
+        "wholeProductFrame": true,
+        "reviewedAt": "2026-11-29T09:44:37.288Z",
+        "reviewArtifact": "2026-11-29 exact native review, SKU 4659568",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/4/9/1790269709_3475.jpg",
+        "colours": [
+          "白色",
+          "绿色"
+        ],
+        "sourceFamilyReferences": [
+          {
+            "url": "https://www.therange.co.uk/media/8/8/1790149689_8563.jpg",
+            "reason": "This shared-family detail image shows a gold pot. The selected offer and whole photograph show a silver pot."
+          }
+        ]
+      }
+    },
+    "4761837": {
+      "prior": {
+        "sourceContentHash": "08962eb593d3416520e5999ade81e00bd8eeb2eea0c94924283889c8198ae937",
+        "imageHash": "92b803e5c1d2e8c6732895aa1d46c6d5d502bea821f1fdb7a6d07da21f52d482",
+        "reviewedAt": "2026-11-24T00:32:37.193Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-stems",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-stems description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "92b803e5c1d2e8c6732895aa1d46c6d5d502bea821f1fdb7a6d07da21f52d482",
+        "sourceContentHash": "dac13bbf56ed95430f3506e63c484d2db1931806ce7c83c03540e685a34f2298",
+        "listingFingerprint": "46bc1d491fa090aa364d5e99faced0b868fcb42c07fe4c9e7f17923879463984",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/0/3/1792591535_2438.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.193Z",
+        "reviewArtifact": "native-human-sheet-05",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "50105b29b149dce6296e2200461bf160b69567a8b32918ef3762c1631ff55909",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/0/7/1792591535_7040.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "08962eb593d3416520e5999ade81e00bd8eeb2eea0c94924283889c8198ae937",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "5416127": {
+      "prior": {
+        "sourceContentHash": "8cb69015dc0a5f75807c9334231c1c49aaa57c5e77ca9d1693f0906cfdebcfbc",
+        "imageHash": "273e378238e7f384b4c2d5cd9b0325fc58320b8c7a2fbf1bdc8abd47a726ca0a",
+        "reviewedAt": "2026-11-24T00:32:37.737Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-potted description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "273e378238e7f384b4c2d5cd9b0325fc58320b8c7a2fbf1bdc8abd47a726ca0a",
+        "sourceContentHash": "b4f40fb04b52c9d8c7eaadbfae792ebf8b3272b2b8cf735d6d5d152aadf17de6",
+        "listingFingerprint": "8401ad778c7a70bfe4ab871be8293f8be0c97b8ff34ff524c012da66fc7118ab",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/5/0/1793703038_7017.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.737Z",
+        "reviewArtifact": "native-human-sheet-39",
+        "wholeProductFrame": true,
+        "colours": [
+          "红色",
+          "绿色"
+        ],
+        "sourceFactsFingerprint": "8e171769ffc422cabb33d42f630ffc6f12ccdf80b054c625b0f08ba5415430f1",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/7/3/1793703038_5801.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "8cb69015dc0a5f75807c9334231c1c49aaa57c5e77ca9d1693f0906cfdebcfbc",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "5507616": {
+      "prior": {
+        "sourceContentHash": "3515a1059395793b869638eb36a6f1d0cbde138cb6d4bf611ae5d9ba6ca99ec2",
+        "imageHash": "5ad05f4f4e31352c4f9fc6cd20fc30cba6578e500ce573f80e06ceb57de6f75f",
+        "reviewedAt": "2026-11-24T00:32:37.739Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-potted description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "5ad05f4f4e31352c4f9fc6cd20fc30cba6578e500ce573f80e06ceb57de6f75f",
+        "sourceContentHash": "a84df01116cb7a653e95e8eb9552d93570c9b8b3ae1b4388cb886ff242838976",
+        "listingFingerprint": "f051f7a815a15350072e3e348d457ba9018bdc209cab3c7473dc6f6d3a94f48b",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/7/6/1793353972_6182.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.739Z",
+        "reviewArtifact": "native-human-sheet-39",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "97d4cb152db29f7d0a5c9406cc6d2f0714119feeafdc15f0630f5441df51de0b",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/6/0/1793353972_7261.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "3515a1059395793b869638eb36a6f1d0cbde138cb6d4bf611ae5d9ba6ca99ec2",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "5694128": {
+      "prior": {
+        "sourceContentHash": "3eaf2392db45ed0cc8e32387c7acaf218b42cf40f61ce53f61700f3d42e48043",
+        "imageHash": "4d609ac593aadd2fb3166d16257bf2d0f40205b12b5a4472f6d2525922ec85e3",
+        "reviewedAt": "2026-11-24T00:32:37.480Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-tree description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "4d609ac593aadd2fb3166d16257bf2d0f40205b12b5a4472f6d2525922ec85e3",
+        "sourceContentHash": "f53f3380b6e3c42ea27b50df7c750d929e444fe9c84039714089d49d6815af48",
+        "listingFingerprint": "56d22750e84f8d6cc2e49e22b9d128282089b8a57476b864524a4e7a296d550c",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/1/3/1793776373_3910.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.480Z",
+        "reviewArtifact": "native-human-sheet-29",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "15971405a7b83ad3f923023f7351072477761760e222d0cb6fc2a501a3168796",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/3/2/1793776373_9136.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "3eaf2392db45ed0cc8e32387c7acaf218b42cf40f61ce53f61700f3d42e48043",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "5749912": {
+      "prior": {
+        "sourceContentHash": "ae3631fba41621898eb9d30b5b03b69cda1421f7a1ac7d94ff0450a47836887b",
+        "imageHash": "ae2da3fc963385129e10a2f9e66fb56a653829685ddf73f7f1d12401f494b69c",
+        "reviewedAt": "2026-11-24T00:32:37.482Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-tree description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "ae2da3fc963385129e10a2f9e66fb56a653829685ddf73f7f1d12401f494b69c",
+        "sourceContentHash": "b55837777a662691f4bd03becc8ec7b5053c23397877f1ae856a260c36334d3b",
+        "listingFingerprint": "0bfe6ee42ac37eaf4785222518917448a11056d9d8934ea831d442e7edfeabb8",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/6/6/1793770204_7506.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.482Z",
+        "reviewArtifact": "native-human-sheet-29",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "3c1e77d1eb363dbed533823381cab24495f120825c5c93ad9ffdc2ac8d7858f5",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/6/1/1793770204_6753.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "ae3631fba41621898eb9d30b5b03b69cda1421f7a1ac7d94ff0450a47836887b",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "6224023": {
+      "prior": {
+        "sourceContentHash": "7e274537589db68f698dd3598a2ea779399e5e2f95e0d5642e21738d0f32ca60",
+        "imageHash": "c80345f9118c1cd053d42477418ab70c26c62cf677ab2bf2a48d4fccc5a0e66d",
+        "reviewedAt": "2026-11-24T00:32:37.207Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-stems",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-stems description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "c80345f9118c1cd053d42477418ab70c26c62cf677ab2bf2a48d4fccc5a0e66d",
+        "sourceContentHash": "10390e090f873be86d864861b159e861ae5a9c4b83716959c61fe8889a68b62b",
+        "listingFingerprint": "52cd4b6260305fcd5d16636e7eee2c0d3d1fd63c73dd15cb1fb590e6fe30f256",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/2/3/1792586494_7023.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.207Z",
+        "reviewArtifact": "native-human-sheet-06",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "14fcfec0e47a94a72ce2faa3dbd0a54fbf7ad1c9ff57f73245a6ae38da58cd2b",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/0/8/1792586494_6569.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "7e274537589db68f698dd3598a2ea779399e5e2f95e0d5642e21738d0f32ca60",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "6290503": {
+      "prior": {
+        "sourceContentHash": "f83a274c4ebe001bfdb59f5faa8ddfc674ce958990d5d264aaecd9791d4aa4c4",
+        "imageHash": "659d61cecbab0d1b3147a7636e8dee213f6113a76a267f3659ac30ac7abb60c3",
+        "reviewedAt": "2026-11-24T00:32:37.749Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-potted description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "659d61cecbab0d1b3147a7636e8dee213f6113a76a267f3659ac30ac7abb60c3",
+        "sourceContentHash": "8bf4148ede1e427547643ad8d399366103ae804b75b0dcfa445ead6317fe2982",
+        "listingFingerprint": "a12c0c6ee3339257da4e77123344b6b3592eacff44fd8ed4afbb29f58d2974b1",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/8/7/1793775064_9408.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.749Z",
+        "reviewArtifact": "native-human-sheet-39",
+        "wholeProductFrame": true,
+        "colours": [
+          "白色",
+          "绿色"
+        ],
+        "sourceFactsFingerprint": "798022d36e5bbd9d2853b2af70d1aa13e5ff56478e6493b4ff02ba927e514aa8",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/2/6/1793775064_3342.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "f83a274c4ebe001bfdb59f5faa8ddfc674ce958990d5d264aaecd9791d4aa4c4",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "6510607": {
+      "prior": {
+        "sourceContentHash": "026308255a9bd5f8fe0437189ad223326db7cb50403224aaf6bcfdf7488285db",
+        "imageHash": "ef668f66d625976db92dd9bfa367d514c62b9c4cac906e21059c0f8866d91371",
+        "reviewedAt": "2026-11-24T00:32:37.209Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-potted description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "ef668f66d625976db92dd9bfa367d514c62b9c4cac906e21059c0f8866d91371",
+        "sourceContentHash": "f41442581c073251a3b934c5a967fad0cbd59efa059149d8f4866f2dc73d2135",
+        "listingFingerprint": "ce10a658453f3fc921998a95e05a9749a59b4d2edb260ba2cb877b0489f345fd",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/3/4/1790269920_1145.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.209Z",
+        "reviewArtifact": "native-human-sheet-06",
+        "wholeProductFrame": true,
+        "colours": [
+          "粉色",
+          "黄色",
+          "绿色"
+        ],
+        "sourceFactsFingerprint": "163695b9d764a3822d0a46a4b67b9bd36b3cdd4650a3ef072b538048314b8d26",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/4/6/1790269921_2838.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "026308255a9bd5f8fe0437189ad223326db7cb50403224aaf6bcfdf7488285db",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "6606040": {
+      "prior": {
+        "sourceContentHash": "26e644e60cdee900314880791f54807b661b53dd15e8f39a25e77a68b492ea0b",
+        "imageHash": "f8cda2504925cf1f46c181abd2e79a85cbc4e441c17bc93fee7615daf53bf846",
+        "reviewedAt": "2026-11-24T00:32:37.334Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-stems",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-stems description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "f8cda2504925cf1f46c181abd2e79a85cbc4e441c17bc93fee7615daf53bf846",
+        "sourceContentHash": "ceb6e3f61ff89badfa2a062b084a0322bc1e37c90909257e11a271a4782b37d6",
+        "listingFingerprint": "48e0d4a34350b737a85ecc36cf09de527a5a3de3febf537ea3df7ddaa5f05bac",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/2/8/1793312135_1072.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.334Z",
+        "reviewArtifact": "native-human-sheet-20",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "1c6f93c7dd2f1db25eb986efeaf6d121ea000fd01cf8c08dfae362cdfda0db7b",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/2/4/1793312136_2610.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "26e644e60cdee900314880791f54807b661b53dd15e8f39a25e77a68b492ea0b",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "6911231": {
+      "prior": {
+        "sourceContentHash": "21b7d254e584549facc400426b66ee9ed72186123a3ef51240e7e18fb069539e",
+        "imageHash": "1646d4c019469a8428cce3e63352556ea9b1b33d65cfdac9cabbe2f41adb5539",
+        "reviewedAt": "2026-11-24T00:32:37.765Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-potted description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "1646d4c019469a8428cce3e63352556ea9b1b33d65cfdac9cabbe2f41adb5539",
+        "sourceContentHash": "77df6186a084bfdcf8fe87602ca4b312cc46a2e503d657050c144f1642d3d28d",
+        "listingFingerprint": "94998b6592a384805176942bfb56be7e4423d9d006b8fa127f5f6c9bde1747f8",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/0/7/1790269773_1317.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.765Z",
+        "reviewArtifact": "native-human-sheet-40",
+        "wholeProductFrame": true,
+        "colours": [
+          "紫色",
+          "白色",
+          "绿色"
+        ],
+        "sourceFactsFingerprint": "712f9234c6143bd576add30c8b2354f4b8cd674c6f42d3b558e8c44eadd14563",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/1/0/1790269773_6157.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "21b7d254e584549facc400426b66ee9ed72186123a3ef51240e7e18fb069539e",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "6915459": {
+      "prior": {
+        "sourceContentHash": "7430d7038b56079c7d9ed8fa12c4e48ca09dfdb86ae1261a73d6d46d65968ac2",
+        "imageHash": "23cfbca51605f7f1070f25ebdc93c6961d51b8bb0d9ed7cbcc8ae39b875fd6ef",
+        "reviewedAt": "2026-11-24T00:32:37.765Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-potted description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "23cfbca51605f7f1070f25ebdc93c6961d51b8bb0d9ed7cbcc8ae39b875fd6ef",
+        "sourceContentHash": "a3385693e11bfc72333c0e47c8813adff5685e5556c5afecf784bff2f368a64d",
+        "listingFingerprint": "b1cb10421989ccf31ff1374698dac137150dbca26828d2b35dc9d4cc8c74fcd1",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/6/1/1793703025_3371.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.765Z",
+        "reviewArtifact": "native-human-sheet-40",
+        "wholeProductFrame": true,
+        "colours": [
+          "白色",
+          "绿色"
+        ],
+        "sourceFactsFingerprint": "b40e36b89ecbb10a675d2e88028c7ca52cf682dd765c40afa7ca8b34b7607be9",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/7/7/1793703026_1401.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "7430d7038b56079c7d9ed8fa12c4e48ca09dfdb86ae1261a73d6d46d65968ac2",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "6979650": {
+      "prior": null,
+      "record": {
+        "disposition": "review",
+        "department": "spring-tree",
+        "reason": "Exact text says 100 cm assembled with a pot. A matching thick-trunk image says 100 cm, while other source frames depict a different thin-trunk palm marked 90 cm and No pots, and the specification says Length 90 cm. Do not choose one unsupported offer size.",
+        "imageHash": "b78dc6a79bf552c3fa057b9cb74ce8b0619d24c695de240a5fafbf554a523cdc",
+        "sourceContentHash": "a02875a99fac960a52799faf7700a617fd478f18469f97f2a6375e6c48486579",
+        "sourceFactsFingerprint": "c03950b3cb6e3a8b82f6aef8b35d93ac3f4d6788ac5ae5d878c419e6d988a98c",
+        "wholeProductFrame": false,
+        "reviewedAt": "2026-11-29T09:44:37.288Z",
+        "reviewArtifact": "2026-11-29 exact native review, SKU 6979650",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/8/4/1787876524_2811.jpg"
+      }
+    },
+    "7110191": {
+      "prior": {
+        "sourceContentHash": "d3d7a896d42d08f5ed5e71d25d33e77dd81abf96d6a28afaadfb5b37bc7bc615",
+        "imageHash": "3e3d266f02cf1f6a5d6e3ca1858598382f8854a9cfdad7d798731cabe4269ff4",
+        "reviewedAt": "2026-11-24T00:32:37.768Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-potted description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "3e3d266f02cf1f6a5d6e3ca1858598382f8854a9cfdad7d798731cabe4269ff4",
+        "sourceContentHash": "4bb5c99f4f34741860cbfe5667832d75d3df42ae98118a6ccf9711dc0373f85c",
+        "listingFingerprint": "9a87c4240dec770ff9cd10b1ab7d017efa1cd9e9ac2b3db9f231f8b7e9194c08",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/5/0/1790269812_1679.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.768Z",
+        "reviewArtifact": "native-human-sheet-40",
+        "wholeProductFrame": true,
+        "colours": [
+          "白色",
+          "绿色"
+        ],
+        "sourceFactsFingerprint": "28b337b1e55e6d42e3c40aa718c668f18cd860a680f22fb1f8ec4408a4e30225",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/7/1/1790269812_4245.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "d3d7a896d42d08f5ed5e71d25d33e77dd81abf96d6a28afaadfb5b37bc7bc615",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "7282177": {
+      "prior": {
+        "sourceContentHash": "f75a02222c805f3180db3715ea459a68528675b2a585f22c6aba9bb8553aa03d",
+        "imageHash": "c92c92c525c99c7dd42cb5947e37190a341a2ab4794e344ed3613689003ad701",
+        "reviewedAt": "2026-11-24T00:32:37.514Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-tree description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "c92c92c525c99c7dd42cb5947e37190a341a2ab4794e344ed3613689003ad701",
+        "sourceContentHash": "7511737b46cd1add0ce84c9e176d9b85550e910eb3243e7d77ddfcb3f37adfbb",
+        "listingFingerprint": "a933d3d0b1c446bce6f5f41144b6131ae8b2dc6ac664a405ccb5560439ce1ed8",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/2/7/1793313608_9566.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.514Z",
+        "reviewArtifact": "native-human-sheet-30",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "fcdcd613aecf4850ac25a9ffa5ea272ef0b240fc5ee1f452a877b28d94d2239d",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/4/7/1793313608_6273.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "f75a02222c805f3180db3715ea459a68528675b2a585f22c6aba9bb8553aa03d",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "7481094": {
+      "prior": {
+        "sourceContentHash": "5390107132ad1b654dab21554a7f61fa1911ae81ebf60f6b66d58b8ffe1f9d7a",
+        "imageHash": "2a724a8962049a452a434dfa1531b549d8797e0195d3aaa2a892a52a64aaed21",
+        "reviewedAt": "2026-11-24T00:32:37.773Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-potted description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "2a724a8962049a452a434dfa1531b549d8797e0195d3aaa2a892a52a64aaed21",
+        "sourceContentHash": "ca567b61462980546b3a5968e18410e5c14b309ed05b55f15385419ec3b53766",
+        "listingFingerprint": "b3b44c48b13385bb9f6b9c35f58288da3d643b2841a9a2f3c1b004cd08442f83",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/3/1/1793313575_4288.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.773Z",
+        "reviewArtifact": "native-human-sheet-40",
+        "wholeProductFrame": true,
+        "colours": [
+          "粉色",
+          "绿色"
+        ],
+        "sourceFactsFingerprint": "7443d9af710fc893ab01516a690edf1f6d9e0c05caa9e8a320b73661621704f8",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/8/4/1793313575_9581.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "5390107132ad1b654dab21554a7f61fa1911ae81ebf60f6b66d58b8ffe1f9d7a",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "7619544": {
+      "prior": {
+        "sourceContentHash": "39103bd72cdb7d71552b69eefb71908356043b6bb1c5f88d07d61b14d2669557",
+        "imageHash": "29e806fe0a76201941712defcf8e8d5d12a309273e9ce6173a07e4d5f9c8777d",
+        "reviewedAt": "2026-11-24T07:06:15.621Z"
+      },
+      "record": {
+        "imageHash": "29e806fe0a76201941712defcf8e8d5d12a309273e9ce6173a07e4d5f9c8777d",
+        "sourceContentHash": "733ca34c6019aedde8dc1fb12a6f3ecff575db4825b51be593dc7088c11a3196",
+        "listingFingerprint": "5e6ab51ca7820e004466852f2031cd6b6857d32faf1b86b59ade019026f05d0c",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/5/9/1793732883_9838.jpg",
+        "reviewedAt": "2026-11-24T07:06:15.621Z",
+        "reviewArtifact": "renewed-source-human-sheet-04-20261124",
+        "disposition": "include",
+        "department": "spring-tree",
+        "colours": [
+          "绿色"
+        ],
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/3/8/1792898913_5652.jpg",
+        "wholeProductFrame": true,
+        "reason": "Viewed this current whole native product photograph and re-read the newly collected exact-SKU description, features, supplied pot/quantity and specifications. Fresh floral/green foliage is suitable for Spring; this SKU is classified by the actual supplied form, excluding unrelated display accessories.",
+        "sourceFactsFingerprint": "b6dfbc502aa81a475be834225bbfa1a8ae20f3cbbc24735ed5d25695af0b2157",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "39103bd72cdb7d71552b69eefb71908356043b6bb1c5f88d07d61b14d2669557",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "7940825": {
+      "prior": {
+        "sourceContentHash": "e9e6d65992078337ab8a4b86f12f3092e029408c770591df340b116de8ab5602",
+        "imageHash": "16c77c6013076d0b5859cf22d897cafeae24e18dbfebe409a9137b46b9d9b563",
+        "reviewedAt": "2026-11-24T00:32:37.527Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-tree description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "16c77c6013076d0b5859cf22d897cafeae24e18dbfebe409a9137b46b9d9b563",
+        "sourceContentHash": "3d529990d2af1b1d9e2ea4331624b40e53537feb7b198aeb3a38890fec8aa118",
+        "listingFingerprint": "059a58afa0ec28166934b116dd2cf8d62460fdeb1b4f1bb5b206099ed548a23f",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/4/2/1793369829_4125.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.527Z",
+        "reviewArtifact": "native-human-sheet-31",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "58254936e4101bff9e8e742302f16ee136f86d0f906f999b5e3e6db4aeab2654",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/5/4/1793369829_5138.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "e9e6d65992078337ab8a4b86f12f3092e029408c770591df340b116de8ab5602",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "7943942": {
+      "prior": {
+        "sourceContentHash": "e092152f2c94449401816b79a7c9b62db26a6b884a8ba5dbb38b0c0e85eaf01c",
+        "imageHash": "ddfb8169a2baf8cc4bca8625ec67d3ad6c0c1a22582909bf78f624253bbbe869",
+        "reviewedAt": "2026-11-24T00:32:37.220Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-stems",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-stems description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "ddfb8169a2baf8cc4bca8625ec67d3ad6c0c1a22582909bf78f624253bbbe869",
+        "sourceContentHash": "4f619df07710d1c8c57267d3fb4cfd7c190ac7211c142af3d5649009ea680a8d",
+        "listingFingerprint": "15416181bb074c464e64e56ad2091618520af0ca8604a3e96b4e94d6d9b88707",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/5/7/1793395511_4868.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.220Z",
+        "reviewArtifact": "native-human-sheet-07",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "ce3f851520584d467ce0a6b0f2f766d322cd5a2d84ea9611eed0ec9e0a841162",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/3/7/1793395511_3738.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "e092152f2c94449401816b79a7c9b62db26a6b884a8ba5dbb38b0c0e85eaf01c",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "8275975": {
+      "prior": {
+        "sourceContentHash": "67af19d62098cb0c10866f9ca3f12f8116a91a7e9f94e96285f038efe200ff3d",
+        "imageHash": "1a8be5dca52fe96068f8c79e8fd48560d2f8c65f5226f7263fa98e870e6db586",
+        "reviewedAt": "2026-11-24T00:32:37.222Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-potted description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "1a8be5dca52fe96068f8c79e8fd48560d2f8c65f5226f7263fa98e870e6db586",
+        "sourceContentHash": "81e7de5ef09f48c1b3f4f59e24689a92ff3413ecb97b0a94a6946976eaf71069",
+        "listingFingerprint": "6f86dc06bf8fb0a6cb3d994185bddc7df9c088e94cc2c8b9a1b0e56c97c86430",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/0/4/1793740704_4786.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.222Z",
+        "reviewArtifact": "native-human-sheet-07",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "2c26a994cb8e4b285eb01ec8205731e309bc8834f14ffa9b89f3863b837cf6b5",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/0/0/1793740705_5318.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "67af19d62098cb0c10866f9ca3f12f8116a91a7e9f94e96285f038efe200ff3d",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "8788437": {
+      "prior": {
+        "sourceContentHash": "f11981c05d09c032bb5c7793ac89108a80ca474d10004bc27a1dadd06933226d",
+        "imageHash": "fdc1272bdc040791f051a5c899faf02693eff40b0b27808281ffcceca5660736",
+        "reviewedAt": "2026-11-24T00:32:37.795Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-potted description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "fdc1272bdc040791f051a5c899faf02693eff40b0b27808281ffcceca5660736",
+        "sourceContentHash": "a1807920059492f8c925bec0e42f1518713fb6a4651326880cd40390b3b96f52",
+        "listingFingerprint": "94abc06c2869e1948ad915f973334247164a61285414d666bf0d56a5518039c8",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/5/0/1790269861_2992.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.795Z",
+        "reviewArtifact": "native-human-sheet-41",
+        "wholeProductFrame": true,
+        "colours": [
+          "粉色",
+          "绿色"
+        ],
+        "sourceFactsFingerprint": "e7abc47757d5402482f29f69d5e40c5a9d1c3702fb0aac6aa60cc2598e1b13f4",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/8/3/1790269862_2440.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "f11981c05d09c032bb5c7793ac89108a80ca474d10004bc27a1dadd06933226d",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "8876375": {
+      "prior": {
+        "sourceContentHash": "a675c5c6fdd85ee86af6d929b104294889d9816770ddc1150412a14c08ce8f15",
+        "imageHash": "fd731333951bc276f2c2d71efeea17c4893b9c6999e440341ff8c73f15b6287b",
+        "reviewedAt": "2026-11-24T00:32:37.796Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-potted description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "fd731333951bc276f2c2d71efeea17c4893b9c6999e440341ff8c73f15b6287b",
+        "sourceContentHash": "7a64ea2aa3a5cc139f4bc3834f99a83592a5640d4e180a363617e77392b65075",
+        "listingFingerprint": "9d41a1d01112676e172158e847fa3f1d39ee9aa7df9e3b54eeda908576661211",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/2/7/1790269846_2690.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.796Z",
+        "reviewArtifact": "native-human-sheet-41",
+        "wholeProductFrame": true,
+        "colours": [
+          "粉色",
+          "绿色"
+        ],
+        "sourceFactsFingerprint": "bbae702333f5e763a631abcc89335d664c7e346dcf8236f1a9c78c07a4a378f4",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/1/3/1790269847_4931.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "a675c5c6fdd85ee86af6d929b104294889d9816770ddc1150412a14c08ce8f15",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "8882434": {
+      "prior": {
+        "sourceContentHash": "5996cc5ac9614d28b843db5470bd0e7b00cba41d13b1264c1be1e6fa1ec786e7",
+        "imageHash": "ed3a643d3dca1e7b771342062db78f6eafdd8ab3f1822053ec5590b019071f73",
+        "reviewedAt": "2026-11-24T00:32:37.796Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-stems",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-stems description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "ed3a643d3dca1e7b771342062db78f6eafdd8ab3f1822053ec5590b019071f73",
+        "sourceContentHash": "52a91bebbc40706c9cba04110e27401fbf01c564b3a97db93ccb149cdaeb0956",
+        "listingFingerprint": "248e946cbf2bb490bfbda872405436c78e388038b8fa954cb788cf4d17fe8f98",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/2/3/1793395712_4097.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.796Z",
+        "reviewArtifact": "native-human-sheet-41",
+        "wholeProductFrame": true,
+        "sourceFactsFingerprint": "19886278f28e465548ca6610d0742addf0ae75ef763b0cbb15c241739b7efa25",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/7/9/1793395712_3277.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "5996cc5ac9614d28b843db5470bd0e7b00cba41d13b1264c1be1e6fa1ec786e7",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "9012677": {
+      "prior": {
+        "sourceContentHash": "c0f5f23c579766fd1f1834d0b7535c4a6e77c6341796f5abdcd58b68b41afd1c",
+        "imageHash": "aad097cf10a1c6d1cc799777398822760b598035a2b45c85032f69905de78c8b",
+        "reviewedAt": "2026-11-24T00:32:37.798Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-potted",
+        "reason": "Human review of the saved native whole-product frame agrees with the exact offered spring-potted description and spring floral/green foliage palette. Colours refer to the offered botanical body, excluding the container and room.",
+        "imageHash": "aad097cf10a1c6d1cc799777398822760b598035a2b45c85032f69905de78c8b",
+        "sourceContentHash": "4728f68dd1861b9255910de9b3089a342242a77f7783daf42627c6ad274c4f96",
+        "listingFingerprint": "f5d81ebb2735cf939484a659a9e06cd7fc99a81fa5028bcb207139500ea683c9",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/3/2/1790269948_5754.jpg",
+        "reviewedAt": "2026-11-24T00:32:37.798Z",
+        "reviewArtifact": "native-human-sheet-41",
+        "wholeProductFrame": true,
+        "colours": [
+          "粉色",
+          "绿色"
+        ],
+        "sourceFactsFingerprint": "ba3f68a1a6d1c138b52fe53dd41bab04e1be040fb3cb76888601e7ff682ce1fc",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/0/6/1790269948_3096.jpg",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "c0f5f23c579766fd1f1834d0b7535c4a6e77c6341796f5abdcd58b68b41afd1c",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    },
+    "9628758": {
+      "prior": {
+        "sourceContentHash": "d6b70e21155fad6af3a80b3cca5cf6becec2eb60b1f49f9ee8de21fd996b37b4",
+        "imageHash": "10b0debf7b3d28a28a25cb3699babf74dcebf6793fe440b337899c4facbc30af",
+        "reviewedAt": "2026-11-24T00:32:37.572Z"
+      },
+      "record": {
+        "disposition": "include",
+        "department": "spring-tree",
+        "reason": "The exact variant is a 120 cm pink blossom tree. The full official image shows pink flowers, a complete trunk and the supplied black pot. The shared family alias changed without changing these exact SKU facts.",
+        "imageHash": "10b0debf7b3d28a28a25cb3699babf74dcebf6793fe440b337899c4facbc30af",
+        "sourceContentHash": "604ec4ea7830a99ffd0f78cf557913e0c5149684eb0197beb0930a967c5610a2",
+        "sourceFactsFingerprint": "1331e3898a4a712906723609d81ec1c0e57cb026d3c804e308bac6616365843b",
+        "wholeProductFrame": true,
+        "reviewedAt": "2026-11-29T09:44:37.288Z",
+        "reviewArtifact": "2026-11-29 exact native review, SKU 9628758",
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/5/7/1793313424_5287.jpg",
+        "colours": [
+          "粉色"
+        ]
+      }
+    },
+    "9638433": {
+      "prior": {
+        "sourceContentHash": "389abbf2184986ba52b14e4f3985b67aed2ac5a4f281b6adca0030fe6188f6a1",
+        "imageHash": "4c2ac0c230548dc0ab3a89cefbc8954fc989e52258b2c189fdd8036c78f70945",
+        "reviewedAt": "2026-11-24T07:06:15.621Z"
+      },
+      "record": {
+        "imageHash": "4c2ac0c230548dc0ab3a89cefbc8954fc989e52258b2c189fdd8036c78f70945",
+        "sourceContentHash": "2451dc963dc3b5344c9930fb1bdbcfea2616bf48ec7670a40aca22c9ffc88c5b",
+        "listingFingerprint": "07b42706307757ea844cd8f9a68d07760e6ac61089dde4cb78db50510ecbb965",
+        "reviewedSourceImageUrl": "https://www.therange.co.uk/media/4/2/1793702996_2756.jpg",
+        "reviewedAt": "2026-11-24T07:06:15.621Z",
+        "reviewArtifact": "renewed-source-human-sheet-03-20261124",
+        "disposition": "include",
+        "department": "spring-tree",
+        "colours": [
+          "绿色"
+        ],
+        "selectedNativeSourceUrl": "https://www.therange.co.uk/media/5/0/1793702996_2395.jpg",
+        "wholeProductFrame": true,
+        "reason": "Viewed this current whole native product photograph and re-read the newly collected exact-SKU description, features, supplied pot/quantity and specifications. Fresh floral/green foliage is suitable for Spring; this SKU is classified by the actual supplied form, excluding unrelated display accessories.",
+        "sourceFactsFingerprint": "195e23d26d7c537b4783cb36e152ea1b5d9bf3acf4c4943897c08a5f3111dd2e",
+        "sourceRevalidatedAt": "2026-11-29T09:44:37.288Z",
+        "priorSourceContentHash": "389abbf2184986ba52b14e4f3985b67aed2ac5a4f281b6adca0030fe6188f6a1",
+        "sourceRevalidationMethod": "unchanged exact offer identifiers, title, source text, specification and reviewed native bytes"
+      }
+    }
+  }
+}

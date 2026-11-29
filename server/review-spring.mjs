@@ -4,7 +4,7 @@ import{prepareSpringSavedNativePreviews}from'./spring-local-native-previews.mjs'
 import{springSourceText}from'../web/spring-source-facts.mjs';
 import{applySpringManufacturerPhotos}from'./spring-manufacturer-photo.mjs';
 import{revalidateSpringReviews}from'./spring-review-fingerprint.mjs';
-import{boundSpringReviews,springReviewBindings}from'./spring-review-bindings.mjs';
+import{applySpringReviewAmendments,boundSpringReviews,springReviewBindings}from'./spring-review-bindings.mjs';
 import fs from'node:fs/promises';import{springBodyColourFacts}from'./spring-colours.mjs';import{springReviewExcludes,springReviewedFamilyReferences}from'./spring-review-evidence.mjs';import{catalogueIdentityIndex}from'./catalogue-identities.mjs';import path from'node:path';import{createHash}from'node:crypto';import{fileURLToPath}from'node:url';
 import{SPRING_VERSION,SPRING_DEPARTMENTS,springSourceDecision,springImageDecision}from'../web/spring-model.mjs';
 import{exactNativeGalleryMember}from'./native-gallery-identity.mjs';
@@ -24,7 +24,10 @@ import{localVisualClassifier as classifier}from'./local-visual-classifier.mjs';
 export async function reviewSpring({repair=true}={}){
  const snapshot=await readSpring();if(!snapshot.source?.complete||snapshot.source.expected!==snapshot.products.length)throw Error('Complete official spring root observation required');
  const listingImages=await read('web/spring/image-checkpoint.json',{});const manufacturer=await applySpringManufacturerPhotos(snapshot,{...snapshot.imageAudit?.entries,...listingImages.entries});const {nativeEntries,...manufacturerAudit}=manufacturer;snapshot.manufacturerPhotoAudit=manufacturerAudit;snapshot.imageAudit||={};snapshot.imageAudit.entries={...snapshot.imageAudit.entries,...nativeEntries};snapshot.listingNativeEquivalenceAudit=await applySpringListingEquivalences(snapshot,{...snapshot.imageAudit?.entries,...listingImages.entries});snapshot.listingNativeBindingAudit=bindSpringListingNativeImages(snapshot);
- const authoredReviews=await read('web/spring/manual-reviews.json',{products:{}}),bindings=await read('web/spring/review-bindings.json',{}),bound=boundSpringReviews(snapshot,authoredReviews,bindings);let reviews=bound.reviews;snapshot.reviewBindingAudit=bound.audit;snapshot.reviewRevalidationAudit=revalidateSpringReviews(snapshot,reviews);await atomicJson('web/spring/review-bindings.json',springReviewBindings(snapshot,authoredReviews,reviews));const candidates=snapshot.products.filter(p=>springSourceDecision(p).disposition!=='exclude'&&!springReviewExcludes(p,reviews.products[p.sku]));
+ const humanReviews=await read('web/spring/manual-reviews.json',{products:{}});
+ const amendments=await read('web/spring/review-amendments.json',{products:{}});
+ const authoredReviews=applySpringReviewAmendments(snapshot,humanReviews,amendments,{...snapshot.imageAudit?.entries,...listingImages.entries});
+ const bindings=await read('web/spring/review-bindings.json',{}),bound=boundSpringReviews(snapshot,authoredReviews,bindings);let reviews=bound.reviews;snapshot.reviewBindingAudit=bound.audit;snapshot.reviewRevalidationAudit=revalidateSpringReviews(snapshot,reviews);await atomicJson('web/spring/review-bindings.json',springReviewBindings(snapshot,authoredReviews,reviews));const candidates=snapshot.products.filter(p=>springSourceDecision(p).disposition!=='exclude'&&!springReviewExcludes(p,reviews.products[p.sku]));
  const dailyWork=new Set(springDailyReviewProducts(snapshot).map(p=>p.sku)),imageCandidates=candidates.filter(p=>dailyWork.has(p.sku));
  console.log(JSON.stringify({phase:'spring-local-image-work-plan',inventoryProducts:snapshot.products.length,botanicalCandidates:candidates.length,imageProducts:imageCandidates.length,mode:process.env.SPRING_MODE||'all',sourceRequests:0,firecrawlCredits:0}));
  const pairReviewedOriginals=async()=>{const saved=await read('web/spring/image-checkpoint.json',{}),paired=await pairedSpringPhotoReviews(imageCandidates,reviews,{...snapshot.imageAudit?.entries,...saved.entries});reviews=paired.reviews;snapshot.humanPairedOriginalAudit=paired.audit;};
