@@ -2,7 +2,8 @@ const partialIssues=['detail','cropped'];
 const unrelatedIssues=['logo','diagram','packaging','banner','watermark-only'];
 const sources={
  interiors:'https://www.trendbible.com/international-colour-day-why-tracking-colour-matters/',
- autumnFlorals:'https://floristsreview.com/3-ways-to-dominate-fall-floral-design/'
+ springFlorals:'https://www.floralsilk.co.uk/Artificial-Flowers-Inspiration/Spring-Pastels/',
+ autumnFlorals:'https://www.heavenlyhomesandgardens.co.uk/faux-flowers/autumn-faux-flowers.html'
 };
 
 export function springPhotoFlags(product){
@@ -37,11 +38,11 @@ export function identifiableSpringPhoto(product,visual,{department,sourceText,al
 export function springTrendEvidence(visual){
  const {season:s={},colours=[]}=visual||{};
  const leading=colours.filter(c=>c.score>=.15&&c.score>=(colours[0]?.score||0)*.6).map(c=>c.zh);
- const faint=['粉色','白色','奶油色','绿色','蓝色','紫色'];
+ const faint=['粉色','白色','奶油色','绿色','蓝色','紫色','黄色'];
  const warm=['橙色','褐色','棕色','铜色','古铜色','红色'];
  const fresh=Math.max(s.freshFlowers||0,s.greenFoliage||0),dry=Math.max(s.autumn||0,s.dried||0);
  if(fresh>=.27&&fresh>=dry*.80&&leading.some(c=>faint.includes(c))&&!leading.some(c=>warm.includes(c))&&
-    (s.christmas||0)<.22)return {season:'spring',sources:[sources.interiors],colours:leading};
+    (s.christmas||0)<.22)return {season:'spring',sources:[sources.springFlorals,sources.interiors],colours:leading};
  if(dry>=.33&&dry>fresh*1.12&&leading.some(c=>warm.includes(c))&&(s.christmas||0)<.22)
   return {season:'autumn',sources:[sources.autumnFlorals],colours:leading};
  return null;

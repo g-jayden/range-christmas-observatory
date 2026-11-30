@@ -2,6 +2,7 @@ import {bqFingerprint} from './bq-products.mjs';
 import {createHash} from 'node:crypto';
 import {bqAsset} from './bq-images.mjs';
 import {normaliseColors} from './appearance.mjs';
+import {listingTitleResolution} from '../web/sku-source-policy.mjs';
 
 // A supplier can attach another colour's photo to an otherwise valid SKU.
 // Keep the source listing visible, but do not turn that mismatch into a
@@ -16,17 +17,10 @@ export function applyBqSourceImageConflict(product,review,currentImageHash){
   if(conflict&&review.sourceFingerprint===bqFingerprint(product)&&(review.imageHash===currentImageHash||knownQuarantinedAngle)){
     product.sourceImageConflict={...conflict,sourceFingerprint:review.sourceFingerprint,imageHash:currentImageHash};
     if(conflict.galleryQuarantine)product.sourcePhotoQuarantined=true;
-    // Older bound reviews recorded the same evidence as prose. Accept the
-    // verified title where the disagreement is with the supplier description.
-    const note=String(conflict.note||'');
-    const titleAndPhotoAgree=/title\s*(?:and|\/)\s*photo agree|标题和原图一致/i.test(note);
-    const titleAndSpecsAgree=/title\s*(?:and|\/)\s*specs say|标题及规格为/i.test(note)&&/description says|简介却/i.test(note);
-    const descriptionOnly=conflict.kind==='title-description-conflict'||titleAndPhotoAgree||titleAndSpecsAgree;
-    if(descriptionOnly&&!conflict.galleryQuarantine){
-      const colour=titleAndPhotoAgree||conflict.fields?.includes('colour');
-      const size=titleAndSpecsAgree||conflict.fields?.includes('size');
-      product.titleResolvedConflict={source:'official-listing-title',colour:Boolean(colour),size:Boolean(size),note:conflict.note};
-      if(colour){
+    const resolution=listingTitleResolution(product);
+    if(resolution){
+      product.titleResolvedConflict=resolution;
+      if(resolution.colour){
         const colours=normaliseColors(product.variantName||product.name||'');
         if(colours.length){
           product.colorValues=colours;

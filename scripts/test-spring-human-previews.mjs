@@ -14,6 +14,12 @@ const selected={...p};await applyProductPreviews([selected]);assert.equal(select
 const stale={...p,detailEvidence:{...p.detailEvidence,sourceContentHash:'changed'}};await applyProductPreviews([stale]);assert.equal(stale.previewImage,undefined,'A registered human preview must expire when source facts change');
 assert.equal((await prepareSpringHumanPreviews([{...p,detailEvidence:{...p.detailEvidence,sourceContentHash:'changed'}}],{products:{123:review}})).prepared.size,0);
 assert.equal((await prepareSpringHumanPreviews([p],{products:{123:{...review,wholeProductFrame:false}}})).prepared.size,0);
+const partial={...p,previewImage:undefined};
+const partialReview={...review,wholeProductFrame:false,identifiablePartialFrame:true};
+assert((await prepareSpringHumanPreviews([partial],{products:{123:partialReview}})).prepared.has('123'));
+assert.deepEqual(partial.previewAudit.issues,['detail']);
+assert.equal(partial.previewImage.method,'human-exact-SKU-identifiable-partial-preview');
+assert.equal(partial.previewImage.originalSha256,hash);
 const originalFacts=JSON.stringify({price:p.priceGBP,dimensions:p.dimensions}),chosen={...review,selectedNativeSourceUrl:url},entries={[url]:{ok:true,hash,cachedImageUrl:file,width:1600,height:800,bytes:bytes.length,mime:'image/jpeg'}};
 const closeup={...p,originalImageEvidence:{...p.originalImageEvidence,sourceUrl:'https://www.therange.co.uk/media/closeup.jpg',sha256:'bad'},previewImage:undefined};
 assert.equal((await applyHumanSelectedSpringOriginals([closeup],{products:{123:chosen}},entries)).applied,1);assert.equal(closeup.originalImageEvidence.sha256,hash);assert.equal(closeup.originalImageEvidence.sourceUrl,url);assert.equal(JSON.stringify({price:closeup.priceGBP,dimensions:closeup.dimensions}),originalFacts);assert.equal((await prepareSpringHumanPreviews([closeup],{products:{123:chosen}})).prepared.size,1);

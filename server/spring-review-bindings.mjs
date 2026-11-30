@@ -1,6 +1,6 @@
 import{createHash}from'node:crypto';
 import{exactNativeGalleryMember}from'./native-gallery-identity.mjs';
-import{springReviewFingerprint,springExactOfferFingerprint,revalidateSpringReviews}from'./spring-review-fingerprint.mjs';
+import{springReviewFingerprint,springListingOfferFingerprint,springExactOfferFingerprint,revalidateSpringReviews}from'./spring-review-fingerprint.mjs';
 const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
 const authorityHash=r=>createHash('sha256').update(JSON.stringify(canonical(r))).digest('hex');
 
@@ -57,12 +57,13 @@ export function applySpringReviewAmendments(snapshot,authored,amendments,images)
   if(!change)continue;
   const {prior,record}=change,previous=authored.products?.[product.sku];
   if(prior?(previous?.sourceContentHash!==prior.sourceContentHash||previous?.imageHash!==prior.imageHash||previous?.reviewedAt!==prior.reviewedAt):Boolean(previous))continue;
+  const fingerprint=record?.listingPhotoOnly?springListingOfferFingerprint(product):springReviewFingerprint(product);
   if(!record?.reviewArtifact||!record.reason||!record.sourceFactsFingerprint||
-   record.sourceFactsFingerprint!==springReviewFingerprint(product))continue;
+   record.sourceFactsFingerprint!==fingerprint)continue;
   const image=images[record.selectedNativeSourceUrl];
   if(image?.ok!==true||image.hash!==record.imageHash||
    !product.originalImages?.some(frame=>frame.url===record.selectedNativeSourceUrl&&exactNativeGalleryMember(product,frame)))continue;
-  products[product.sku]={...record,sourceContentHash:product.detailEvidence.sourceContentHash};
+  products[product.sku]={...record,sourceContentHash:product.detailEvidence?.sourceContentHash||null};
  }
  return {...authored,products};
 }

@@ -10,6 +10,7 @@ import {validSpringManufacturerPhoto} from './spring-manufacturer-photo.mjs';
 export function bindSpringListingNativeImages(snapshot){
  if(!snapshot.source?.complete||snapshot.source.expected!==snapshot.products?.length)return{bound:0};
  const counts=new Map;for(const p of snapshot.products)counts.set(String(p.sku),(counts.get(String(p.sku))||0)+1);
+ const listedSkus=new Set((snapshot.source.records||[]).map(String));
  let bound=0,retiredListingFallbacks=0;
  for(const p of snapshot.products){
   // A catalogue thumbnail is only a fallback while the actual PDP gallery
@@ -27,11 +28,16 @@ export function bindSpringListingNativeImages(snapshot){
    continue;
   }
   const e=p.imageCacheEvidence,url=p.listingVariantImageUrl,exact=p.detailEvidence?.exactVariantSource;
-  if(counts.get(String(p.sku))!==1||p.recordType!=='sku'||p.observedAt!==snapshot.observedAt||!p.detailsReady||!p.detailEvidence?.verifiedProductSection||String(p.detailEvidence.selectedSku)!==String(p.sku)||String(exact?.variantId)!==String(p.variantId)||String(exact?.selectedSku)!==String(p.sku)||p.detailInputFingerprint!==detailFingerprint(p))continue;
-  if(!url||e?.sourceUrl!==url||!e.sha256||!e.width||!e.height||!p.cachedImageUrl)continue;
+  if(counts.get(String(p.sku))!==1||p.recordType!=='sku'||p.observedAt!==snapshot.observedAt)continue;
+  const verifiedDetail=p.detailsReady&&p.detailEvidence?.verifiedProductSection&&String(p.detailEvidence.selectedSku)===String(p.sku)&&
+   String(exact?.variantId)===String(p.variantId)&&String(exact?.selectedSku)===String(p.sku)&&p.detailInputFingerprint===detailFingerprint(p);
+  const exactListing=p.detailsReady===false&&p.variantId&&p.inStock===true&&Number.isFinite(p.priceGBP)&&p.priceGBP>=0&&
+   listedSkus.size===snapshot.source.expected&&listedSkus.has(String(p.sku))&&url===p.variantImageUrl;
+  if(!verifiedDetail&&!exactListing)continue;
+  if(!url||e?.sourceUrl!==url||!/^[a-f0-9]{64}$/.test(e.sha256||'')||e.width<64||e.height<64||!p.cachedImageUrl)continue;
   let u;try{u=new URL(url);}catch{continue;}if(u.protocol!=='https:'||!['www.therange.co.uk','kube-media-unpublished.rstore.com'].includes(u.hostname)||!u.pathname.startsWith('/media/'))continue;
   if(p.originalImages?.some(g=>g.url===url&&exactNativeGalleryMember(p,g)))continue;
-  const proof={method:'official-exact-SKU-listing-native-image',sourceUrl:snapshot.source.url,rootCategoryId:snapshot.source.rootCategoryId||snapshot.source.id,selectedSku:String(p.sku),variantId:String(p.variantId),observedAt:p.observedAt};
+  const proof={method:'official-exact-SKU-listing-native-image',sourceUrl:snapshot.source.url,rootCategoryId:snapshot.source.rootCategoryId||snapshot.source.id,selectedSku:String(p.sku),variantId:String(p.variantId),observedAt:p.observedAt,...(exactListing&&{listingOnly:true,sha256:e.sha256})};
   p.originalImages=[...(p.originalImages||[]),{url,selectedSku:String(p.sku),variantId:String(p.variantId),listingEvidence:proof}];
   if(!p.originalImageEvidence){p.originalImageUrl=url;p.originalCachedImageUrl=p.cachedImageUrl;p.originalImageEvidence={...e};p.originalSourceEvidence=proof;}
   bound++;

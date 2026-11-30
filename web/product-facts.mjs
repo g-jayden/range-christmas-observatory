@@ -1,14 +1,14 @@
 import {productDimensions,treeHeightConflict} from './catalogue-model.mjs';
 import {retailerForScope,retailerName} from './retailers.mjs';
 import {knownForeignProductPhoto} from './bq-foreign-photo-model.mjs';
-import {listingPhotoAndPriceOnly,unrelatedProductPhoto} from './sku-source-policy.mjs';
+import {listingPhotoAndPriceOnly,listingTitleResolution,unrelatedProductPhoto} from './sku-source-policy.mjs';
 
 export const productRetailer=p=>p.retailerId==='the-range-gb'?'the-range':p.retailerId||retailerForScope(p.department||p.kind);
 export const productKey=p=>productRetailer(p)+':'+String(p.canonicalSku||p.sku);
 export const productPrice=p=>Number.isFinite(p.priceGBP)?'£'+p.priceGBP.toFixed(2):'官网未标价 · Price not specified';
 export function assertProductPhoto(p){
  if(knownForeignProductPhoto(p))throw Error('官网所选图片为无关宠物笼，不能导出 · Unrelated official pet-crate photo cannot be exported');
- if(unrelatedProductPhoto(p)||p.sourceImageConflict&&!p.titleResolvedConflict)throw Error(p.sourceImageConflict?.note||'官网标题与配图冲突 · Official title and photo disagree');
+ if(unrelatedProductPhoto(p)||p.sourceImageConflict&&!listingTitleResolution(p))throw Error(p.sourceImageConflict?.note||'官网标题与配图冲突 · Official title and photo disagree');
 }
 export function componentSizeFacts(p){
  const text=String(p.sourceDescription||p.productSummary||'');
@@ -31,7 +31,7 @@ export function titleSizeFacts(p){
 export function titleDimensionFallback(p){
  const tree=treeHeightConflict(p);
  const conflict=p.dimensions?.sourceConflict||productDimensions(p.specifications||{}).sourceConflict;
- if(!p.titleResolvedConflict?.size&&!conflict&&(!tree||tree.usableHeightCm))return null;
+ if(!listingTitleResolution(p)?.size&&!conflict&&(!tree||tree.usableHeightCm))return null;
  const title=String(p.variantName||p.name||'');
  const stated=titleSizeFacts(p);
  if(!stated&&conflict?.method==='exact-SKU-human-reviewed-source-specification-and-image-disagreement')return p.dimensions;

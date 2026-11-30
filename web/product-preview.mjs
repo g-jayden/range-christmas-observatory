@@ -1,7 +1,7 @@
 export const SOURCE_PHOTO_CONFLICT_PLACEHOLDER='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600"><rect width="600" height="600" fill="#f4f2eb"/><g fill="#36594c" text-anchor="middle" font-family="sans-serif"><text x="300" y="275" font-size="26">官网配图与商品不一致</text><text x="300" y="320" font-size="19">Official product photo mismatch</text><text x="300" y="357" font-size="17">已隔离错图 · Photo quarantined</text></g></svg>');
-import{knownForeignProductPhoto}from'./bq-foreign-photo-model.mjs';
+import{unrelatedProductPhoto}from'./sku-source-policy.mjs';
 import{reviewedSourcePhotoRejections}from'./source-photo-selection.mjs';
-const rejectedPhoto=p=>p?.sourcePhotoQuarantined||p?.sourceImageConflict?.galleryQuarantine||p?.sourceImageConflict?.kind==='known-unrelated-selected-photo'||knownForeignProductPhoto(p);
+const rejectedPhoto=p=>Boolean(p&&unrelatedProductPhoto(p));
 export const cardPreviewSource=p=>rejectedPhoto(p)?SOURCE_PHOTO_CONFLICT_PLACEHOLDER:p.fastPreview?.inlineUrl||p.fastPreview?.url||p.previewImage?.cachePath||p.displayImage?.cachePath||p.originalCachedImageUrl||p.originalImageUrl||p.cachedImageUrl||p.variantImageUrl||p.imageUrl||'';
 export function productPreviewGallery(p,full=p){
  if(rejectedPhoto(p)||rejectedPhoto(full))return [];

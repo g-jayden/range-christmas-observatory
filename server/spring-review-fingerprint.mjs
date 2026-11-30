@@ -2,6 +2,10 @@ import{createHash}from'node:crypto';
 import{springExactVariantSource,springSourceText}from'../web/spring-source-facts.mjs';
 import{exactNativeGalleryMember}from'./native-gallery-identity.mjs';
 const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
+export function springListingOfferFingerprint(p){
+ if(p.detailsReady!==false||!p.sku||!p.variantId||!p.sourceUrl||!p.variantName||!p.listingVariantImageUrl)return null;
+ return createHash('sha256').update(JSON.stringify([String(p.sku),String(p.variantId),p.sourceUrl,p.variantName,p.listingVariantImageUrl])).digest('hex');
+}
 // Identity covers source facts and original gallery, excluding fresh price,
 // stock and observation times, which do not change botanical classification.
 export function springReviewFingerprint(p){

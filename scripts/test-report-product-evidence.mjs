@@ -9,6 +9,18 @@ console.log('PASS: exact membership of a complete official filtered Range direct
 const merged=mergeReportProduct({...p,inStock:true,priceGBP:19.99,observedAt:"current",detailsReady:false},{...p,priceGBP:16.99,observedAt:"old",detailsReady:true,specifications:{Height:"60cm"}});assert.equal(merged.priceGBP,19.99);assert.equal(merged.observedAt,"current");assert.equal(merged.detailsReady,false);assert.equal(merged.specifications.Height,"60cm");
 assert(reportProductEvidence({...p,inStock:true,sourceImageConflict:{note:'Wrong colour photo'}},p,{}, {retailerId:'bq'}).reasons.includes('official-title-photo-conflict'));
 assert.equal(mergeReportProduct({...p,sourceImageConflict:{note:'Current conflict'}},{...p,sourceImageConflict:{note:'Stale conflict'}}).sourceImageConflict.note,'Current conflict');
+const {listingTitleResolution,unrelatedProductPhoto}=await import('../web/sku-source-policy.mjs');
+const photoHash='a'.repeat(64),fingerprint='b'.repeat(64);
+const baubles={...p,retailerId:'bq',sourceUrl:'https://www.diy.com/example',inStock:true,variantName:'66 Pack 16mm Christmas Baubles',
+ previewImage:{sha256:photoHash},specifications:{Size:'8cm'},sourceImageConflict:{kind:'official-source-facts-disagree',
+ sourceFingerprint:fingerprint,imageHash:photoHash,note:'Official title/specs say 66 × 16mm; description says 62-piece 8cm.'}};
+assert.equal(listingTitleResolution(baubles).size,true);
+assert(reportProductEvidence(baubles,baubles,{}, {retailerId:'bq'}).accepted);
+assert.equal(listingTitleResolution({...baubles,previewImage:{sha256:'c'.repeat(64)}}),null);
+const otherVariant={...baubles,sourceImageConflict:{type:'official-title-photo-colour-conflict',
+  sourceFingerprint:fingerprint,imageHash:photoHash,otherSourceSku:'2',note:'Reviewed photo belongs to another SKU'}};
+assert(unrelatedProductPhoto(otherVariant));
+assert(!reportProductEvidence(otherVariant,otherVariant,{}, {retailerId:'bq'}).accepted);
 
 const {reportFieldProduct}=await import('../server/report-product-evidence.mjs'),{productSize}=await import('../web/product-facts.mjs'),now=Date.parse('2026-11-20T09:00:00Z'),original='https://asda.scene7.com/is/image/Asda/verified?scl=1',listed={retailerId:'asda',sku:'060150506',variantName:'Scottish Everlastings 10cm Rose Clip 6pc Set',sourceUrl:'https://direct.asda.com/george/example/060150506,default,pd.html',inStock:true,priceGBP:10,observedAt:'2026-11-20T02:04:40Z',detailsReady:false,department:'asda-tree-decorations',originalImageUrl:original,originalImages:[{url:original,selectedSku:'060150506'}],specifications:{Height:'99cm'},dimensions:{axes:[{key:'Height',cm:99}],label:'Old 99cm'},sourceDescription:'Old description',previewImage:{issues:[]}},closed={baselineReady:true,collectionComplete:true,observedAt:listed.observedAt,products:[listed]},accept=reportProductEvidence(listed,listed,closed,{retailerId:'asda',now});assert(accept.accepted);assert.equal(accept.descriptionVerified,false);const report=reportFieldProduct(listed,accept);assert.equal(report.priceGBP,10);assert.equal(report.detailsReady,false);assert.equal(report.sourceDescription,'');assert.equal(productSize(report),'详情待核验 · Product details unavailable');assert.equal(listed.specifications.Height,'99cm','A report-field view never rewrites the catalogue or marks old descriptions fresh');
 for(const variantName of ['Rose Clip 6pc Set','Rose Clip 10-20cm Set']){const changed={...listed,variantName}; assert(reportProductEvidence(changed,changed,{...closed,products:[changed]},{retailerId:'asda',now}).accepted);}

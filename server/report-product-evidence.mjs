@@ -1,5 +1,5 @@
 import{sameEvidenceIdentity}from'./verified-evidence.mjs';
-import {hasExactProductDetail,unrelatedProductPhoto} from '../web/sku-source-policy.mjs';
+import {hasExactProductDetail,listingTitleResolution,unrelatedProductPhoto} from '../web/sku-source-policy.mjs';
 // Range's compact in-stock catalogue predates the other retailers' explicit
 // inStock boolean. Its complete filtered directory and exact record membership
 // are the stock evidence; a missing boolean is not an out-of-stock response.
@@ -21,7 +21,7 @@ export function reportProductEvidence(product,candidate,source,{retailerId,now=D
  const directoryReport=!fullDetail&&directory&&epoch>=cutoff&&epoch<=now&&photoUsable;
  if(!fullDetail&&!directoryReport)reasons.push('exact-SKU-detail-proof-missing');
  if(!Number.isFinite(product.priceGBP)||product.priceGBP<0)reasons.push('current-price-missing');
- if(product.sourceImageConflict&&!product.titleResolvedConflict)reasons.push('official-title-photo-conflict');
+ if(product.sourceImageConflict&&!listingTitleResolution(product))reasons.push('official-title-photo-conflict');
  if(unrelatedProductPhoto(product))reasons.push('known-unrelated-official-photo');
  if(product.publicationHeld?.length)reasons.push('current-product-review-pending');
  if(product.previewReviewRequired&&!allowedPartial||product.sourcePhotoQuarantined)reasons.push('whole-product-photo-unaccepted');

@@ -59,11 +59,17 @@ export async function reviewSpring({repair=true}={}){
   const included=[],excluded=[],pending=[];
   for(const p of snapshot.products){const hash=p.originalImageEvidence?.sha256||p.imageCacheEvidence?.sha256,visual=cache.entries[hash],photoUrl=p.originalImageEvidence?.sourceUrl||p.imageCacheEvidence?.sourceUrl;p.springNativePhotoVerified=Boolean(p.originalImages?.some(g=>g.url===photoUrl&&exactNativeGalleryMember(p,g)));let decision=springImageDecision(p,visual);const manual=reviews.products[p.sku];
    const listingBound=springReviewExcludes(p,manual);const manualBound=manual?.disposition==='exclude'?listingBound:(p.detailsReady&&p.springNativePhotoVerified&&manual?.imageHash===hash&&manual.sourceContentHash===p.detailEvidence?.sourceContentHash);
+   const humanFrame=springHumanFrameAudit(p,manual);
    const partialEnough=decision.photoEvidence?.kind==='identifiable-partial'&&manual?.disposition==='review'&&
     /close-up|cropp|partially obscured|stem ends|whole-product|whole plant|full-product/i.test(manual.reason||'')&&
     !/unrelated|different.*variant|logo|disagree|conflict|ambiguous|only.*(?:pot|planter)/i.test(manual.reason||'');
    if(manual&&manualBound&&!partialEnough&&['include','exclude','review'].includes(manual.disposition)&&manual.reason){decision={...decision,...manual,method:'human-source-description-and-native-photo-review'};}
-   const humanFrame=manualBound&&springHumanFrameAudit(p,manual);if(humanFrame)p.previewAudit=humanFrame;
+   if(humanFrame){
+    p.previewAudit=humanFrame;
+    decision={...decision,...manual,method:'human-source-description-and-native-photo-review',
+     photoEvidence:{kind:manual.identifiablePartialFrame?'identifiable-partial':'recognisable-botanical',imageHash:hash,method:humanFrame.method},
+     sourceDetailMode:manual.listingPhotoOnly?'listing-photo-and-price':undefined};
+   }
    if(unrelatedProductPhoto(p))decision={...decision,disposition:'exclude',reason:'unrelated-product-photo'};
    const partial=decision.photoEvidence?.kind==='identifiable-partial';
    const mismatchedPreview=(p.previewImage?.originalSha256&&p.previewImage.originalSha256!==p.originalImageEvidence?.sha256)||
@@ -78,16 +84,16 @@ export async function reviewSpring({repair=true}={}){
    if(decision.disposition==='include'&&(unacceptable||!partial&&!['kept','selected'].includes(p.previewAudit?.status)))
     decision={...decision,disposition:'review',reason:'recognisable-exact-product-photo-required'};
    if(decision.disposition==='include'){
-    const physicalForm=decision.formDepartment||decision.department;
-    const photoFacts=manualBound?manual.photoFacts:null;
-    if(photoFacts?.imageHash===hash&&photoFacts?.sourceContentHash===p.detailEvidence?.sourceContentHash){
+    const physicalForm=humanFrame?manual.formDepartment||manual.department:decision.formDepartment||decision.department;
+    const photoFacts=manualBound||humanFrame?manual.photoFacts:null;
+    if(photoFacts?.imageHash===hash&&photoFacts?.sourceContentHash===(p.detailEvidence?.sourceContentHash||null)){
      const {speciesZh,speciesEn,quantity,completeSetVisible}=photoFacts;
      p.springPhotoFacts={
       ...(typeof speciesZh==='string'&&/^[\p{Script=Han}／、· -]{1,40}$/u.test(speciesZh)&&typeof speciesEn==='string'&&/^[a-z][a-z .'-]{1,60}$/i.test(speciesEn)?{speciesZh,speciesEn}:{}),
       ...(completeSetVisible===true&&Number.isInteger(quantity)&&quantity>0?{quantity}:{})
      };
     }else delete p.springPhotoFacts;
-    decision.department=springSpecialDepartment(p,decision.department);
+    decision.department=springSpecialDepartment(p,humanFrame?manual.department:decision.department);
     if(decision.sourceDetailMode)p.sourceDetailMode=decision.sourceDetailMode;
     else delete p.sourceDetailMode;
     if(!decision.sourceDetailMode){
@@ -99,7 +105,7 @@ export async function reviewSpring({repair=true}={}){
    }
    p.springAudit={version:SPRING_VERSION,...decision,visual:undefined,imageHash:hash||null,sourceContentHash:p.detailEvidence?.sourceContentHash||null,checkedAt:new Date().toISOString()};
    if(decision.disposition==='include'){const material=materialFacts(p.specifications||{},springSourceText(p));p.material=material.label;p.materialEvidence=material;const originalGallery=p.originalImages?.filter(g=>exactNativeGalleryMember(p,g))||[],nativeUrls=new Set(originalGallery.map(g=>g.url)),thumbUrls=new Set(originalGallery.map(g=>g.thumbnail));p.sourceFamilyReferenceImages=[...new Set(p.images||[])].filter(u=>!nativeUrls.has(u)&&!thumbUrls.has(u)).map(url=>({url,reason:'官网同系列参考图；不作为此 SKU 的商品原图 · Source family reference, not this SKU native photo'}));p.sourceFamilyReferenceImages.push(...springReviewedFamilyReferences(p,manual));delete p.style;p.department=decision.department;p.departmentIds=[decision.department];p.classificationEvidence={id:decision.department,method:'exact-SKU-description-and-local-image-season-audit',requiresReview:false};
-    p.paletteEvidence=springBodyColourFacts(p,visual);if(manualBound&&manual?.disposition==='include'&&Array.isArray(manual.colours)&&manual.colours.length)p.paletteEvidence={...p.paletteEvidence,colours:manual.colours,method:'human-source-description-and-exact-native-photo-colour-review',reviewed:true};p.colorValues=p.paletteEvidence.colours;p.treeColor=p.colorValues?.join(' / ')||'颜色待核验';
+    p.paletteEvidence=springBodyColourFacts(p,visual);if((manualBound||humanFrame)&&manual?.disposition==='include'&&Array.isArray(manual.colours)&&manual.colours.length)p.paletteEvidence={...p.paletteEvidence,colours:manual.colours,method:'human-source-description-and-exact-native-photo-colour-review',reviewed:true};p.colorValues=p.paletteEvidence.colours;p.treeColor=p.colorValues?.join(' / ')||'颜色待核验';
     if(!p.originalImageEvidence&&p.imageCacheEvidence){p.originalCachedImageUrl=p.cachedImageUrl;p.originalImageUrl=p.imageCacheEvidence.sourceUrl;p.originalImageEvidence={...p.imageCacheEvidence};}included.push(p);
    }else if(decision.disposition==='exclude')excluded.push({sku:p.sku,name:p.variantName,reason:decision.reason,evidence:decision.evidence});else pending.push({sku:p.sku,name:p.variantName,reason:decision.reason,candidate:decision.department,sourceUrl:p.sourceUrl,imageHash:hash,visual});
   }
