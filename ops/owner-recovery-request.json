@@ -1,14 +1,8 @@
 {
-  "requestId": "owner-recovery-20261129-final-autumn-static-priority",
-  "requestedAt": "2026-11-29T15:37:46.788Z",
+  "requestId": "owner-recovery-20261130-spring-exact-photos-and-evidence",
+  "requestedAt": "2026-11-30T00:25:42Z",
   "authorization": "owner-standing-complete-unfinished-collection",
   "targets": [
-    "static-pages-current"
-  ],
-  "supersedeReadOnlyPagesBeforeDeployment": [
-    {
-      "runId": 46277388930,
-      "expectedCommit": "ff41041e9d609a9813e8231e38c86f9c9172c49c"
-    }
+    "spring-classify-amendments"
   ]
 }
