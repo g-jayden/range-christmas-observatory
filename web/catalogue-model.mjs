@@ -1,6 +1,6 @@
 import {AUTUMN_DEPARTMENTS,isAutumnScope} from './autumn-model.mjs';
 import {SPRING_DEPARTMENTS,isSpringScope} from './spring-model.mjs';
-import {unrelatedProductPhoto} from './sku-source-policy.mjs';
+import {isDecorativeCraftSupply,unrelatedProductPhoto} from './sku-source-policy.mjs';
 import {AR_DEPARTMENTS,isArScope} from './ar-model.mjs';
 import {MT_DEPARTMENTS,isMtScope} from './mt-model.mjs';
 import {BQ_DEPARTMENTS,isBqScope} from './bq-model.mjs';
@@ -63,7 +63,7 @@ export function heightCategoryLabel(raw){const s=String(raw||'').trim();if(/^(?:
 export function beijingDay(value=Date.now()){return new Date(new Date(value).getTime()+28800000).toISOString().slice(0,10)}
 export function isToday(p,now=Date.now()){return p.arrivalEvidence==='observed-after-baseline'&&Boolean(p.firstNewObservedAt)&&beijingDay(p.firstNewObservedAt)===beijingDay(now)}
 export function isNew(p){return p.newStatus===true||Boolean(p.firstNewObservedAt&&p.arrivalEvidence==='observed-after-baseline')}
-export function inDepartment(p,id){if(unrelatedProductPhoto(p))return false;if(isAutumnScope(id))return p.collectionId==='autumn'&&p.department===id;if(isSpringScope(id))return p.collectionId==='spring'&&p.springAudit?.disposition==='include'&&p.department===id;return !['spring','autumn'].includes(p.collectionId)&&isPublishedProduct(p)&&(p.taxonomyAudit?.version===TAXONOMY_VERSION?p.taxonomyAudit.memberships.includes(id):p.kind===id||p.department===id||(p.departmentIds||[]).includes(id))}
+export function inDepartment(p,id){if(unrelatedProductPhoto(p)||isDecorativeCraftSupply(p))return false;if(isAutumnScope(id))return p.collectionId==='autumn'&&p.department===id;if(isSpringScope(id))return p.collectionId==='spring'&&p.springAudit?.disposition==='include'&&p.department===id;return !['spring','autumn'].includes(p.collectionId)&&isPublishedProduct(p)&&(p.taxonomyAudit?.version===TAXONOMY_VERSION?p.taxonomyAudit.memberships.includes(id):p.kind===id||p.department===id||(p.departmentIds||[]).includes(id))}
 export function scopeProducts(products,id,mode='all',now=Date.now()){return products.filter(p=>inDepartment(p,id)&&(mode==='all'||(mode==='new'?isNew(p):isToday(p,now))))}
 export function availableProducts(source,arrivals={}){
  const rows=new Map((source?.products||[]).map(p=>[p.sku,p]));

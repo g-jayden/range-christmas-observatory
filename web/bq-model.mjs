@@ -1,3 +1,4 @@
+import {isDecorativeCraftSupply,isFlatHangingChristmasTree} from './sku-source-policy.mjs';
 export const BQ_DEPARTMENTS=[['bq-tree','圣诞树','Christmas Trees'],['bq-baubles','圣诞装饰球','Christmas Baubles'],['bq-tree-decorations','圣诞树装饰','Christmas Tree Decorations'],['bq-wreath','圣诞圈','Christmas Wreaths'],['bq-garland','圣诞长藤','Christmas Garlands'],['bq-skirt','圣诞树裙','Christmas Tree Skirts'],['bq-standing','圣诞节立式装饰品','Christmas Standing Decorations'],['bq-inflatables','充气圣诞装饰','Christmas Inflatables'],['bq-hanging','圣诞悬挂装饰','Christmas Hanging Decorations'],['bq-topper','圣诞树顶装饰','Christmas Tree Toppers']].map(([id,zh,en])=>({id,zh,en,label:zh+' · '+en,retailerId:'bq'}));
 export const isBqScope=id=>BQ_DEPARTMENTS.some(d=>d.id===id);
 export function bqCorroboratedLongGarland(p,visual={}){
@@ -8,6 +9,8 @@ export function bqMemberships(p,visual={}){
  const name=String(p.baseName||p.variantName||'').toLowerCase(),head=name.split(/\b(?:with|for|ideal|including)\b/)[0],desc=String(p.sourceDescription||'').toLowerCase(),groups=p.bqSource?.groups||[],has=s=>groups.includes(s),small=(p.dimensions?.maxCm||0)>0&&p.dimensions.maxCm<25;
  const festive=/christmas|xmas|yuletide|no[eë]l|santa|snowman|nutcracker|nativity|reindeer|poinsettia|holly|pine|spruce|fir|baubles?|tree toppers?/i.test(name+' '+desc);
  const exclude=reason=>({primary:null,memberships:[],reason}),result=id=>({primary:id,memberships:[id],method:'B&Q-exact-code-physical-product-title-head-description-source-scopes'});
+ if(isDecorativeCraftSupply(p))return exclude('所售为手工材料包 · Sold as a craft-material kit');
+ if(festive&&isFlatHangingChristmasTree(p))return result('bq-hanging');
  if(/leather repair patch|leather repair kit|car seat belt|car dent puller|seat adjustment|car table|back seat organizer|seat armrest|armrest mount|dent puller/.test(name)||/\b(?:dog|pet|cat)\b.{0,35}\b(?:bandanas?|collars?)\b/.test(name))return exclude('汽车、修补用品或宠物服饰，不是圣诞装饰商品本体 · Automotive/repair supplies or pet clothing outside Christmas decorative products');
  if(!festive&&/friendship|best friend|birthday|valentine|anniversary/.test(name+' '+desc))return exclude('普通友谊、生日或纪念礼品，非圣诞商品 · General friendship/birthday/anniversary gift without Christmas evidence');
  if(/\bskirt\b.{0,22}\b(?:christmas |xmas )?tree\b/.test(name)||/\btree bases?\b/.test(name)&&/sea\s?grass|rattan|wicker|basket|collar/.test(name+' '+desc))return result('bq-skirt');

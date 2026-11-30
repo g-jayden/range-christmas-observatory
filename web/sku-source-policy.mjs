@@ -10,6 +10,19 @@ export function listingPhotoAndPriceOnly(product){
   !hasExactProductDetail(product)&&(product.detailsReady===false||Boolean(product.detailIssue));
 }
 
+// A finished example in the gallery does not change a kit's sold contents.
+export function isDecorativeCraftSupply(product){
+ const title=String(product.variantName||product.baseName||product.name||'');
+ return /\b(?:diamond (?:painting|art)|pearl (?:diamond )?art|pearl gem|embroidery|patchwork ornament|fabric poke wreath)\b.{0,32}\b(?:craft )?kits?\b/i.test(title)||
+  /\b(?:beaded christmas tree|christmas tree craft|wreath making) kits?\b|\bhandmade bead set\b/i.test(title);
+}
+
+export function isFlatHangingChristmasTree(product){
+ const title=String(product.variantName||product.baseName||product.name||'');
+ return /\b(?:felt|fabric) christmas tree\b/i.test(title)&&
+  /\bwall (?:decor(?:ation)?|mount(?:ed)?)\b|\bhang(?:ing)? (?:it )?on (?:a |the )?wall\b/i.test(title+' '+(product.sourceDescription||''));
+}
+
 function hasBoundConflictPhoto(product,conflict){
  const digest=/^[a-f0-9]{64}$/;
  return digest.test(conflict?.sourceFingerprint||'')&&digest.test(conflict?.imageHash||'')&&

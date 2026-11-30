@@ -21,6 +21,16 @@ const otherVariant={...baubles,sourceImageConflict:{type:'official-title-photo-c
   sourceFingerprint:fingerprint,imageHash:photoHash,otherSourceSku:'2',note:'Reviewed photo belongs to another SKU'}};
 assert(unrelatedProductPhoto(otherVariant));
 assert(!reportProductEvidence(otherVariant,otherVariant,{}, {retailerId:'bq'}).accepted);
+const craft={...p,inStock:true,variantName:'DIY Beaded Christmas Tree Kit'};
+const wallTree={...p,inStock:true,variantName:'Felt Christmas Tree Set with 40 Ornaments for Wall Decoration'};
+assert(reportProductEvidence(craft,craft,{}, {retailerId:'du'}).reasons.includes('craft-kit-outside-finished-product-scope'));
+assert(reportProductEvidence(wallTree,wallTree,{}, {retailerId:'du'}).accepted);
+const {bqMemberships}=await import('../web/bq-model.mjs');
+const {bqVisualTypeCompatible}=await import('../server/bq-type-evidence.mjs');
+assert.equal(bqMemberships(wallTree).primary,'bq-hanging');
+assert(bqVisualTypeCompatible(wallTree,'bq-hanging',{objectTop:[{id:'bq-tree'}]}).compatible);
+assert.equal(bqMemberships(craft).primary,null);
+
 
 const {reportFieldProduct}=await import('../server/report-product-evidence.mjs'),{productSize}=await import('../web/product-facts.mjs'),now=Date.parse('2026-11-20T09:00:00Z'),original='https://asda.scene7.com/is/image/Asda/verified?scl=1',listed={retailerId:'asda',sku:'060150506',variantName:'Scottish Everlastings 10cm Rose Clip 6pc Set',sourceUrl:'https://direct.asda.com/george/example/060150506,default,pd.html',inStock:true,priceGBP:10,observedAt:'2026-11-20T02:04:40Z',detailsReady:false,department:'asda-tree-decorations',originalImageUrl:original,originalImages:[{url:original,selectedSku:'060150506'}],specifications:{Height:'99cm'},dimensions:{axes:[{key:'Height',cm:99}],label:'Old 99cm'},sourceDescription:'Old description',previewImage:{issues:[]}},closed={baselineReady:true,collectionComplete:true,observedAt:listed.observedAt,products:[listed]},accept=reportProductEvidence(listed,listed,closed,{retailerId:'asda',now});assert(accept.accepted);assert.equal(accept.descriptionVerified,false);const report=reportFieldProduct(listed,accept);assert.equal(report.priceGBP,10);assert.equal(report.detailsReady,false);assert.equal(report.sourceDescription,'');assert.equal(productSize(report),'详情待核验 · Product details unavailable');assert.equal(listed.specifications.Height,'99cm','A report-field view never rewrites the catalogue or marks old descriptions fresh');
 for(const variantName of ['Rose Clip 6pc Set','Rose Clip 10-20cm Set']){const changed={...listed,variantName}; assert(reportProductEvidence(changed,changed,{...closed,products:[changed]},{retailerId:'asda',now}).accepted);}
