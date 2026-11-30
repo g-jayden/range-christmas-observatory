@@ -1,1 +1,1 @@
-{"expected":801,"requests":801,"complete":true,"failures":[],"freeFailures":[],"firecrawlCredits":1}
+{"expected":742,"requests":742,"complete":true,"failures":[],"freeFailures":[{"itemCode":"G96859","error":"Next exact item / stock identity mismatch"}],"firecrawlCredits":2}
