@@ -1,1 +1,1 @@
-{"complete":true,"observedAt":"2026-12-01T22:05:41.420Z","skus":26710,"requests":2011,"firecrawlCredits":49}
+{"complete":false,"checkedAt":"2026-12-02T17:18:53.121Z","error":"signal timed out","failedSourceUrl":"https://www.diy.com/christmas/christmas-decorations/christmas-tree-decorations.cat.data?sort=product.newness&_routes=routes%2Fplp","failedPageAttempts":null,"requests":663,"firecrawlCredits":11,"sourceObservedAt":"2026-12-01T22:05:41.420Z"}
