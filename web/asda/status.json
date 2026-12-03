@@ -1,1 +1,1 @@
-{"state":"error","lastSuccess":"2026-12-03T16:38:08.311Z","error":"fetch failed","requests":13,"firecrawlCredits":12,"checkedAt":"2026-12-03T17:28:37.560Z"}
+{"state":"active","baselineReady":true,"observedAt":"2026-12-03T18:31:18.418Z","total":485,"productRecords":486,"uniqueSourceSkus":484,"expandedVariants":1,"products":446,"details":486,"issues":[],"firecrawlCredits":3,"requests":3}
