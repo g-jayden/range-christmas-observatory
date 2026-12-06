@@ -1,3 +1,4 @@
+import {duBotanicalScope} from './du-botanical-model.mjs';
 import{isAutumnScope}from'./autumn-model.mjs';
 import{springSourceText}from'./spring-source-facts.mjs';
 import {identifiableSpringPhoto,springTrendEvidence} from './spring-photo-policy.mjs';
@@ -14,7 +15,7 @@ export const SPRING_DEPARTMENTS=[
  {id:'spring-hanging',zh:'壁挂吊挂',en:'Hanging / Swag / Teardrop'}
 ].map(d=>({...d,collectionId:'spring',label:d.zh+' · '+d.en,charts:false}));
 export const isSpringScope=id=>SPRING_DEPARTMENTS.some(d=>d.id===id);
-export const collectionForScope=id=>isSpringScope(id)?'spring':isAutumnScope(id)?'autumn':'christmas';
+export const collectionForScope=id=>duBotanicalScope(id)?.season||(isSpringScope(id)?'spring':isAutumnScope(id)?'autumn':'christmas');
 const seasonWords=/\b(?:autumn(?:al)?|fall[ -](?:colou?r|foliage|wreath|garland)|halloween|harvest|thanksgiving|pumpkins?|christmas|xmas|festive|poinsettia|winter|snowy|frosted|snow[ -]?(?:covered|flocked)|holly|mistletoe)\b/i;
 const dried=/\b(?:dried|dried[ -]look|pampas|burnt orange|rust[ -]colou?red|copper[ -]foliage)\b/i;
 

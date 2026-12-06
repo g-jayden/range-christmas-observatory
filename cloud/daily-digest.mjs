@@ -23,7 +23,7 @@ function digestIdentity(product){
   product.firstDetectedAt||product.detectedAt||product.firstNewObservedAt]);
 }
 
-const digestMonitorKey=product=>product.collectionId==='autumn'?'autumn-monitor':independentRetailer(product)?product.retailerId+'-monitor':'monitor';
+const digestMonitorKey=product=>independentRetailer(product)?product.retailerId+'-monitor':product.collectionId==='autumn'?'autumn-monitor':product.collectionId==='spring'?'spring-monitor':'monitor';
 const monitorObservation=(monitor,key)=>key==='monitor'?monitor?.lastDiscoverySuccess:monitor?.observedAt;
 async function currentDigestProducts(db,day){
  const products=new Map([...(await db.list({prefix:'event/'})),...(await db.list({prefix:'pending/'}))]
