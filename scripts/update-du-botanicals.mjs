@@ -171,7 +171,8 @@ await save(root+'/visual-cache.json',{photoIndex,...Object.fromEntries([...selec
 await save(work+'/pending.json',pending);
 const state={observedAt:auditDay,complete:directory.complete,automaticArrivalChecks:process.env.DU_BOTANICAL_SCHEDULED==='true',sourceFamilies:directory.products.length,uniqueInStockSkus:products.length,
  seasonalSourceExclusions:directory.excludedFamilies.length,sourceRequests:directory.sourceRequests,photoRequests:requests,firecrawlCredits:0,
- pending:pending.length,sourceGaps:directory.errors.length,paletteReferences:PALETTE_REFERENCES,products:{spring:kept.spring.length,autumn:kept.autumn.length},
+ pending:pending.length,pendingCases:pending.map(({sku,reason})=>({sku,reason})),sourceGaps:directory.errors.length,
+ directoryCoverage:directory.categories.map(c=>({id:c.id,expected:c.declared,observed:c.rows.length,pages:c.pages})),paletteReferences:PALETTE_REFERENCES,products:{spring:kept.spring.length,autumn:kept.autumn.length},
  knownSkus:[...new Set([...(previous.knownSkus||[]),...sourceSkus])].sort(),seen,unresolvedNew};
 await save(root+'/state.json',state);
 await save(work+'/published-images.json',[...new Set([...selected.values()].map(p=>p.file))]);

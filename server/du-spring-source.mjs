@@ -7,6 +7,14 @@ const run=promisify(execFile);
 export const DU_SPRING_URL='https://www.dunelm.com/category/home-decor/flowers-and-plants/artificial-flowers-and-plants';
 const seasonal=['autumn','christmas'];
 const botanical=/^artificial-(?:flowers|plants|bouquets|stems|trees|floor-plants|trailing-plants|outdoor-plants|garlands|wreaths)(?:-in-(?:pots|vases))?$/;
+const supplementalDirectories=[
+ ['hanging-plants','product-type=artificial-hanging-plants'],
+ ['hanging-decorations','product-type=hanging-decorations'],
+ ['hanging-ornaments','product-type=hanging-ornaments'],
+ ['letterbox-flowers','product-type=letterbox-flowers'],
+ ['new-in','highlights=new-in'],
+ ['spring-summer','season=spring-summer']
+];
 const christmas='https://www.dunelm.com/category/christmas/shop-all-christmas?type=artificial-flowers-plants';
 const productUrl=row=>new URL(row.url,DU_SPRING_URL);
 
@@ -42,8 +50,9 @@ export async function collectDuSpring({log=console.log,includeAutumn=true,savedC
  const active=root?.filters.find(f=>f.key==='season')?.filters||[];
  const directories=[...facets.map(f=>({id:f.key,url:DU_SPRING_URL+'?product-type='+f.key})),
   ...seasonal.filter(k=>active.some(f=>f.key===k)).map(id=>({id,url:DU_SPRING_URL+'?season='+id,excluded:true})),
-  {id:'christmas-floristry',url:christmas,excluded:true},{id:'floristry',url:DU_SPRING_URL,first:root}];
- const categories=savedCategories||await mapLimited(directories,4,async({id,url,first,excluded})=>{
+  {id:'christmas-floristry',url:christmas,excluded:true},{id:'floristry',url:DU_SPRING_URL,first:root},
+  ...supplementalDirectories.map(([id,query])=>({id,url:DU_SPRING_URL+'?'+query,supplemental:true}))];
+ const categories=savedCategories||await mapLimited(directories,4,async({id,url,first,excluded,supplemental})=>{
   for(let attempt=0;attempt<2;attempt++){
    const start=attempt||!first?await listing(url):first;
    const rows=[...start.products];let stable=true;
@@ -55,7 +64,7 @@ export async function collectDuSpring({log=console.log,includeAutumn=true,savedC
    }
    if(stable&&rows.length===start.totalProducts&&new Set(rows.map(p=>p.productId)).size===rows.length){
     log(JSON.stringify({phase:'Dunelm spring official directory',id,products:rows.length,pages:start.totalPages}));
-    return{id,url,excluded:Boolean(excluded),declared:rows.length,rows};
+    return{id,url,excluded:Boolean(excluded),supplemental:Boolean(supplemental),declared:rows.length,pages:start.totalPages,rows};
    }
    if(attempt)throw Error('Dunelm catalogue count or unique page reconciliation failed: '+id+' ('+rows.length+'/'+start.totalProducts+')');
   }
@@ -68,7 +77,7 @@ export async function collectDuSpring({log=console.log,includeAutumn=true,savedC
    if(!/^\d{10}$/.test(row.productId)||!/^\d{8}$/.test(row.skuId))throw Error('Unrecognised Dunelm listing identity');
    if(excludedFamilies.has(row.productId)||savedCategories&&!autumnFamilies.has(row.productId))continue;
    const entry=families.get(row.productId)||{row,rows:new Map(),groups:[]};
-   entry.groups.push(c.id);entry.rows.set(row.skuId,row);families.set(row.productId,entry);
+   if(!c.supplemental||!families.has(row.productId))entry.groups.push(c.id);entry.rows.set(row.skuId,row);families.set(row.productId,entry);
   }
  }
  const ids=[...families.keys()];
