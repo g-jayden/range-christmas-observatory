@@ -57,7 +57,7 @@ async function loadJl(id=scope){const data=await loadDepartment(id);if(id===scop
 async function loadAr(id=scope){const data=await loadDepartment(id);if(id===scope)AR=data;return data;}
 async function loadMt(id=scope){const data=await loadDepartment(id);if(id===scope)MT=data;return data;}
 async function loadBq(id=scope){const data=await loadDepartment(id);BQviews.set(id,data);if(id===scope)BQ=data;return data;}
-const externalScope=id=>isArScope(id)||isMtScope(id)||isBqScope(id)||isNxScope(id)||isJlScope(id)||isDuScope(id)||isHbScope(id)||isAsdaScope(id)||isMsScope(id)||isBmScope(id);
+const externalScope=id=>Boolean(duBotanicalFile(id))||isArScope(id)||isMtScope(id)||isBqScope(id)||isNxScope(id)||isJlScope(id)||isDuScope(id)||isHbScope(id)||isAsdaScope(id)||isMsScope(id)||isBmScope(id);
 const currentArrivals=()=>(isSpringScope(scope)||isAutumnScope(scope))||externalScope(scope)||sourceFor()?.browseArrivalsApplied?{products:[]}:A;
 async function loadClassified(id){const data=await loadDepartment(id);V[id]=data;return data;}
 const sourceFor=()=>departmentViews.get(scope)||(isArScope(scope)?AR:isMtScope(scope)?MT:isBqScope(scope)?BQviews.get(scope):isNxScope(scope)?NX:isJlScope(scope)?JL:isDuScope(scope)?DU:isHbScope(scope)?HB:isBmScope(scope)?BM:isMsScope(scope)?MS:isAsdaScope(scope)?AS:isThemeScope(scope)?T:V[scope]);

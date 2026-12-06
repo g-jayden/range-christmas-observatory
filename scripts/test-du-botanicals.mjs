@@ -1,3 +1,4 @@
+import {browseIndexProduct} from '../web/catalogue-loader.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -33,6 +34,7 @@ const springRow={sku,retailerId:'du',collectionId:'spring',department:'du-spring
  botanicalAudit:{disposition:'include',imageHash:visual.imageHash},arrivalEvidence:'observed-after-baseline',firstNewObservedAt:'2026-12-07T15:59:59Z'};
 assert.equal(inDepartment(springRow,'du-spring-wreath'),true);
 assert.equal(inDepartment(springRow,'du-autumn-wreath'),false);
+assert.equal(inDepartment(browseIndexProduct(springRow,{scope:springRow.department}),'du-spring-wreath'),true);
 assert.equal(inDepartment(springRow,'du-wreath'),false);
 assert.equal(isToday(springRow,'2026-12-07T16:00:00Z'),false);
 assert.equal(isNew(springRow),true);

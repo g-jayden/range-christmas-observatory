@@ -1,4 +1,3 @@
-import {duBotanicalFile} from '../web/du-botanical-model.mjs';
 import {productRetailer} from '../web/product-facts.mjs';
 
 const fresh=(observedAt,cutoff,detected,now)=>{
@@ -27,7 +26,7 @@ export async function proveDigestCatalogueAbsence(product,{read,day,now=Date.now
   if(groups.some((audits,i)=>audits.length!==[7,1,7,6][i]||audits.some(a=>!completeRows(a)||contains(a.records))))return null;
   observedAt=parts.map(part=>part.observedAt).sort()[0];
  }else if(['asda','hb','mt'].includes(id)){
-  const [catalogue,directory]=await Promise.all([read(duBotanicalFile(product.department)||id+'/catalogue.json'),read(id+'/source-directory.json')]);
+  const [catalogue,directory]=await Promise.all([read(id+'/catalogue.json'),read(id+'/source-directory.json')]);
   if(!catalogue.baselineReady||!isFresh(catalogue.observedAt)||!isFresh(directory.observedAt)||
      Math.abs(Date.parse(directory.observedAt)-Date.parse(catalogue.observedAt))>5000||
      !catalogue.products?.length||catalogue.products.some(p=>matchesSku(p,sku))||contains(directory))return null;
