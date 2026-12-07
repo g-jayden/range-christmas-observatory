@@ -20,7 +20,7 @@ import {isDuScope} from './du-model.mjs';
 import {isHbScope} from './hb-model.mjs';
 import {isBmScope} from './bm-model.mjs';
 import {isMsScope} from './ms-model.mjs';
-import {retailerForScope} from './retailers.mjs';
+import {retailerForScope,retailerName} from './retailers.mjs';
 import {isAsdaScope} from './asda-model.mjs';
 import {cardPreviewSource,openProductPreview,productPreviewGallery} from './product-preview-dialog.js';
 import {setupCatalogueNavigation} from './dashboard-navigation.js';
@@ -34,7 +34,7 @@ const BQviews=new Map(),BQrequests=new Map();
 const browseLoader=createCatalogueLoader(),departmentViews=new Map(),legacyCatalogues=new Map();
 function legacyCatalogue(retailer,id){const file=retailerBotanicalFile(id)||(retailer==='themes'?'themes.json':retailer+'/catalogue.json');if(!legacyCatalogues.has(file))legacyCatalogues.set(file,read(file).catch(e=>{legacyCatalogues.delete(file);throw e;}));return legacyCatalogues.get(file).then(d=>d.departmentShards?.[id]?read(d.departmentShards[id]):d);}
 async function loadDepartment(id,{firstScreen=false,background=false}={}){if(isAutumnScope(id)&&!AUTUMN_AVAILABLE)throw Error('秋季目录正在核验 · Autumn verification in progress');if(isSpringScope(id)&&!SPRING_AVAILABLE)throw Error('春季商品正在完成官网与原图核验 · Spring source and photo verification in progress');const current=departmentViews.get(id);if(current&&(!current.browsePartial||firstScreen))return current;const retailer=retailerForScope(id),data=await browseLoader[firstScreen?'loadFirst':background?'loadBackgroundIndex':'loadIndex'](id,()=>retailer==='the-range'?(isSpringScope(id)?legacyCatalogue('spring',id):isAutumnScope(id)?legacyCatalogue('autumn',id):isThemeScope(id)?legacyCatalogue('themes',id):read('classified/'+id+'.json')):legacyCatalogue(retailer,id),{background});if(firstScreen&&departmentViews.get(id)&&!departmentViews.get(id).browsePartial)return departmentViews.get(id);if(data.browseTransport==='lazy-exact-records-v1'&&current){const known=new Map(current.products.filter(p=>!p.browseDetailsPending).map(p=>[String(p.sku),p]));data.products=data.products.map(p=>{const saved=known.get(String(p.sku));return saved&&saved.sourceUrl===p.sourceUrl&&saved.priceGBP===p.priceGBP&&saved.observedAt===p.observedAt?saved:p;});}departmentViews.delete(id);departmentViews.set(id,data);for(const key of departmentViews.keys()){if(departmentViews.size<=8)break;if(key!==scope)departmentViews.delete(key);}return data;}
-function invalidateBrowseRetailer(retailer){detailCache.clear();browseLoader.refresh();legacyCatalogues.delete(retailer+'/catalogue.json');for(const id of departmentViews.keys())if(retailerForScope(id)===retailer)departmentViews.delete(id);}
+function invalidateBrowseRetailer(retailer){detailCache.clear();browseLoader.refresh();legacyCatalogues.delete(retailer+'/catalogue.json');legacyCatalogues.delete(retailer+'/botanical/spring.json');legacyCatalogues.delete(retailer+'/botanical/autumn.json');for(const id of departmentViews.keys())if(retailerForScope(id)===retailer)departmentViews.delete(id);}
 
 let AR=null,ARpromise,MT=null,MTpromise,BQ=null,BQpromise,NX=null,NXpromise,JL=null,JLpromise,DU=null,DUpromise,HB=null,HBpromise,AS=null,ASpromise,MS=null,MSpromise,BM=null,BMpromise;
 let favoritesMode=false,favoritesRefreshedAt=0;const selectedFavorites=new Set();

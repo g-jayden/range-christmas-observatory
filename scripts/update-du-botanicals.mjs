@@ -165,7 +165,7 @@ for(const {product:p,text} of candidates){
    const item=gallery[i];if(!item)return g;
    if(item.staging)await fs.copyFile(item.staging,'web/'+item.file);
    const {staging,...evidence}=item;selected.set(g.url,evidence);
-   return {...g,cachePath:item.file,sha256:item.hash,width:item.width,height:item.height};
+   return {...g,nativeCachePath:item.file,nativeSha256:item.hash,sourceWidth:item.width,sourceHeight:item.height};
   }));
  }
  const {staging,...publishedImage}=image;

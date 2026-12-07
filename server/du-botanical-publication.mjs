@@ -1,12 +1,13 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import {RETAILER_BOTANICAL_DEPARTMENTS,retailerBotanicalRoot} from '../web/du-botanical-model.mjs';
 import {exactNativeGalleryMember} from './native-gallery-identity.mjs';
 
 export async function publishRetailerBotanicals(retailerId,sourceRoot='web',destination='public'){
  if(!['du','bm'].includes(retailerId))throw Error('Unknown botanical retailer');
  const root=retailerBotanicalRoot(retailerId);
- const live=[],skus=new Set(),seasons={};
+ const live=[],skus=new Set(),copied=new Set(),seasons={};
  for(const season of ['spring','autumn']){
   const file=root+'/'+season+'.json';
   const raw=await fs.readFile(path.join(sourceRoot,file),'utf8').catch(error=>{if(error.code==='ENOENT')return null;throw error;});
@@ -20,6 +21,16 @@ export async function publishRetailerBotanicals(retailerId,sourceRoot='web',dest
       skus.has(p.sku)||p.botanicalAudit?.disposition!=='include'||!photo||
       !/^[a-f0-9]{64}$/.test(p.originalImageEvidence?.sha256||'')||
       p.originalImageEvidence.sha256!==p.botanicalAudit.imageHash)throw Error('Incomplete or overlapping retailer seasonal SKU evidence: '+p.sku);
+   if(retailerId==='bm')for(const frame of p.originalImages){
+    if(!frame.nativeCachePath||copied.has(frame.nativeCachePath))continue;
+    if(!exactNativeGalleryMember(p,frame)||!/^images\/bm\/[a-f0-9]{64}\.(?:jpg|png|webp|avif)$/.test(frame.nativeCachePath))
+     throw Error('B&M original gallery points outside the verified image archive: '+p.sku);
+    const body=await fs.readFile(path.join(sourceRoot,frame.nativeCachePath));
+    if(createHash('sha256').update(body).digest('hex')!==frame.nativeSha256)throw Error('B&M original gallery digest mismatch: '+p.sku);
+    await fs.mkdir(path.dirname(path.join(destination,frame.nativeCachePath)),{recursive:true});
+    await fs.writeFile(path.join(destination,frame.nativeCachePath),body);
+    copied.add(frame.nativeCachePath);
+   }
    skus.add(p.sku);
    counts[p.department]=(counts[p.department]||0)+1;
   }
