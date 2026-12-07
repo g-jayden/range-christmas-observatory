@@ -21,3 +21,10 @@ for(const p of snapshot.products){const visual=cache[p.imageCacheEvidence?.sha25
 snapshot.imageAudit={version:'bm-native-20261111-v1',products:snapshot.products.length,verified:snapshot.products.filter(p=>p.visualEvidence&&!p.imageIssue).length,failed:snapshot.products.filter(p=>p.imageIssue).length,firecrawlCredits:0,checkedAt:new Date().toISOString()};snapshot.revision=createHash('sha256').update(JSON.stringify(snapshot.products)).digest('hex');await atomicJson('web/bm/catalogue.json',snapshot);
 const status=await read('status.json',{});await atomicJson('web/bm/status.json',{...status,revision:snapshot.revision,state:snapshot.imageAudit.verified===snapshot.products.length?'active':'needs-image-evidence',imageAudit:snapshot.imageAudit,categoryCounts:Object.fromEntries(BM_DEPARTMENTS.map(d=>[d.id,snapshot.products.filter(p=>p.inStock&&p.departmentIds.includes(d.id)).length])),classificationReview:snapshot.products.filter(p=>p.classificationEvidence?.requiresReview).map(p=>({sku:p.sku,name:p.variantName,department:p.department,imageHash:p.imageCacheEvidence.sha256,sourceUrl:p.sourceUrl,image:p.cachedImageUrl,visual:p.visualEvidence}))});console.log(JSON.stringify({phase:'B&M source photos and local analysis complete',downloaded,...snapshot.imageAudit}));
 if(!snapshot.imageAudit.verified)throw Error('B&M image channel unavailable; source checkpoints retained without a new collection');
+
+// Each active B&M seasonal refresh is reconciled against the same official session.
+const botanicalSource=await read('botanical/source-directory.json',null);
+if(botanicalSource&&Date.parse(botanicalSource.observedAt)>=Date.parse(snapshot.observedAt)-300000){
+ const {prepareBotanicalSource}=await import('../server/bm-botanical-run.mjs');
+ await prepareBotanicalSource(botanicalSource);
+}

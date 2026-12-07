@@ -1,4 +1,4 @@
-import {duBotanicalFile} from '../web/du-botanical-model.mjs';
+import {retailerBotanicalFile} from '../web/du-botanical-model.mjs';
 import {execFileSync} from 'node:child_process';
 import {proveDigestCatalogueAbsence} from '../server/digest-inventory-evidence.mjs';
 import {nextReviewMatches} from '../server/nx-image-freshness.mjs';
@@ -21,7 +21,7 @@ async function exactProduct(candidate){
  const id=productRetailer(candidate),dep=candidate.taxonomyAudit?.primary||candidate.department||candidate.kind;let source,p;
  if(id==='the-range'&&candidate.collectionId==='spring'){source=await json('spring/candidate-catalogue.json').catch(e=>{if(e.code==='ENOENT')return json('spring/catalogue.json');throw e;});p=source.products.find(p=>String(p.sku)===String(candidate.sku));}
  else if(id==='the-range'&&candidate.collectionId==='autumn'){source=await json('autumn/catalogue.json');p=source.products.find(p=>String(p.sku)===String(candidate.sku));}
- else if(id==='du'&&duBotanicalFile(dep)){source=await json(duBotanicalFile(dep));p=source.products.find(p=>String(p.sku)===String(candidate.sku));}
+ else if(retailerBotanicalFile(dep)){source=await json(retailerBotanicalFile(dep));p=source.products.find(p=>String(p.sku)===String(candidate.sku));}
  else if(id==='the-range'){p=rangeBySku.get(String(candidate.sku));source=range;}
  else{
   let root='web';
@@ -32,7 +32,7 @@ async function exactProduct(candidate){
   if(p?.detailsUrl)p=mergeReportProduct(p,(await json(p.detailsUrl,root))[p.sku]);
  }
  if(!p)throw Error('Current exact product absent: '+id+':'+candidate.sku);
- if(id==='asda'||id==='du'&&!duBotanicalFile(dep))applySavedRetailerReview(p,(await json(id+'/reviews.json'))[p.sku],id);
+ if(id==='asda'||id==='du'&&!retailerBotanicalFile(dep))applySavedRetailerReview(p,(await json(id+'/reviews.json'))[p.sku],id);
  if(id==='nx'){
   const review=(await json('nx/review-amendments-20261123.json').catch(e=>{if(e.code==='ENOENT')return{};throw e;}))[p.sku];
   const sourceFingerprint=createHash('sha256').update(JSON.stringify([p.baseName,p.sourceDescription,p.specifications])).digest('hex');

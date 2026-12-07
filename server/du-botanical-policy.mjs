@@ -31,11 +31,11 @@ export function botanicalTitleForm(title,groups,details=''){
 }
 
 export function duBotanicalText(product){
- const {variantName:title,sourceDescription:details,sourceColour,sourceGroups:groups,sourceSeason}=product;
+ const {variantName:title,sourceDescription:details,sourceColour,sourceGroups:groups,sourceSeason,sourceForm}=product;
  const identity=title.replace(/\bsea[ -]holly\b/gi,'Eryngium');
  const body=cleanContainer(identity);
  const offeredBodyColour=/^black$/i.test(sourceColour)&&/\bblack\s+(?:pots?|vases?|baskets?|planters?)\b/i.test(identity)?'':sourceColour;
- const baseForm=botanicalTitleForm(identity,groups,details);
+ const baseForm=sourceForm||botanicalTitleForm(identity,groups,details);
  const form=baseForm==='stems'&&groups.includes('artificial-flowers-in-vases')&&
   /\b(?:arranged|presented|supplied|comes|housed|set)\b.{0,40}\b(?:pot|vase)\b/i.test(details)&&!/\b(?:bare|standalone|without a vase)\b/i.test(details)?'potted':baseForm;
  if(product.christmasListing||christmas.test(identity)||christmas.test(sourceSeason)||christmasContext.test(details)||/\b(?:pre[- ]?lit|LED|light[- ]up)\b/i.test(body)&&/\b(?:pine|berries|cones?|pinecones?)\b/i.test(body))

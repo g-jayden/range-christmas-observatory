@@ -1,0 +1,59 @@
+import {bmGallery,bmSpecs,plainBm} from './bm-products.mjs';
+import {botanicalHash} from './du-botanical-products.mjs';
+import {botanicalTitleForm} from './du-botanical-policy.mjs';
+import {descriptionFacts,materialFacts} from './appearance.mjs';
+import {productDimensions} from '../web/catalogue-model.mjs';
+
+const livingOrNonBotanical=/\b(?:real|living|fresh) (?:flowers?|plants?|trees?)\b|\b(?:room spray|diffuser|reed diffuser|wax melt|flower seeds?|planter liner|garden screening|wall panel|hanging basket bracket|wreath hanger)\b/i;
+const plant=/\b(?:foliage|flowers?|plant|tree|bonsai|succulents?|cact(?:us|i)|ferns?|ivy|eucalyptus|floral|topiary|garlands?|wreaths?|stems?|sprays?|picks?|orchids?|lilies|tulips?|dais(?:y|ies)|ferns?|pampas)\b/i;
+const negativeReal=/\b(?:looks? like|replica of|alternative to) (?:real|living|fresh) (?:flowers?|plants?|trees?)\b/ig;
+
+export function bmBotanicalProducts(directory){
+ if(directory.complete!==true||!Array.isArray(directory.rows)||!directory.coverage?.length||
+    directory.coverage.some(g=>g.declared!==g.observed))throw Error('B&M official botanical coverage has gaps');
+ const products=new Map(),identities=new Set();
+ for(const h of directory.rows){
+  const variantName=plainBm(h.title),sourceDescription=plainBm(h.longdescription),sku=String(h.productcode);
+  const raw=h.acategoryhierarchical||{},groups=Array.isArray(raw)?raw.flat(Infinity):Object.values(raw).flat(Infinity);
+  const paths=groups.filter(g=>typeof g==='string'),floralPath=paths.some(g=>/vases.*artificial flowers|garden decor > foliage/i.test(g));
+  const offered=variantName+' '+sourceDescription;
+  if(!plant.test(offered)||livingOrNonBotanical.test(offered.replace(negativeReal,''))||
+     !floralPath&&!/\b(?:artificial|faux|silk|fake|no watering|no maintenance|realistic|lifelike)\b/i.test(offered))continue;
+  if(!/^\d{6,9}$/.test(sku)||!h.objectID||identities.has(sku))throw Error('B&M ambiguous botanical SKU: '+sku);
+  identities.add(sku);
+  if(!/^(?:in stock|(?:hurry[! ]*)?low stock)$/i.test(String(h.productstockstatus).trim()))continue;
+  const source=new URL(h.url,'https://www.bmstores.co.uk');
+  if(source.origin!=='https://www.bmstores.co.uk'||!source.pathname.startsWith('/products/')||!source.pathname.endsWith('-'+sku))throw Error('B&M botanical URL or SKU mismatch: '+sku);
+  if(!Number.isFinite(h.productsellprice)||h.productsellprice<0)throw Error('Missing B&M botanical offered price: '+sku);
+  const specifications=sourceDescription||h.specification?bmSpecs(h):{},detailsReady=Boolean(sourceDescription||h.specification);
+  const grouped=floralPath?['artificial-bm-official-floral']:[],title=variantName;
+  const titleHasPlant=plant.test(title)&&!(/\bplant pot\b|\b(?:empty|ceramic|glass|stoneware|decorative|bubble|ribbed) vase\b/i.test(title)&&!(/\b(?:foliage|flower|in |orchid|succulent|bonsai|potted)\b/i.test(title)));
+  let form=botanicalTitleForm(title,grouped,sourceDescription);
+  if(!form&&titleHasPlant&&/\b(?:plant|foliage|fern|succulent|cactus|orchid)\b/i.test(title)){
+   if(/\b(?:comes in|housed in|complete with|supplied in|potted|pots?|planters?|vases?)\b/i.test(sourceDescription))form='potted';
+  }
+  const gallery=bmGallery(h),images=gallery.images.map(g=>g.url),priceGBP=h.productsellprice;
+  const last=!h.productlastpricehideview&&Number.isFinite(h.productlastprice)&&h.productlastprice>priceGBP;
+  const rrp=!h.productrrphideview&&Number.isFinite(h.productrrp)&&h.productrrp>priceGBP;
+  const observedAt=directory.observedAt,sourceColour=plainBm(h.productcolour||specifications.Colour);
+  const sourceSeason=/\b(?:christmas|harvest|autumn|easter|spring)\b/i.test(h.producttheme||'')?plainBm(h.producttheme):'';
+  const material=materialFacts(specifications,sourceDescription);
+  const record={sku,variantId:String(h.objectID),productCode:String(h.productcodebm),parentGroupId:String(h.productcodebm),recordType:'sku',
+   baseName:variantName,variantName,brand:h.brand||h.brands?.[0]||'B&M',retailerId:'bm',retailerName:'B&M',kind:'decoration',inStock:true,
+   sourceUrl:source.href,observedAt,attributeObservedAt:observedAt,sourceDescription,productSummary:sourceDescription,
+   detailsReady,sourceDetailMode:detailsReady?'exact-sku':'listing-photo-and-price',
+   priceGBP,price:Math.round(priceGBP*100),originalPrice:last?Math.round(h.productlastprice*100):rrp?Math.round(h.productrrp*100):null,
+   originalPriceKind:last?'WAS':rrp?'RRP':null,sourcePriceBadge:plainBm(h.productflashlabelv2||h.productflashlabel),
+   promoText:!h.promotionhideview?plainBm(h.promotion):'',availabilityNote:'官网在售状态 · Source listed availability; individual store inventory is not guaranteed',
+   sourceGroups:grouped,sourceColour,sourceSeason,sourceForm:form,storefrontCategories:paths,
+   christmasListing:paths.some(g=>/^christmas\b/i.test(g)),
+   autumnListing:paths.some(g=>/\b(?:autumn|harvest)\b/i.test(g)),sourceNew:h.isnewarrival===true,
+   specifications,dimensions:productDimensions(specifications,sourceDescription),material:detailsReady?material.label:'',images,originalImages:gallery.images};
+  record.detailEvidence={selectedSku:sku,verifiedProductSection:true,observedAt,sourceUrl:record.sourceUrl,sourceRecordId:h.objectID,
+   sourceTransport:'B&M official exact-SKU catalogue',
+   sourceContentHash:botanicalHash([variantName,sourceDescription,specifications,sourceColour,sourceSeason,record.christmasListing,record.autumnListing])};
+  if(detailsReady)record.appearanceSource={...descriptionFacts(record,specifications,sourceDescription),materials:material};
+  products.set(sku,record);
+ }
+ return [...products.values()];
+}

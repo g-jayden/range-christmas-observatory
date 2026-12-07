@@ -1,4 +1,4 @@
-import {DU_BOTANICAL_DEPARTMENTS,duBotanicalScope} from './du-botanical-model.mjs';
+import {BM_BOTANICAL_DEPARTMENTS,DU_BOTANICAL_DEPARTMENTS,retailerBotanicalScope} from './du-botanical-model.mjs';
 import {AUTUMN_DEPARTMENTS,isAutumnScope} from './autumn-model.mjs';
 import {SPRING_DEPARTMENTS,isSpringScope} from './spring-model.mjs';
 import {isDecorativeCraftSupply,unrelatedProductPhoto} from './sku-source-policy.mjs';
@@ -17,7 +17,7 @@ import {TAXONOMY_VERSION,productBody,offeredObject,objectMemberships,isPublished
 export {isPublishedProduct} from './taxonomy.mjs';
 import {THEME_DEFINITIONS,isThemeScope} from './theme-model.mjs';
 export {THEME_DEFINITIONS,isThemeScope} from './theme-model.mjs';
-export const EXTERNAL_DEPARTMENT_DEFINITIONS={ar:AR_DEPARTMENTS,mt:MT_DEPARTMENTS,bq:BQ_DEPARTMENTS,nx:NX_DEPARTMENTS,jl:JL_DEPARTMENTS,du:[...DU_DEPARTMENTS,...DU_BOTANICAL_DEPARTMENTS],hb:HB_DEPARTMENTS,bm:BM_DEPARTMENTS,asda:ASDA_DEPARTMENTS,ms:MS_DEPARTMENTS};
+export const EXTERNAL_DEPARTMENT_DEFINITIONS={ar:AR_DEPARTMENTS,mt:MT_DEPARTMENTS,bq:BQ_DEPARTMENTS,nx:NX_DEPARTMENTS,jl:JL_DEPARTMENTS,du:[...DU_DEPARTMENTS,...DU_BOTANICAL_DEPARTMENTS],hb:HB_DEPARTMENTS,bm:[...BM_DEPARTMENTS,...BM_BOTANICAL_DEPARTMENTS],asda:ASDA_DEPARTMENTS,ms:MS_DEPARTMENTS};
 export const ALL_EXTERNAL_DEPARTMENTS=Object.values(EXTERNAL_DEPARTMENT_DEFINITIONS).flat();
 export const ACTIVE_EXTERNAL_DEPARTMENTS=Object.entries(EXTERNAL_DEPARTMENT_DEFINITIONS).filter(([id])=>retailerEnabled(id)).flatMap(([,rows])=>rows);
 const externalDepartmentIds=new Set(ALL_EXTERNAL_DEPARTMENTS.map(d=>d.id));
@@ -39,7 +39,7 @@ export const DEPARTMENTS=[...ACTIVE_EXTERNAL_DEPARTMENTS.map(d=>[d.id,d.zh,d.en]
  ['christmas-tree-lights','圣诞树彩灯','Christmas Tree Lights','lights'],
  ['themes','按主题分类','Christmas Themes'],
  ...THEME_DEFINITIONS.map(t=>[t.id,t.zh,t.en,'themes']),...[...SPRING_DEPARTMENTS,...AUTUMN_DEPARTMENTS].map(d=>[d.id,d.zh,d.en])
-].map(([id,zh,en,parentId])=>({id,zh,en,label:zh+' · '+en,...(parentId?{parentId}:{}),...((isSpringScope(id)||duBotanicalScope(id)||id==='lights'||id==='asda-lights'||id==='ms-lights'||id==='bm-lights'||id==='hb-lights'||id==='du-lights'||id==='jl-lights'||parentId==='lights'||isThemeScope(id))?{charts:false}:{} )}));
+].map(([id,zh,en,parentId])=>({id,zh,en,label:zh+' · '+en,...(parentId?{parentId}:{}),...((isSpringScope(id)||retailerBotanicalScope(id)||id==='lights'||id==='asda-lights'||id==='ms-lights'||id==='bm-lights'||id==='hb-lights'||id==='du-lights'||id==='jl-lights'||parentId==='lights'||isThemeScope(id))?{charts:false}:{} )}));
 export const DEPARTMENT_MAP=Object.fromEntries(DEPARTMENTS.map(d=>[d.id,d]));
 // Keep products from the official theme collections without counting actual
 // bed linen as ornaments or adding an unrequested navigation category.
@@ -47,7 +47,7 @@ DEPARTMENT_MAP['home-textiles']={id:'home-textiles',zh:'家纺床品',en:'Christ
 export const ROOT_DEPARTMENTS=DEPARTMENTS.filter(d=>!d.parentId);
 export const LIGHT_DEPARTMENTS=DEPARTMENTS.filter(d=>d.parentId==='lights');
 export const isLightingScope=id=>id==='asda-lights'||id==='ms-lights'||id==='bm-lights'||id==='hb-lights'||id==='du-lights'||id==='jl-lights'||id==='lights'||DEPARTMENT_MAP[id]?.parentId==='lights';
-export const decorationDepartments=DEPARTMENTS.filter(d=>!isSpringScope(d.id)&&!isAutumnScope(d.id)&&!duBotanicalScope(d.id)&&!externalDepartmentIds.has(d.id)&&!['tree','skirt'].includes(d.id)&&!isLightingScope(d.id)&&!isThemeScope(d.id));
+export const decorationDepartments=DEPARTMENTS.filter(d=>!isSpringScope(d.id)&&!isAutumnScope(d.id)&&!retailerBotanicalScope(d.id)&&!externalDepartmentIds.has(d.id)&&!['tree','skirt'].includes(d.id)&&!isLightingScope(d.id)&&!isThemeScope(d.id));
 // Prices come from the retailer's integer-pence fields, never historical changes.
 export function sourcePrice(p){
  const current=Number.isFinite(p.priceGBP)?Math.round(p.priceGBP*100):Number.isInteger(p.price)?p.price:null;
@@ -64,7 +64,7 @@ export function heightCategoryLabel(raw){const s=String(raw||'').trim();if(/^(?:
 export function beijingDay(value=Date.now()){return new Date(new Date(value).getTime()+28800000).toISOString().slice(0,10)}
 export function isToday(p,now=Date.now()){return p.arrivalEvidence==='observed-after-baseline'&&Boolean(p.firstNewObservedAt)&&beijingDay(p.firstNewObservedAt)===beijingDay(now)}
 export function isNew(p){return p.newStatus===true||Boolean(p.firstNewObservedAt&&p.arrivalEvidence==='observed-after-baseline')}
-export function inDepartment(p,id){if(unrelatedProductPhoto(p)||isDecorativeCraftSupply(p))return false;const botanical=duBotanicalScope(id);if(botanical)return p.retailerId==='du'&&p.collectionId===botanical.season&&p.botanicalAudit?.disposition==='include'&&p.inStock===true&&p.department===id;if(isAutumnScope(id))return p.collectionId==='autumn'&&p.department===id;if(isSpringScope(id))return p.collectionId==='spring'&&p.springAudit?.disposition==='include'&&p.department===id;return !['spring','autumn'].includes(p.collectionId)&&isPublishedProduct(p)&&(p.taxonomyAudit?.version===TAXONOMY_VERSION?p.taxonomyAudit.memberships.includes(id):p.kind===id||p.department===id||(p.departmentIds||[]).includes(id))}
+export function inDepartment(p,id){if(unrelatedProductPhoto(p)||isDecorativeCraftSupply(p))return false;const botanical=retailerBotanicalScope(id);if(botanical)return p.retailerId===botanical.retailerId&&p.collectionId===botanical.season&&p.botanicalAudit?.disposition==='include'&&p.inStock===true&&p.department===id;if(isAutumnScope(id))return p.collectionId==='autumn'&&p.department===id;if(isSpringScope(id))return p.collectionId==='spring'&&p.springAudit?.disposition==='include'&&p.department===id;return !['spring','autumn'].includes(p.collectionId)&&isPublishedProduct(p)&&(p.taxonomyAudit?.version===TAXONOMY_VERSION?p.taxonomyAudit.memberships.includes(id):p.kind===id||p.department===id||(p.departmentIds||[]).includes(id))}
 export function scopeProducts(products,id,mode='all',now=Date.now()){return products.filter(p=>inDepartment(p,id)&&(mode==='all'||(mode==='new'?isNew(p):isToday(p,now))))}
 export function availableProducts(source,arrivals={}){
  const rows=new Map((source?.products||[]).map(p=>[p.sku,p]));

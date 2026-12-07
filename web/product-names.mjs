@@ -1,4 +1,4 @@
-import {duBotanicalScope} from './du-botanical-model.mjs';
+import {retailerBotanicalScope} from './du-botanical-model.mjs';
 import {isAutumnScope} from './autumn-model.mjs';
 import {DEPARTMENT_MAP} from './catalogue-model.mjs';
 
@@ -20,7 +20,7 @@ const features=[
 function chineseProductName(p,en){
  const reviewed=p.localizedProductName;
  if(reviewed?.sourceName===en&&/[\u3400-\u9fff]/.test(reviewed.zh||''))return clean(reviewed.zh);
- if(isSpringScope(p.department)||duBotanicalScope(p.department))return springChineseName(p,en);
+ if(isSpringScope(p.department)||retailerBotanicalScope(p.department))return springChineseName(p,en);
  if(isAutumnScope(p.department)){const translated=springChineseName(p,en);return '秋色'+translated;}
  if(!/[a-z]/i.test(en)&&/[\u3400-\u9fff]/.test(en))return en;
  const department=p.taxonomyAudit?.primary||p.department||p.kind,label=DEPARTMENT_MAP[department]?.label||'',category=clean(label.split(/\s*·\s*/)[0]),scope=String(department||'').replace(/^(?:asda|ms|bm|hb|du|nx|jl|mt|bq|ar)-/,'');
@@ -71,8 +71,8 @@ function springChineseName(p,en){
  const subject=p.springPhotoFacts?.speciesZh||(/\b(?:lily|lilies)\b/i.test(en)&&/\beucalyptus\b/i.test(en)?'百合与尤加利':specificSpecies.find(([re])=>re.test(en))?.[1]||botanicalSpecies.find(([re])=>re.test(en))?.[1]||species.find(([re])=>re.test(en))?.[1]||(/flower|floral/i.test(en)?'花卉':'绿植'));
  const autumnNouns={'autumn-potted':/\btrees?\b/i.test(en)?'仿真树':'盆栽花艺','autumn-wreath':'仿真圈','autumn-garland':'仿真长藤','autumn-hanging':'壁挂吊饰','autumn-pumpkin':'南瓜装饰'};
  if(p.department==='autumn-pumpkin')return autumnNouns[p.department];
- const dunelm=duBotanicalScope(p.department),duNoun=dunelm&&({stems:/bouquet/i.test(en)?'仿真花束':'仿真花枝',potted:/vases?/i.test(en)?'瓶插花艺':'仿真盆栽',tree:'仿真树',garland:'仿真长藤',wreath:'仿真花环',hanging:'仿真壁挂吊饰'})[dunelm.form];
- const noun=duNoun||autumnNouns[p.department]||(p.department==='spring-hanging'?'仿真吊挂':p.department==='spring-outdoor'?'户外仿真绿植':p.department==='spring-tree'?'仿真树':p.department==='spring-wreath-garland'?(/wreath/i.test(en)?'仿真花环':'仿真长藤'):p.department==='spring-potted'?(/vase/i.test(en)?'瓶插花艺':/hanging basket/i.test(en)?'仿真吊篮盆栽':/hanging plant/i.test(en)?'仿真悬挂盆栽':'仿真盆栽'):/bouquet|bunch/i.test(en)?'仿真花束':'仿真单枝');
+ const botanical=retailerBotanicalScope(p.department),botanicalNoun=botanical&&({stems:/bouquet/i.test(en)?'仿真花束':'仿真花枝',potted:/vases?/i.test(en)?'瓶插花艺':'仿真盆栽',tree:'仿真树',garland:'仿真长藤',wreath:'仿真花环',hanging:'仿真壁挂吊饰'})[botanical.form];
+ const noun=botanicalNoun||autumnNouns[p.department]||(p.department==='spring-hanging'?'仿真吊挂':p.department==='spring-outdoor'?'户外仿真绿植':p.department==='spring-tree'?'仿真树':p.department==='spring-wreath-garland'?(/wreath/i.test(en)?'仿真花环':'仿真长藤'):p.department==='spring-potted'?(/vase/i.test(en)?'瓶插花艺':/hanging basket/i.test(en)?'仿真吊篮盆栽':/hanging plant/i.test(en)?'仿真悬挂盆栽':'仿真盆栽'):/bouquet|bunch/i.test(en)?'仿真花束':'仿真单枝');
  const colours={pink:'粉色',white:'白色',purple:'紫色',yellow:'黄色',blue:'蓝色',green:'绿色',cream:'奶油色',red:'红色',orange:'橙色'},botanicalTitle=en.replace(/\b(?:in|with)\b.{0,45}\b(?:pot|planter|vase|basket)\b/ig,''),named=[...botanicalTitle.matchAll(/\b(pink|white|purple|yellow|blue|green|cream|red|orange)\b/ig)].map(m=>colours[m[1].toLowerCase()]),bodyColours=Array.isArray(p.paletteEvidence?.colours)?p.paletteEvidence.colours:named,pack=en.match(/(?:pack|set|bunch) of (\d+)|(\d+)\s*(?:[ -]?pack|pcs?\b|pieces?\b)/i),scaled=en.match(/\b(\d+)\s*[x×]\s*\d+(?:\.\d+)?\s*(?:cm|mm|m|ft)\b/i),model=String(p.specifications?.['Model Number']||'').replace(/^(?:BK-|LEAF-)/i,'');
  const exactPack=p.sku!=null&&p.detailEvidence?.selectedSku!=null&&p.detailsReady&&p.detailEvidence?.verifiedProductSection&&String(p.detailEvidence.selectedSku)===String(p.sku)?String(p.specifications?.['Pack Size']||''):'';
  const scaledPack=scaled&&Number(scaled[1])>1&&(/\b(?:stems|sprays|picks|plants|trees)\b/i.test(en)||new RegExp('^(?:PACK-)?'+scaled[1]+'x\\d','i').test(model))?scaled[1]:null,quantity=p.springPhotoFacts?.quantity||pack?.[1]||pack?.[2]||scaledPack||(/\bpair(?:\s+of)?\b/i.test(en)?'2':null)||(/^\d+(?:\.0+)?$/.test(exactPack)&&Number(exactPack)>1?String(Number(exactPack)):null);

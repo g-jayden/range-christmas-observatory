@@ -33,7 +33,7 @@ export async function readBmDirectoryInsideSite({includeBotanicals=false}={}){
  if(includeBotanicals){
   const terms=['artificial','faux','foliage','flowers','flower stem','flower bouquet','potted plant','succulent','bonsai','topiary',
    'wreath','garland','teardrop','swag','hanging plant','hanging basket','maple','harvest','autumn','Easter'];
-  const candidate=/\b(?:foliage|artificial|faux|silk|flowers?|floral|bouquets?|plant|ferns?|wreaths?|garlands?|teardrops?|swags?|stems?|sprays?|topiary|bonsai|pampas|succulent|eucalyptus|hydrangea|maple)\b/i;
+  const candidate=/\b(?:foliage|artificial|faux|silk|flowers?|floral|bouquets?|plant|ferns?|wreaths?|garlands?|teardrops?|swags?|stems?|sprays?|topiary|bonsai|pampas|succulents?|eucalyptus|hydrangea|maple|orchids?|cact(?:us|i)|orchids?|tulips?|blossom|lilies|dais(?:y|ies))\b/i;
   let cursor=0;
   const seasonalGroups=[];
   async function find(term){
@@ -58,7 +58,7 @@ export async function readBmDirectoryInsideSite({includeBotanicals=false}={}){
    if(![...byPath.keys()].some(path=>/vases.*artificial flowers/i.test(path)))throw Error('B&M official Vases & Artificial Flowers category not reconciled');
    for(const [path,attribute]of byPath){
     const rows=await collect(attribute+':'+JSON.stringify(path),path);
-    seasonalGroups.push({id:'directory:'+path,declared:rows.length,observed:rows.length,rows:rows.filter(h=>candidate.test(h.title||''))});
+    seasonalGroups.push({id:'directory:'+path,declared:rows.length,observed:rows.length,rows});
    }
    const rows=[...new Map(seasonalGroups.flatMap(g=>g.rows).map(({_highlightResult,_snippetResult,...h})=>[h.objectID,h])).values()];
    botanical={complete:true,observedAt:new Date().toISOString(),rows,coverage:seasonalGroups.map(({id,observed,declared,pages})=>({id,observed,declared,pages})),

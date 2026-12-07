@@ -1,5 +1,6 @@
-import {DU_BOTANICAL_DEPARTMENTS,duBotanicalScope} from './du-botanical-model.mjs';
+import {RETAILER_BOTANICAL_DEPARTMENTS,retailerBotanicalScope} from './du-botanical-model.mjs';
 import {DU_BOTANICAL_LIVE_SCOPES} from './du-botanical-live.mjs';
+import {BM_BOTANICAL_LIVE_SCOPES} from './bm-botanical-live.mjs';
 import {AUTUMN_AVAILABLE,AUTUMN_DEPARTMENTS,isAutumnScope} from './autumn-model.mjs';
 import {SPRING_AVAILABLE,SPRING_DEPARTMENTS,isSpringScope,collectionForScope} from './spring-model.mjs';
 import {AR_DEPARTMENTS,isArScope} from './ar-model.mjs';
@@ -35,18 +36,21 @@ export const BQ_GROUPS=[{id:'bq-trees',zh:'圣诞树与树饰',en:'Trees & tree 
 export const AR_GROUPS=[{id:'ar-trees',zh:'圣诞树与树饰',en:'Trees & tree decorations',icon:'tree',children:['ar-tree','ar-skirt-stand','ar-baubles','ar-tree-decorations']},{id:'ar-foliage',zh:'圣诞圈与长藤',en:'Wreaths & garlands',icon:'ornament',children:['ar-wreath','ar-garland']},{id:'ar-outdoor',zh:'充气圣诞装饰',en:'Christmas inflatables',icon:'light',children:['ar-inflatables']}];
 export const SPRING_GROUPS=[{id:'spring-botanicals',zh:'春色仿真花与植物',en:'Spring Artificial Flowers & Plants',icon:'tree',children:SPRING_DEPARTMENTS.map(d=>d.id)}];
 export const AUTUMN_GROUPS=[{id:'autumn-botanicals',zh:'秋色仿真花与植物',en:'Autumn Artificial Flowers & Plants',icon:'tree',children:AUTUMN_DEPARTMENTS.map(d=>d.id)}];
-const duBotanicalGroup=season=>({id:'du-'+season+'-botanicals',zh:(season==='spring'?'春色':'秋色')+'仿真花与植物',en:(season==='spring'?'Spring':'Autumn')+' Artificial Flowers & Plants',icon:'tree',children:DU_BOTANICAL_DEPARTMENTS.filter(d=>d.season===season&&DU_BOTANICAL_LIVE_SCOPES.includes(d.id)).map(d=>d.id)});
-const DU_BOTANICAL_GROUPS=Object.fromEntries(['spring','autumn'].map(season=>[season,[duBotanicalGroup(season)]]));
-export const groupsForScope=id=>duBotanicalScope(id)?DU_BOTANICAL_GROUPS[duBotanicalScope(id).season]:isAutumnScope(id)?AUTUMN_GROUPS:isSpringScope(id)?SPRING_GROUPS:isArScope(id)?AR_GROUPS:isMtScope(id)?MT_GROUPS:isBqScope(id)?BQ_GROUPS:isNxScope(id)?NX_GROUPS:isJlScope(id)?JL_GROUPS:isDuScope(id)?DU_GROUPS:isHbScope(id)?HB_GROUPS:isBmScope(id)?BM_GROUPS:isMsScope(id)?MS_GROUPS:isAsdaScope(id)?ASDA_GROUPS:CATALOGUE_GROUPS;
+const botanicalLive=new Set([...DU_BOTANICAL_LIVE_SCOPES,...BM_BOTANICAL_LIVE_SCOPES]);
+export const botanicalGroups=(retailerId,season)=>{
+ const children=RETAILER_BOTANICAL_DEPARTMENTS.filter(d=>d.retailerId===retailerId&&d.season===season&&botanicalLive.has(d.id)).map(d=>d.id);
+ return children.length?[{id:retailerId+'-'+season+'-botanicals',zh:(season==='spring'?'春色':'秋色')+'仿真花与植物',en:(season==='spring'?'Spring':'Autumn')+' Artificial Flowers & Plants',icon:'tree',children}]:[];
+};
+export const groupsForScope=id=>{const botanical=retailerBotanicalScope(id);return botanical?botanicalGroups(botanical.retailerId,botanical.season):isAutumnScope(id)?AUTUMN_GROUPS:isSpringScope(id)?SPRING_GROUPS:isArScope(id)?AR_GROUPS:isMtScope(id)?MT_GROUPS:isBqScope(id)?BQ_GROUPS:isNxScope(id)?NX_GROUPS:isJlScope(id)?JL_GROUPS:isDuScope(id)?DU_GROUPS:isHbScope(id)?HB_GROUPS:isBmScope(id)?BM_GROUPS:isMsScope(id)?MS_GROUPS:isAsdaScope(id)?ASDA_GROUPS:CATALOGUE_GROUPS;};
 export const RETAILERS=[{id:'the-range',name:'The Range',country:'英国 · United Kingdom',collections:[
  {id:'christmas',zh:'圣诞产品',en:'Christmas',available:true,groups:CATALOGUE_GROUPS},
  {id:'autumn',zh:'秋季产品',en:'Autumn',available:AUTUMN_AVAILABLE,groups:AUTUMN_GROUPS},
  {id:'spring',zh:'春季产品',en:'Spring',available:SPRING_AVAILABLE,groups:SPRING_GROUPS}
 ]}];
-RETAILERS.push(...[{id:'ar',name:'Argos',groups:AR_GROUPS},{id:'mt',name:'Matalan',groups:MT_GROUPS},{id:'bq',name:'B&Q',groups:BQ_GROUPS},{id:'nx',name:'Next',groups:NX_GROUPS},{id:'jl',name:'John Lewis & Partners',groups:JL_GROUPS},{id:'du',name:'Dunelm',groups:DU_GROUPS},{id:'hb',name:'Home Bargains',groups:HB_GROUPS},{id:'bm',name:'B&M',groups:BM_GROUPS},{id:'asda',name:'ASDA · George',groups:ASDA_GROUPS},{id:'ms',name:'M&S · Marks & Spencer',groups:MS_GROUPS}].filter(r=>retailerEnabled(r.id)).map(r=>({id:r.id,name:r.name,country:'英国 · United Kingdom',collections:[{id:'christmas',zh:'圣诞产品',en:'Christmas',available:true,groups:r.groups},...['autumn','spring'].map(season=>({id:season,zh:season==='spring'?'春季产品':'秋季产品',en:season==='spring'?'Spring':'Autumn',available:r.id==='du'&&DU_BOTANICAL_GROUPS[season][0].children.length>0,...(r.id==='du'?{groups:DU_BOTANICAL_GROUPS[season]}:{})}))]})));
+RETAILERS.push(...[{id:'ar',name:'Argos',groups:AR_GROUPS},{id:'mt',name:'Matalan',groups:MT_GROUPS},{id:'bq',name:'B&Q',groups:BQ_GROUPS},{id:'nx',name:'Next',groups:NX_GROUPS},{id:'jl',name:'John Lewis & Partners',groups:JL_GROUPS},{id:'du',name:'Dunelm',groups:DU_GROUPS},{id:'hb',name:'Home Bargains',groups:HB_GROUPS},{id:'bm',name:'B&M',groups:BM_GROUPS},{id:'asda',name:'ASDA · George',groups:ASDA_GROUPS},{id:'ms',name:'M&S · Marks & Spencer',groups:MS_GROUPS}].filter(r=>retailerEnabled(r.id)).map(r=>({id:r.id,name:r.name,country:'英国 · United Kingdom',collections:[{id:'christmas',zh:'圣诞产品',en:'Christmas',available:true,groups:r.groups},...['autumn','spring'].map(season=>({id:season,zh:season==='spring'?'春季产品':'秋季产品',en:season==='spring'?'Spring':'Autumn',available:botanicalGroups(r.id,season).length>0,groups:botanicalGroups(r.id,season)}))]})));
 export const collectionOption=(retailer,collection)=>RETAILERS.find(r=>r.id===retailer)?.collections.find(c=>c.id===collection);
 export const defaultCollectionScope=(retailer,collection)=>{const option=collectionOption(retailer,collection);return option?.available&&collection!=='christmas'?option.groups?.[0]?.children?.[0]:RETAILER_INFO[retailer]?.defaultScope||'tree';};
-export const normaliseScope=id=>duBotanicalScope(id)&&!DU_BOTANICAL_LIVE_SCOPES.includes(id)?defaultCollectionScope('du',duBotanicalScope(id).season):id==='themes'?THEME_DEFINITIONS[0].id:Object.hasOwn(DEPARTMENT_MAP,id)?id:'tree';
+export const normaliseScope=id=>{const botanical=retailerBotanicalScope(id);return botanical&&!botanicalLive.has(id)?defaultCollectionScope(botanical.retailerId,botanical.season):id==='themes'?THEME_DEFINITIONS[0].id:Object.hasOwn(DEPARTMENT_MAP,id)?id:'tree';};
 export const groupForScope=id=>groupsForScope(id).find(g=>g.children.includes(normaliseScope(id)));
 export function cataloguePath(id){const d=DEPARTMENT_MAP[normaliseScope(id)],g=groupForScope(id),retailer=retailerForScope(id);return [{id:retailer,zh:retailerName(retailer),en:''},{id:collectionForScope(id),zh:collectionOption(retailer,collectionForScope(id)).zh,en:collectionOption(retailer,collectionForScope(id)).en},{id:g.id,zh:g.zh,en:g.en},{id:d.id,zh:d.zh,en:d.en}];}
 export function readCatalogueLocation(value){

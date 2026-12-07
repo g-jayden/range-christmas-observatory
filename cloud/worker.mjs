@@ -1,4 +1,4 @@
-import {DU_BOTANICAL_DEPARTMENTS,duBotanicalScope} from '../web/du-botanical-model.mjs';
+import {BM_BOTANICAL_DEPARTMENTS,DU_BOTANICAL_DEPARTMENTS,duBotanicalScope,retailerBotanicalScope} from '../web/du-botanical-model.mjs';
 import {dispatchAutumnDue,syncAutumnInventory} from './autumn-sync.mjs';
 import{syncSpring,dispatchSpringDue}from'./spring-sync.mjs';
 import{dispatchApprovedNativeRecovery}from'./approved-native-recovery.mjs';
@@ -113,7 +113,7 @@ export class Control{
   if(route==='/public/status'&&req.method==='GET'){
    const config=await this.config(),monitor=await this.monitorState(),clock=await this.db.get('dispatch-clock');
    const dispatchClock={enabled:Boolean(this.env.GITHUB_DISPATCH_TOKEN),pipelineVersion:MONITOR_PIPELINE_VERSION,lastAttemptAt:clock?.lastAttemptAt||null,lastAcceptedAt:clock?.lastAcceptedAt||null,lastStatus:clock?.lastStatus||null,attempts:clock?.attempts||0};
-   const pending=[...(await this.db.list({prefix:'pending/'})).values()];return response({duBotanicalContract:'dunelm-botanical-v1',approvedNativeRecovery:await this.db.get('approved-native-recovery-20261120-v1')||null,notificationContract:NOTIFICATION_CONTRACT,config,schedule:scheduleLabel(config),productionQueue:await this.db.get('production-queue')||null,springMonitor:await this.db.get('spring-monitor')||null,springClock:await this.db.get('spring-clock')||null,arMonitor:await this.db.get('ar-monitor')||null,arClock:await this.db.get('ar-clock')||null,mtMonitor:await this.db.get('mt-monitor')||null,mtClock:await this.db.get('mt-clock')||null,bqMonitor:await this.db.get('bq-monitor')||null,bqClock:await this.db.get('bq-clock')||null,nxMonitor:await this.db.get('nx-monitor')||null,nxClock:await this.db.get('nx-clock')||null,jlMonitor:await this.db.get('jl-monitor')||null,jlClock:await this.db.get('jl-clock')||null,duMonitor:await this.db.get('du-monitor')||null,duClock:await this.db.get('du-clock')||null,hbMonitor:await this.db.get('hb-monitor')||null,hbClock:await this.db.get('hb-clock')||null,bmMonitor:await this.db.get('bm-monitor')||null,bmClock:await this.db.get('bm-clock')||null,msMonitor:await this.db.get('ms-monitor')||null,msClock:await this.db.get('ms-clock')||null,asdaMonitor:await this.db.get('asda-monitor')||null,asdaClock:await this.db.get('asda-clock')||null,dispatchClock,fullRefresh:await fullRefreshState(this.db),baselineReady:Boolean(await this.db.get('seeded')),monitor:{...monitor,...await this.deliveryStatus(),pendingScreenshots:pending.filter(p=>!p.unavailableSince).length,pendingUnavailable:pending.filter(p=>p.unavailableSince).length},mailReady:Boolean(this.env.BREVO_API_KEY&&this.env.MAIL_FROM),dailyPdfDigest:this.env.DAILY_PDF_DIGEST==='true',dailyDigestStatus:await this.db.get('daily-digest-status')||null,dailyDigestProductStatus:await this.db.get('daily-digest-product-status')||null,dailyDigestPreparedStatus:await this.db.get('daily-digest-prepared-status')||null,lastDailyDigest:await this.db.get('last-daily-digest')||null,lastDailyDigestCorrection:await this.db.get('last-daily-digest-correction')||null,recent:await this.db.get('recent')||[]});
+   const pending=[...(await this.db.list({prefix:'pending/'})).values()];return response({bmBotanicalContract:'bm-botanical-v1',duBotanicalContract:'dunelm-botanical-v1',approvedNativeRecovery:await this.db.get('approved-native-recovery-20261120-v1')||null,notificationContract:NOTIFICATION_CONTRACT,config,schedule:scheduleLabel(config),productionQueue:await this.db.get('production-queue')||null,springMonitor:await this.db.get('spring-monitor')||null,springClock:await this.db.get('spring-clock')||null,arMonitor:await this.db.get('ar-monitor')||null,arClock:await this.db.get('ar-clock')||null,mtMonitor:await this.db.get('mt-monitor')||null,mtClock:await this.db.get('mt-clock')||null,bqMonitor:await this.db.get('bq-monitor')||null,bqClock:await this.db.get('bq-clock')||null,nxMonitor:await this.db.get('nx-monitor')||null,nxClock:await this.db.get('nx-clock')||null,jlMonitor:await this.db.get('jl-monitor')||null,jlClock:await this.db.get('jl-clock')||null,duMonitor:await this.db.get('du-monitor')||null,duClock:await this.db.get('du-clock')||null,hbMonitor:await this.db.get('hb-monitor')||null,hbClock:await this.db.get('hb-clock')||null,bmMonitor:await this.db.get('bm-monitor')||null,bmClock:await this.db.get('bm-clock')||null,bmBotanicalInitialDispatch:await this.db.get('bm-botanical-initial-dispatch')||null,msMonitor:await this.db.get('ms-monitor')||null,msClock:await this.db.get('ms-clock')||null,asdaMonitor:await this.db.get('asda-monitor')||null,asdaClock:await this.db.get('asda-clock')||null,dispatchClock,fullRefresh:await fullRefreshState(this.db),baselineReady:Boolean(await this.db.get('seeded')),monitor:{...monitor,...await this.deliveryStatus(),pendingScreenshots:pending.filter(p=>!p.unavailableSince).length,pendingUnavailable:pending.filter(p=>p.unavailableSince).length},mailReady:Boolean(this.env.BREVO_API_KEY&&this.env.MAIL_FROM),dailyPdfDigest:this.env.DAILY_PDF_DIGEST==='true',dailyDigestStatus:await this.db.get('daily-digest-status')||null,dailyDigestProductStatus:await this.db.get('daily-digest-product-status')||null,dailyDigestPreparedStatus:await this.db.get('daily-digest-prepared-status')||null,lastDailyDigest:await this.db.get('last-daily-digest')||null,lastDailyDigestCorrection:await this.db.get('last-daily-digest-correction')||null,recent:await this.db.get('recent')||[]});
   }
   if(route.startsWith('/shots/')&&req.method==='GET'){
    const access=route.slice(7);if(!/^[a-f\d]{64}$/.test(access))return response({error:'Not found'},404);
@@ -370,14 +370,53 @@ export class Control{
      candidates:[...(await this.db.list({prefix:'pending/du:'})).values()].filter(p=>!p.unavailableSince)});
    }
    if(route==='/internal/bm-sync'&&req.method==='POST'){
-    const b=await req.json();if(!Array.isArray(b.products)||!Number.isFinite(Date.parse(b.observedAt))||b.complete!==true)throw Error('Invalid complete B&M scan');const baseline=await this.db.get('baseline/bm-christmas-v1'),now=new Date().toISOString(),ownerId=this.env.OWNER_SUBSCRIPTION_ID||this.env.ASDA_OWNER_SUBSCRIPTION_ID;
-    if(/^[a-f0-9]{64}$/.test(ownerId||'')&&!await this.db.get('bm-owner-opt-in')){const sub=await this.db.get('sub/'+ownerId);if(sub?.confirmedAt){sub.scopes=[...new Set([...sub.scopes,...allowedScopes.filter(id=>id.startsWith('bm-'))])];await this.db.put('sub/'+ownerId,sub);await this.db.put('bm-owner-opt-in',now);}}
-    const current=new Map();for(const p of b.products){if(p.retailerId!=='bm'||!/^\d{6,9}$/.test(p.sku)||!p.departmentIds?.length||!p.departmentIds.every(id=>id.startsWith('bm-')&&allowedScopes.includes(id)))throw Error('Invalid B&M exact-SKU classification');verifyProductUrl(p);const k=storageSku(p);current.set(k,p);
-     if(!baseline)await this.db.put('seen/'+k,true);
-     else if(!await this.db.get('seen/'+k)&&p.inStock&&p.arrivalEvidence==='observed-after-baseline'){const pending=await this.db.get('pending/'+k);if(!pending||pending.unavailableSince)await this.db.put('pending/'+k,{...p,newStatus:true,firstDetectedAt:pending?.firstDetectedAt||p.firstNewObservedAt||now});}
+    const b=await req.json(),bmBotanicalScope=id=>retailerBotanicalScope(id)?.retailerId==='bm'?retailerBotanicalScope(id):undefined;
+    if(!Array.isArray(b.products)||!Number.isFinite(Date.parse(b.observedAt))||b.complete!==true)throw Error('Invalid complete B&M scan');
+    const baseline=await this.db.get('baseline/bm-christmas-v1'),botanicalBaseline=await this.db.get('baseline/bm-botanical-v1');
+    const botanical=b.botanicalComplete===true,now=new Date().toISOString(),ownerId=this.env.OWNER_SUBSCRIPTION_ID||this.env.ASDA_OWNER_SUBSCRIPTION_ID;
+    if(botanicalBaseline&&!botanical)throw Error('The complete B&M scan requires current spring and autumn coverage');
+    const current=new Map();
+    for(const p of b.products){
+     const season=bmBotanicalScope(p.department);
+     if(p.retailerId!=='bm'||!/^\d{6,9}$/.test(p.sku)||!p.departmentIds?.length||
+        !p.departmentIds.every(id=>id.startsWith('bm-')&&allowedScopes.includes(id))||
+        season&&(!botanical||p.collectionId!==season.season||p.departmentIds.length!==1||p.departmentIds[0]!==p.department)||
+        !season&&p.departmentIds.some(bmBotanicalScope))throw Error('Invalid B&M exact-SKU classification');
+     verifyProductUrl(p);
+     const key=storageSku(p);
+     if(current.has(key))throw Error('Duplicate B&M SKU in combined source scan');
+     current.set(key,p);
     }
-    for(const [key,p]of await this.db.list({prefix:'pending/bm:'})){if(!current.get(storageSku(p))?.inStock&&!p.unavailableSince)await this.db.put(key,{...p,unavailableSince:now});}
-    if(!baseline)await this.db.put('baseline/bm-christmas-v1',{observedAt:b.observedAt,products:b.products.length});await recordRetailerScan(this.db,'bm',{observedAt:b.observedAt,scanned:b.products.length,checkedAt:now,collectionComplete:b.complete===true});return response({ownerSubscriptionConfigured:Boolean(await this.db.get('bm-owner-opt-in')),baselineReady:true,candidates:[...(await this.db.list({prefix:'pending/bm:'})).values()].filter(p=>!p.unavailableSince)});
+    if(/^[a-f0-9]{64}$/.test(ownerId||'')){
+     const owner=await this.db.get('sub/'+ownerId),christmasOptIn=await this.db.get('bm-owner-opt-in'),botanicalOptIn=await this.db.get('bm-botanical-owner-opt-in');
+     if(owner?.confirmedAt&&(!christmasOptIn||botanical&&!botanicalOptIn)){
+      const scopes=[...owner.scopes];
+      if(!christmasOptIn)scopes.push(...allowedScopes.filter(id=>id.startsWith('bm-')&&!bmBotanicalScope(id)));
+      if(botanical&&!botanicalOptIn)scopes.push(...BM_BOTANICAL_DEPARTMENTS.map(d=>d.id));
+      await this.db.put('sub/'+ownerId,{...owner,scopes:[...new Set(scopes)]});
+      if(!christmasOptIn)await this.db.put('bm-owner-opt-in',now);
+      if(botanical&&!botanicalOptIn)await this.db.put('bm-botanical-owner-opt-in',now);
+     }
+    }
+    const keys=[...current.keys()],seen=new Map();
+    for(let start=0;start<keys.length;start+=100){
+     const values=await this.db.get(keys.slice(start,start+100).map(k=>'seen/'+k));
+     for(const [key,value]of values)seen.set(key,value);
+    }
+    for(const [key,p]of current){
+     const existing=bmBotanicalScope(p.department)?botanicalBaseline:baseline;
+     if(!existing&&p.arrivalEvidence!=='observed-after-baseline')await this.db.put('seen/'+key,true);
+     else if(!seen.get('seen/'+key)&&p.inStock&&p.arrivalEvidence==='observed-after-baseline'){
+      const pending=await this.db.get('pending/'+key);
+      if(!pending||pending.unavailableSince)await this.db.put('pending/'+key,{...p,newStatus:true,firstDetectedAt:pending?.firstDetectedAt||p.firstNewObservedAt||now});
+     }
+    }
+    for(const [key,p]of await this.db.list({prefix:'pending/bm:'}))if(!current.get(storageSku(p))?.inStock&&!p.unavailableSince)await this.db.put(key,{...p,unavailableSince:now});
+    if(!baseline)await this.db.put('baseline/bm-christmas-v1',{observedAt:b.observedAt,products:b.products.length});
+    if(botanical&&!botanicalBaseline)await this.db.put('baseline/bm-botanical-v1',{observedAt:b.observedAt});
+    await recordRetailerScan(this.db,'bm',{observedAt:b.observedAt,scanned:b.products.length,checkedAt:now,collectionComplete:true,botanicalComplete:botanical});
+    return response({ownerSubscriptionConfigured:Boolean(await this.db.get('bm-owner-opt-in')),baselineReady:true,botanicalComplete:botanical,
+     candidates:[...(await this.db.list({prefix:'pending/bm:'})).values()].filter(p=>!p.unavailableSince)});
    }
    if(route==='/internal/ms-sync'&&req.method==='POST'){
     const b=await req.json();if(!Array.isArray(b.products)||!Number.isFinite(Date.parse(b.observedAt))||b.complete!==true)throw Error('Invalid complete M&S scan');const baseline=await this.db.get('baseline/ms-christmas-v1'),now=new Date().toISOString(),ownerId=this.env.OWNER_SUBSCRIPTION_ID||this.env.ASDA_OWNER_SUBSCRIPTION_ID;
