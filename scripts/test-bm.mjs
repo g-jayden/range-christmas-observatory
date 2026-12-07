@@ -22,3 +22,32 @@ calls=0;await assert.rejects(collectBmDirectory({key:'fixture-only',fetcher:asyn
 console.log('B&M uses the provider default route; a proved preconnection failure has one bounded retry while an ambiguous lost response never creates a fake confirmed fee or a duplicate paid request.');
 
 const{fetchFirecrawlFresh}=await import('../server/firecrawl-fresh-connection.mjs'),{EventEmitter}=await import('node:events');let usedOptions,submitted;const api=await fetchFirecrawlFresh('https://api.firecrawl.dev/v2/scrape',{method:'POST',headers:{authorization:'Bearer fixture-only'},body:'{"url":"https://www.bmstores.co.uk/products/christmas"}'},{request:(url,options,onResponse)=>{assert.equal(url.origin,'https://api.firecrawl.dev');usedOptions=options;const req=new EventEmitter();req.end=body=>{submitted=body;queueMicrotask(()=>{const res=new EventEmitter();res.statusCode=200;res.headers={'content-type':'application/json'};onResponse(res);res.emit('data',Buffer.from('{"success":true}'));res.emit('end');});};req.destroy=error=>req.emit('error',error);return req;}});assert.equal(usedOptions.agent,false,'The paid POST must not reuse an API socket left idle during Git publication');assert.equal(usedOptions.method,'POST');assert.equal((await api.json()).success,true);assert.equal(JSON.parse(submitted).url,'https://www.bmstores.co.uk/products/christmas');assert.throws(()=>fetchFirecrawlFresh('https://other.invalid/v2/scrape'),/Exact Firecrawl/);console.log('The B&M paid request uses a fresh standard TLS connection after long Git checkpoints, sends once, and never redirects a credential to another host.');
+
+const {bmBotanicalProducts}=await import('../server/bm-botanical-products.mjs');
+const {duBotanicalText,duBotanicalPhotoDecision}=await import('../server/du-botanical-policy.mjs');
+const floralPath='Home & Furniture > Home Accessories > Vases & Artificial Flowers';
+const fakeBotanical=(sku,title,{description='',stock='In Stock',category=floralPath,photo='vase'}={})=>({
+ objectID:'item-'+sku,productcode:sku,productcodebm:'440023',title,productstockstatus:stock,productsellprice:3.5,url:'/products/artificial-flower-'+sku,
+ longdescription:description,globaldisclaimer:'This product is artificial.',acategoryhierarchical:{lvl2:[category]},
+ aproductimages:[{objectID:'photo-'+sku,imgfull:'https://cdn.bmstores.co.uk/images/hpcProductImage/imgFull/'+photo+'.jpg'}]
+});
+const rawBotanical={complete:true,observedAt:d.observedAt,coverage:[{id:'directory:'+floralPath,declared:6,observed:6}],rows:[
+ fakeBotanical('4400231','Foliage in Handbag Vase - White',{stock:'Hurry Low Stock',description:'Artificial yellow tulip arrangement in a white vase.'}),
+ fakeBotanical('4400232','Foliage in Handbag Vase - Pink',{description:'Artificial pink tulip arrangement in a pink vase.'}),
+ fakeBotanical('4400233','Artificial Maple Stem - Rust',{photo:'maple',description:'A rust autumn maple stem.'}),
+ fakeBotanical('4400234','Green Foliage Mantle Garland',{category:'Christmas > Christmas Decorations > Wreaths and Garlands'}),
+ fakeBotanical('4400235','Artificial Daisy Stem',{stock:'Out of Stock'}),
+ fakeBotanical('4400236','LEGO Botanicals Tulip Bouquet',{description:'Artificial flower building kit.'})
+]};
+const botanicals=bmBotanicalProducts(rawBotanical);
+const botanicalVisual={imageHash:'a'.repeat(64),form:{potted:.91,stems:.72,other:.03},season:{spring:.7,autumn:.05,green:.4,christmas:.01}};
+assert.equal(botanicals.some(p=>p.sku==='4400235'),false);
+assert.equal(botanicals.some(p=>p.sku==='4400236'),false,'Building toys only imitate artificial flowers');
+const spring=botanicals.find(p=>p.sku==='4400231'),autumn=botanicals.find(p=>p.sku==='4400233'),xmas=botanicals.find(p=>p.sku==='4400234');
+assert.equal(spring.priceGBP,3.5);assert.equal(spring.originalImages[0].selectedSku,spring.sku);
+assert.equal(duBotanicalText(spring).form,'potted');
+assert.equal(duBotanicalPhotoDecision(duBotanicalText(spring),botanicalVisual,{warm:.01,green:.26,spring:.65},{document:.01}).season,'spring');
+assert.equal(duBotanicalPhotoDecision(duBotanicalText(autumn),{...botanicalVisual,season:{spring:.03,autumn:.73,green:.07,christmas:.03}},{warm:.71,green:.1,spring:.02},{document:.01}).season,'autumn');
+assert.equal(duBotanicalText(xmas).disposition,'exclude','A generic title does not override a Christmas category');
+assert.throws(()=>bmBotanicalProducts({...rawBotanical,coverage:[{declared:6,observed:5}]}),/coverage/);
+console.log('B&M botanical directory reconciliation, exact low-stock variant, seasonal form and native colour, Christmas exclusion passed.');

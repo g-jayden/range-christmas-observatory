@@ -23,8 +23,8 @@ const status=await read('status.json',{});await atomicJson('web/bm/status.json',
 if(!snapshot.imageAudit.verified)throw Error('B&M image channel unavailable; source checkpoints retained without a new collection');
 
 // Each active B&M seasonal refresh is reconciled against the same official session.
-const botanicalSource=await read('botanical/source-directory.json',null);
+const {prepareBotanicalSource,readBmBotanicalSource}=await import('../server/bm-botanical-run.mjs');
+const botanicalSource=await readBmBotanicalSource();
 if(botanicalSource&&Date.parse(botanicalSource.observedAt)>=Date.parse(snapshot.observedAt)-300000){
- const {prepareBotanicalSource}=await import('../server/bm-botanical-run.mjs');
  await prepareBotanicalSource(botanicalSource);
 }

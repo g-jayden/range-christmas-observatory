@@ -6,6 +6,7 @@ import {duBotanicalProducts,botanicalHash,useBotanicalTitleMeasurement} from '..
 import {BOTANICAL_VISUAL_VERSION,analyseDuBotanical} from '../server/du-botanical-visual.mjs';
 import {DU_BOTANICAL_POLICY,PALETTE_REFERENCES,duBotanicalText,duBotanicalPhotoDecision,botanicalColours} from '../server/du-botanical-policy.mjs';
 import {RETAILER_BOTANICAL_DEPARTMENTS,retailerBotanicalRoot} from '../web/du-botanical-model.mjs';
+import {readBmBotanicalSource} from '../server/bm-botanical-run.mjs';
 import {bmBotanicalProducts} from '../server/bm-botanical-products.mjs';
 import {atomicJson} from '../server/sync.mjs';
 
@@ -24,11 +25,11 @@ if(scheduled&&previous.complete&&Date.parse(previous.observedAt)>=cutoff&&
  console.log(retailer+' spring and autumn already verified after 06:00 Beijing');
  process.exit(0);
 }
-const segment=bm?process.env.BM_BOTANICAL_SOURCE_FILE||root+'/source-directory.json':process.env.DU_BOTANICAL_SOURCE_FILE;
-const directory=segment?await read(segment,null):await collectDuSpring();
+const segment=bm?process.env.BM_BOTANICAL_SOURCE_FILE:process.env.DU_BOTANICAL_SOURCE_FILE;
+const directory=segment?await read(segment,null):bm?await readBmBotanicalSource():await collectDuSpring();
 if(!directory||(bm?!directory.complete:!Array.isArray(directory.categories)||directory.categories.length<10))throw Error('Official '+retailer+' botanical directory unavailable or incomplete');
 if(!directory.complete&&previous.complete)throw Error('Some Dunelm families could not be checked; keep the previous complete publication');
-if(!segment)await atomicJson(work+'/source.json',directory);
+if(!segment&&!bm)await atomicJson(work+'/source.json',directory);
 const products=bm?bmBotanicalProducts(directory):duBotanicalProducts(directory);
 const candidates=products.map(product=>({product,text:duBotanicalText(product)})).filter(row=>row.text.disposition==='candidate');
 const imageIndex=await read(work+'/native-index.json',{}),visibleFrames=await read(root+'/visual-cache.json',{}),runIndex=await read(work+'/visual-cache.json',{});

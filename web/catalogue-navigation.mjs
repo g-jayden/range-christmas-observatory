@@ -52,7 +52,7 @@ export const collectionOption=(retailer,collection)=>RETAILERS.find(r=>r.id===re
 export const defaultCollectionScope=(retailer,collection)=>{const option=collectionOption(retailer,collection);return option?.available&&collection!=='christmas'?option.groups?.[0]?.children?.[0]:RETAILER_INFO[retailer]?.defaultScope||'tree';};
 export const normaliseScope=id=>{const botanical=retailerBotanicalScope(id);return botanical&&!botanicalLive.has(id)?defaultCollectionScope(botanical.retailerId,botanical.season):id==='themes'?THEME_DEFINITIONS[0].id:Object.hasOwn(DEPARTMENT_MAP,id)?id:'tree';};
 export const groupForScope=id=>groupsForScope(id).find(g=>g.children.includes(normaliseScope(id)));
-export function cataloguePath(id){const d=DEPARTMENT_MAP[normaliseScope(id)],g=groupForScope(id),retailer=retailerForScope(id);return [{id:retailer,zh:retailerName(retailer),en:''},{id:collectionForScope(id),zh:collectionOption(retailer,collectionForScope(id)).zh,en:collectionOption(retailer,collectionForScope(id)).en},{id:g.id,zh:g.zh,en:g.en},{id:d.id,zh:d.zh,en:d.en}];}
+export function cataloguePath(id){const scope=normaliseScope(id),d=DEPARTMENT_MAP[scope],g=groupForScope(scope),retailer=retailerForScope(scope),collection=collectionOption(retailer,collectionForScope(scope));return [{id:retailer,zh:retailerName(retailer),en:''},{id:collection.id,zh:collection.zh,en:collection.en},{id:g.id,zh:g.zh,en:g.en},{id:d.id,zh:d.zh,en:d.en}];}
 export function readCatalogueLocation(value){
  const p=new URL(value,'https://catalogue.invalid').searchParams,explicit=p.get('retailer'),scope=p.get('scope');
  const candidate=scope?normaliseScope(scope):null;

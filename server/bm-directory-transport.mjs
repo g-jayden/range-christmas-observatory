@@ -10,3 +10,23 @@ export async function collectBmDirectory({key,includeBotanicals=false,fetcher=fe
   const result=await response.json();return {response,result};
  }
 }
+
+// Use the same origin-bound storefront reader in an ordinary local Chrome
+// session before requesting the paid renderer.
+export async function collectBmDirectoryFree({includeBotanicals=false,openBrowser}={}){
+ let browser,timer;
+ try{
+  const launch=openBrowser||(()=>import('playwright').then(({chromium})=>chromium.launch({channel:'chrome',headless:true,timeout:15000})));
+  browser=await launch();
+  const page=await browser.newPage({locale:'en-GB'});
+  const response=await page.goto('https://www.bmstores.co.uk/products/christmas',{waitUntil:'domcontentloaded',timeout:22000});
+  if(!response?.ok())throw Error('Official B&M Chrome HTTP '+(response?.status()??0));
+  await page.locator('[data-config="algolia"]').waitFor({state:'attached',timeout:5000});
+  const directory=await Promise.race([page.evaluate(bmDirectoryScript({includeBotanicals})),
+   new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('B&M Chrome directory timed out')),65000);})]);
+  if(directory?.complete!==true||includeBotanicals&&directory.botanical?.complete!==true)
+   throw Error(directory?.botanical?.error||'B&M Chrome directory did not reconcile');
+  return {directory};
+ }catch(error){return {directory:null,error:String(error.message).split('\n')[0].slice(0,220)};}
+ finally{clearTimeout(timer);await browser?.close().catch(()=>{});}
+}
