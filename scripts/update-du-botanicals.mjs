@@ -168,6 +168,7 @@ for(const {product:p,text} of candidates){
    const {staging,...evidence}=item;selected.set(g.url,evidence);
    return {...g,nativeCachePath:item.file,nativeSha256:item.hash,sourceWidth:item.width,sourceHeight:item.height};
   }));
+  p.originalImages.sort((a,b)=>Number(b.url===image.sourceUrl)-Number(a.url===image.sourceUrl));
  }
  const {staging,...publishedImage}=image;
  selected.set(image.sourceUrl,publishedImage);
