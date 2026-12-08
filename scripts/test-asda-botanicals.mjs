@@ -5,6 +5,7 @@ import {ASDA_BOTANICAL_DEPARTMENTS} from '../web/du-botanical-model.mjs';
 import {inDepartment,isToday} from '../web/catalogue-model.mjs';
 import {syncAsdaBotanicals} from '../cloud/asda-botanical-sync.mjs';
 import {digestSourceBarrier} from '../cloud/daily-digest.mjs';
+import {asdaGroceryResults} from '../server/asda-grocery-botanicals.mjs';
 
 const stamp='2026-12-08T22:30:00.000Z',now=new Date('2026-12-08T23:35:00.000Z');
 const row=(id,name,category='D26M18G01C07')=>({id,name,productAvailable:true,primaryCategoryID:category,URL:'https://direct.asda.com/george/home/artificial-plants/example/'+id+',default,pd.html',price:{list:{value:12,currency:'GBP'}},media:{images:[{image:{url:'https://asda.scene7.com/is/image/Asda/native-'+id+'?wid=218'}}]}});
@@ -22,6 +23,15 @@ assert.equal(products[0].priceGBP,12);
 assert.equal(duBotanicalText(products[0]).form,'potted');
 assert.equal(duBotanicalText(products[1]).form,'tree');
 assert.throws(()=>asdaBotanicalProducts({...input,coverage:[{declared:5,observed:4}]}),/unreconciled/);
+const groceryUrl='https://www.asda.com/groceries/product/faux-plants-flowers/cream-bottom-planter/7380021';
+const grocery={sku:'7380021',url:groceryUrl,title:'Cream Bottom Planter',barcode:'5057172880980',category:'1215685921565',available:true,price:6,colour:'green',detailObservedAt:stamp,
+ description:'Faux Plant in a cream speckled ceramic bottom Shaped Pot.',images:['https://asdagroceries.scene7.com/is/image/asdagroceries/T_5057172880980?scl=1']};
+assert.equal(asdaBotanicalProducts({...input,groceries:[grocery]}).at(-1).sourceForm,'potted');
+const duplicate=row('060222233','Faux Plant in Cream Pot');duplicate.media.images[0].image.url='https://asda.scene7.com/is/image/Asda/5057172880980?wid=218';
+assert(!asdaBotanicalProducts({...input,rows:[...input.rows,duplicate],groceries:[grocery]}).some(p=>p.sku===grocery.sku));
+const shelf=`<span data-locator="txt_search_results_number">(1 search results)</span><div data-testid="search-pagination"><div id="7380021" class="product-module fixture"><img src="https://asdagroceries.scene7.com/is/image/asdagroceries/T_5057172880980?$ProdListProd$"><a data-locator="txt-product-name" href="${groceryUrl}">Cream Bottom Planter</a><p data-locator="txt-product-price">£6.00</p><button data-locator="btn-module-add">Add</button></div></div>`;
+assert.equal(asdaGroceryResults(shelf,'https://www.asda.com/groceries/search/faux%20plant').offers[0].sku,'7380021');
+assert.throws(()=>asdaGroceryResults(shelf.replace('1 search results','2 search results'),'https://www.asda.com/groceries/search/faux%20plant'),/did not reconcile/);
 const department='asda-spring-potted',product={...products[0],department,departmentIds:[department],collectionId:'spring',botanicalAudit:{disposition:'include'}};
 assert(inDepartment(product,department));
 assert(!inDepartment(product,'asda-autumn-potted'));

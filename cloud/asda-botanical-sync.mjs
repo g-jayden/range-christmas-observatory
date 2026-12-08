@@ -10,9 +10,13 @@ export async function syncAsdaBotanicals(storage,body,{ownerId,verifyProductUrl,
  const current=new Map();
  for(const p of body.products){
   const scope=retailerBotanicalScope(p.department),key=retailerStorageSku(p);
-  if(p.retailerId!=='asda'||!/^\d{8,12}$/.test(p.sku)||p.inStock!==true||scope?.retailerId!=='asda'||scope.season!==p.collectionId||
+  if(p.retailerId!=='asda'||!/^\d{7,12}$/.test(p.sku)||p.inStock!==true||scope?.retailerId!=='asda'||scope.season!==p.collectionId||
     p.departmentIds?.length!==1||p.departmentIds[0]!==p.department||current.has(key))throw Error('Invalid seasonal ASDA SKU');
-  verifyProductUrl(p);
+  if(p.sku.length===7){
+   const u=new URL(p.sourceUrl);
+   if(u.origin!=='https://www.asda.com'||!u.pathname.startsWith('/groceries/product/faux-plants-flowers/')||!u.pathname.endsWith('/'+p.sku))
+    throw Error('Invalid ASDA Groceries SKU link');
+  }else verifyProductUrl(p);
   current.set(key,p);
  }
  const result=await storage.transaction(async db=>{
