@@ -2,9 +2,10 @@ import {normaliseAsdaProduct} from './asda-products.mjs';
 import {asdaAsset} from './asda-native-tiles.mjs';
 import {botanicalHash} from './du-botanical-products.mjs';
 import {botanicalTitleForm} from './du-botanical-policy.mjs';
+import {asdaGroceryProduct} from './asda-grocery-botanicals.mjs';
 
 const botanical=/\b(?:artificial|faux|floral|foliage|flowers?|stems?|branch(?:es)?|wreaths?|garlands?|bouquets?|arrangements?|plants?|palm|pampas|eucalyptus|bamboo|bonsai|acer|ferns?|topiary|succulents?|orchids?|tulips?|trees?|swag|teardrop)\b/i;
-const nonBotanical=/\b(?:christmas|xmas|halloween|bats?|ghost|skeleton|egg garland|bunny and chick|satin bow|tinsel|bauble|flower candle|flower diffuser|lego|building set|wine glass|champagne glass)\b/i;
+const nonBotanical=/\b(?:christmas|xmas|halloween|bats?|ghost|skeleton|egg garland|bunny and chick|satin bow|tinsel|bauble|flower candle|flower diffuser|lego|building set|wine glass|champagne glass|cushions?|curtains?|rugs?|hiball|playset|bunny holding flowers|hanging egg decorations?|soft throw)\b/i;
 const fresh=/\b(?:natural dried|naturally dried|real dried|real plant|fresh flowers?|living plant|preserved natural)\b/i;
 const containerOnly=/^(?:[\w ,&.'-]*?\b)?(?:plant pots?|planter|vase)\b(?:\s*(?:on (?:a |black |metal )?stand|[-–].+|[\d.]+\s*cm))?\s*$/i;
 
@@ -14,20 +15,21 @@ export function asdaBotanicalOffer(row){
   !row.badgesInformation?.availableSoonBadgeInformation?.displayAvailableSoonBadge&&
   !/^D18/i.test(String(row.primaryCategoryID))&&!/\/christmas\//i.test(String(row.URL))&&
   !nonBotanical.test(name)&&!fresh.test(name)&&botanical.test(name)&&
-  !(containerOnly.test(name)&&!/\b(?:in|with)\b.+\b(?:plant|flowers?|vase|pot)\b/i.test(name));
+  !(containerOnly.test(name)&&!/\b(?:in|with)\b.+\b(?:plants?|flowers?|vases?|pots?|planters?)\b/i.test(name));
 }
 
 export function asdaBotanicalProducts(directory){
  if(directory.complete!==true||!directory.coverage?.length||directory.coverage.some(x=>x.declared!==x.observed))
   throw Error('ASDA official botanical directory has unreconciled pages');
- const products=new Map();
+ const products=new Map(),barcodes=new Set();
  for(const entry of directory.rows){
   const listing=entry.listing||entry;
   if(!asdaBotanicalOffer(listing))continue;
   const detail=entry.detail||null;
   if(detail?.productAvailable===false||detail?.badgesInformation?.availableSoonBadgeInformation?.displayAvailableSoonBadge)continue;
   const detailPrice=detail?.price?.sales?.value??detail?.price?.sale?.value??detail?.price?.list?.value;
-  const offered=Number.isFinite(detailPrice)&&entry.detailObservedAt===directory.observedAt?{...listing,price:detail.price,savingsBadge:detail.savingsBadge||listing.savingsBadge}:listing;
+  const detailIsCurrent=Math.abs(Date.parse(entry.detailObservedAt)-Date.parse(directory.observedAt))<3600000;
+  const offered=Number.isFinite(detailPrice)&&detailIsCurrent?{...listing,price:detail.price,savingsBadge:detail.savingsBadge||listing.savingsBadge}:listing;
   const p=normaliseAsdaProduct(offered,detail,{observedAt:directory.observedAt,baseline:true});
   if(products.has(p.sku))throw Error('ASDA botanical directory has a duplicate: '+p.sku);
   const sourceDescription=p.sourceDescription||'';
@@ -56,14 +58,25 @@ export function asdaBotanicalProducts(directory){
     ...(zoomImage?.url?{sourceZoomUrl:zoomImage.url}:{} )});
   }
   if(!frames.size)continue;
+  const retailBarcode=/\/(\d{13})(?:_[\w]+)?\?/.exec(frames.keys().next().value)?.[1];
+  if(retailBarcode)barcodes.add(retailBarcode);
+  p.retailBarcode=retailBarcode;
   p.images=[...frames.keys()];p.originalImages=[...frames.values()];
   p.productCode=p.sku;p.kind='decoration';p.sourceGroups=groups;p.sourceForm=form;p.sourceDescription=sourceDescription;
   p.sourceSeason=/\b(?:autumn|harvest|spring|Easter)\b/i.exec(title)?.[0]||
    /\b(?:autumn(?:al)?|harvest)\s+(?:decoration|d[eé]cor|design|palette|foliage)\b/i.exec(sourceDescription)?.[0]||'';
   p.sourceNew=p.newStatus;p.detailsReady=Boolean(detail);p.sourceDetailMode=detail?'exact-sku':'listing-photo-and-price';
   p.detailEvidence={...p.detailEvidence,selectedSku:p.sku,observedAt:entry.detailObservedAt||directory.observedAt,sourceUrl:p.sourceUrl,
-   verifiedProductSection:Boolean(detail),sourceContentHash:botanicalHash([title,sourceDescription,p.specifications,p.sourceColour,form,groups])};
+   verifiedProductSection:Boolean(detail),sourceContentHash:botanicalHash([title,sourceDescription,p.specifications,p.sourceColour,form,groups]),
+   sourceListingHash:botanicalHash([p.sku,title,listing.primaryCategoryID,asdaAsset(p.images[0])])};
   p.listingPhotoVerified=true;
+  products.set(p.sku,p);
+ }
+ for(const row of directory.groceries||[]){
+  const p=asdaGroceryProduct(row,directory.observedAt);
+  if(!p||barcodes.has(p.retailBarcode))continue;
+  if(products.has(p.sku))throw Error('ASDA Groceries identity overlaps a George SKU');
+  barcodes.add(p.retailBarcode);
   products.set(p.sku,p);
  }
  return [...products.values()];

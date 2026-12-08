@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {RETAILER_BOTANICAL_DEPARTMENTS,retailerBotanicalRoot} from '../web/du-botanical-model.mjs';
 import {exactNativeGalleryMember} from './native-gallery-identity.mjs';
 
-export async function publishRetailerBotanicals(retailerId,sourceRoot='web',destination='public'){
+export async function publishRetailerBotanicals(retailerId,sourceRoot='web',destination='public',{copyNative=true}={}){
  if(!['du','bm','asda'].includes(retailerId))throw Error('Unknown botanical retailer');
  const root=retailerBotanicalRoot(retailerId);
  const live=[],skus=new Set(),copied=new Set(),seasons={};
@@ -28,8 +28,10 @@ export async function publishRetailerBotanicals(retailerId,sourceRoot='web',dest
      throw Error('Original gallery points outside the verified retailer image archive: '+p.sku);
     const body=await fs.readFile(path.join(sourceRoot,frame.nativeCachePath));
     if(createHash('sha256').update(body).digest('hex')!==frame.nativeSha256)throw Error('Original gallery digest mismatch: '+p.sku);
-    await fs.mkdir(path.dirname(path.join(destination,frame.nativeCachePath)),{recursive:true});
-    await fs.writeFile(path.join(destination,frame.nativeCachePath),body);
+    if(copyNative){
+     await fs.mkdir(path.dirname(path.join(destination,frame.nativeCachePath)),{recursive:true});
+     await fs.writeFile(path.join(destination,frame.nativeCachePath),body);
+    }
     copied.add(frame.nativeCachePath);
    }
    skus.add(p.sku);

@@ -1,4 +1,4 @@
-import {asdaBatchScript,parseAsdaPage} from './asda-source.mjs';
+import {parseAsdaPage} from './asda-source.mjs';
 import {asdaBotanicalOffer} from './asda-botanical-products.mjs';
 import {botanicalHash} from './du-botanical-products.mjs';
 
@@ -13,7 +13,7 @@ export const ASDA_BOTANICAL_CATALOGUES=[
 
 const pageUrl=(url,start,size)=>url+'?start='+start+'&sz='+size;
 const listingId=p=>String(p.id||'');
-const detailKey=p=>botanicalHash([p.id,p.name,p.colour,p.primaryCategoryID,p.media?.images?.map(g=>g.image?.url)]);
+export const asdaBotanicalDetailKey=p=>botanicalHash([p.id,p.name,p.colour,p.primaryCategoryID,p.media?.images?.map(g=>g.image?.url)]);
 const validPdp=p=>{try{const u=new URL(p.URL);return u.origin==='https://direct.asda.com'&&u.pathname.startsWith('/george/')&&u.pathname.endsWith('/'+p.id+',default,pd.html');}catch{return false;}};
 
 export async function readAsdaBotanicalDirectory({readPage,readDetails,previous,now=()=>new Date()}={}){
@@ -42,9 +42,11 @@ export async function readAsdaBotanicalDirectory({readPage,readDetails,previous,
  }
  const prior=new Map((previous?.rows||[]).map(row=>[row.listing.id,row])),rows=[],missing=[];
  for(const listing of listings.values()){
-  const key=detailKey(listing),old=prior.get(listing.id),row={listing,detailKey:key};
+  const key=asdaBotanicalDetailKey(listing),old=prior.get(listing.id),row={listing,detailKey:key};
   if(old?.detail?.id===listing.id&&old.detailKey===key&&Date.parse(observedAt)-Date.parse(old.detailObservedAt)<14*86400000)
    Object.assign(row,{detail:old.detail,detailObservedAt:old.detailObservedAt});
+  else if(old?.detailKey===key&&!old?.detail&&Date.parse(observedAt)-Date.parse(old?.detailAttemptedAt)<3*86400000)
+   Object.assign(row,{detailStatus:old.detailStatus,detailAttemptedAt:old.detailAttemptedAt});
   else missing.push(row);
   rows.push(row);
  }
@@ -57,7 +59,7 @@ export async function readAsdaBotanicalDirectory({readPage,readDetails,previous,
   for(const row of batch){
    const match=bySku.get(row.listing.id),detail=match?.data?.product;
    if(match?.status===200&&detail?.id===row.listing.id)Object.assign(row,{detail,detailObservedAt:match.observedAt||observedAt});
-   else row.detailStatus=match?.status||0;
+   else Object.assign(row,{detailStatus:match?.status||0,detailAttemptedAt:observedAt});
   }
  }
  return {retailerId:'asda',sourceUrl:ASDA_BOTANICAL_CATALOGUES[0][1],complete:true,observedAt,coverage,rows};
@@ -76,4 +78,3 @@ export async function collectFreeAsdaBotanicalDetails(items){
  }));
 }
 
-export function asdaBotanicalDetailAction(items){return asdaBatchScript(items);}

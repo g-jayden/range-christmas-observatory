@@ -33,7 +33,7 @@ await fs.mkdir('public/du',{recursive:true});for(const name of ['catalogue.json'
 const {publishDuBotanicals,publishRetailerBotanicals}=await import('../server/du-botanical-publication.mjs');
 console.log(JSON.stringify({phase:'Publish verified Dunelm spring and autumn',...await publishDuBotanicals()}));
 console.log(JSON.stringify({phase:'Publish verified B&M spring and autumn',...await publishRetailerBotanicals('bm')}));
-const asdaBotanical=await publishRetailerBotanicals('asda');
+const asdaBotanical=await publishRetailerBotanicals('asda','web','public',{copyNative:false});
 console.log(JSON.stringify({phase:'Publish verified ASDA spring and autumn',...asdaBotanical}));
 const duHash=createHash('sha256').update(await fs.readFile('public/du-model.mjs')).digest('hex').slice(0,12);for(const file of ['catalogue-model.mjs','catalogue-navigation.mjs','dashboard-full.js','controls.js','product.html']){const text=await fs.readFile('public/'+file,'utf8');await fs.writeFile('public/'+file,text.replaceAll("'./du-model.mjs'","'./du-model.mjs?v="+duHash+"'"));}
 await fs.mkdir('public/hb',{recursive:true});for(const name of ['catalogue.json','status.json','reviews.json'])try{await fs.copyFile('web/hb/'+name,'public/hb/'+name)}catch(e){if(e.code!=='ENOENT')throw e;}

@@ -24,7 +24,7 @@ const previous=await read(root+'/state.json',{}),reviewed=await read(root+'/revi
 const initialVisualReviewComplete=asda&&Boolean((await read(root+'/baseline-review.json',null))?.reviewedAt);
 const now=Date.now(),calendarDay=at=>new Date(Date.parse(at)+28800000).toISOString().slice(0,10);
 const cutoff=Date.parse(calendarDay(new Date(now).toISOString())+'T06:00:00+08:00');
-if(scheduled&&previous.complete&&Date.parse(previous.observedAt)>=cutoff&&
+if(scheduled&&!process.argv.includes('--apply-reviews')&&previous.complete&&Date.parse(previous.observedAt)>=cutoff&&
    previous.automaticArrivalChecks===true){
  console.log(retailer+' spring and autumn already verified after 06:00 Beijing');
  process.exit(0);
@@ -68,7 +68,8 @@ async function readAsdaNative(url,response){
 async function nativeImage(url){
  if(indexed.has(url))return indexed.get(url);
  const promise=(async()=>{
-  if(new URL(url).origin!==origin)throw Error('Invalid botanical gallery origin');
+  const requestedOrigin=new URL(url).origin;
+  if(requestedOrigin!==origin&&!(asda&&requestedOrigin==='https://asdagroceries.scene7.com'))throw Error('Invalid botanical gallery origin');
   const saved=imageIndex[url]||visibleFrames.photoIndex?.[url];
   const file=saved?.file;
   let old;
@@ -150,7 +151,9 @@ for(const {product:p,text} of candidates){
   if(alternate.disposition==='include'){image=alt;decision=alternate;}
  }
  const review=reviewed[p.sku],reviewImage=p.images.map(url=>imageIndex[url]).find(item=>item?.hash===review?.imageHash);
- if(reviewImage&&review.sourceContentHash===p.detailEvidence.sourceContentHash&&review.reason){
+ const sameReviewedOffer=review?.sourceContentHash===p.detailEvidence.sourceContentHash||
+  asda&&review?.sourceListingHash&&review.sourceListingHash===p.detailEvidence.sourceListingHash;
+ if(reviewImage&&sameReviewedOffer&&review.reason){
   if(review.exclude)decision={...decision,disposition:'exclude',reason:review.reason};
   else if(['spring','autumn'].includes(review.season)&&departments.some(d=>d.form===review.form)&&
    (review.season==='autumn'?!text.springMotif:!text.explicitAutumn&&!text.autumnDescription)){
@@ -180,8 +183,8 @@ for(const {product:p,text} of candidates){
   p.firstNewObservedAt=unresolvedNew[p.sku];p.arrivalEvidence='observed-after-baseline';
  }
  if(image.staging)await fs.copyFile(image.staging,'web/'+image.file);
- if(archiveGallery){
-  const gallery=await Promise.all(p.originalImages.map(g=>asda&&g.url!==image.sourceUrl?imageIndex[g.url]:nativeImage(g.url)));
+ if(bm){
+  const gallery=await Promise.all(p.originalImages.map(g=>nativeImage(g.url)));
   const missing=p.originalImages.filter((_,i)=>!gallery[i]).map(g=>g.url);
   if(missing.length)galleryGaps.push({sku:p.sku,urls:missing});
   p.originalImages=await Promise.all(p.originalImages.map(async(g,i)=>{
@@ -195,6 +198,24 @@ for(const {product:p,text} of candidates){
  const {staging,...publishedImage}=image;
  selected.set(image.sourceUrl,publishedImage);
  kept[season].push(p);
+}
+if(asda){
+ const published=[...kept.spring,...kept.autumn],gallery=[...new Set(published.flatMap(p=>p.originalImages.map(g=>g.url)))];
+ let nextFrame=0;
+ await Promise.all(Array.from({length:8},async()=>{while(nextFrame<gallery.length)await nativeImage(gallery[nextFrame++]);}));
+ for(const p of published){
+  const missing=[];
+  p.originalImages=await Promise.all(p.originalImages.map(async frame=>{
+   const item=imageIndex[frame.url];
+   if(!item){missing.push(frame.url);return frame;}
+   if(item.staging)await fs.copyFile(item.staging,'web/'+item.file);
+   const {staging,...evidence}=item;selected.set(frame.url,evidence);
+   return {...frame,nativeCachePath:item.file,nativeSha256:item.hash,sourceWidth:item.width,sourceHeight:item.height};
+  }));
+  p.originalImages.sort((a,b)=>Number(b.url===p.originalImageUrl)-Number(a.url===p.originalImageUrl));
+  if(missing.length)galleryGaps.push({sku:p.sku,urls:missing});
+ }
+ await save(work+'/native-index.json',imageIndex);
 }
 for(const season of ['spring','autumn']){
  const rows=kept[season].sort((a,b)=>a.department.localeCompare(b.department)||a.variantName.localeCompare(b.variantName)||a.sku.localeCompare(b.sku));

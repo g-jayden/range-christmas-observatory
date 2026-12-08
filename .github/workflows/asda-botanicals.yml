@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/asda-botanicals.yml'
+      - 'web/asda/botanical/baseline-review.json'
+      - 'web/asda/botanical/reviews.json'
   workflow_dispatch:
     inputs:
       refreshDetails:
@@ -55,13 +57,20 @@ jobs:
         env:
           REFRESH_DETAILS: ${{ inputs.refreshDetails == true && 'true' || 'false' }}
         run: |
-          if [ "$REFRESH_DETAILS" = true ]; then
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ -s web/asda/botanical/baseline-review.json ] && [ -s web/asda/botanical/source-directory.json ]; then
+            echo 'Rebuilding from the already verified source without paid requests'
+          elif [ "$REFRESH_DETAILS" = true ]; then
             node scripts/collect-asda-botanicals.mjs --refresh-details
           else
             node scripts/collect-asda-botanicals.mjs
           fi
       - name: Classify exact ASDA products with their own source photos
-        run: node scripts/update-du-botanicals.mjs --asda --scheduled
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            node scripts/update-du-botanicals.mjs --asda --scheduled --apply-reviews
+          else
+            node scripts/update-du-botanicals.mjs --asda --scheduled
+          fi
       - name: Archive official catalogue counts and pending reviews
         if: always()
         uses: actions/upload-artifact@v7.0.2
