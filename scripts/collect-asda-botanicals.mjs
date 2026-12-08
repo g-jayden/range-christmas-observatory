@@ -19,7 +19,7 @@ if(saved?.complete&&Date.parse(saved.observedAt)>=cutoff&&!process.argv.includes
 await fs.mkdir(root,{recursive:true});
 let budget,policy,confirmed=0,pendingExposure=0;
 const receipts=[];
-async function paid(url,parse=parseAsdaPage){
+async function paidPage(url,parse,proxy){
  if(!key)throw Error('ASDA public page is unavailable and no Firecrawl credential is configured');
  if(!budget){
   policy=await loadPolicy();
@@ -31,15 +31,26 @@ async function paid(url,parse=parseAsdaPage){
  }
  if(unrestrictedCollection(policy))await ensureCollectionCreditReservation(budget,policy,{spent:confirmed+pendingExposure,confirmedCredits:confirmed});
  else if(confirmed+pendingExposure>=budget.limit)throw Error('ASDA botanical collection budget unavailable');
- const options={url,formats:['rawHtml'],onlyMainContent:false,maxAge:0,parsers:[],timeout:45000};
+ const options={url,formats:['rawHtml'],onlyMainContent:false,maxAge:0,proxy,location:{country:'GB',languages:['en-GB']},parsers:[],timeout:90000};
  pendingExposure++;
  const response=await fetchFirecrawlFresh('https://api.firecrawl.dev/v2/scrape',{method:'POST',headers:{authorization:'Bearer '+key,'content-type':'application/json'},body:JSON.stringify(options),signal:AbortSignal.timeout(115000)});
  const result=await response.json(),data=result.data,cost=data?.metadata?.creditsUsed??result.metadata?.creditsUsed;
  const verified=Number.isFinite(cost);
  if(verified){pendingExposure--;confirmed+=cost;}
  receipts.push({id:data?.metadata?.scrapeId||result.id||null,credits:verified?cost:null,billingVerified:verified});
- if(!response.ok||result.success===false||data?.metadata?.statusCode!==200)throw Error('ASDA seasonal provider HTTP '+response.status+' / '+data?.metadata?.statusCode);
+ const sourceStatus=data?.metadata?.statusCode;
+ if(!response.ok||result.success===false||sourceStatus!==200){
+  throw Object.assign(Error('ASDA seasonal provider HTTP '+response.status+' / '+sourceStatus),{providerStatus:response.status,sourceStatus});
+ }
  return parse(data.rawHtml);
+}
+async function paid(url,parse=parseAsdaPage){
+ try{return await paidPage(url,parse,'basic');}
+ catch(error){
+  if(error.providerStatus!==200||![403,406,408,425,429,500,502,503,504].includes(error.sourceStatus))throw error;
+  console.log('ASDA public page retry · '+new URL(url).hostname+' · source HTTP '+error.sourceStatus);
+  return paidPage(url,parse,'enhanced');
+ }
 }
 async function groceryPage(url,parse){
  try{
