@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {asdaBotanicalProducts} from '../server/asda-botanical-products.mjs';
+import {asdaBotanicalProducts,asdaPreviouslyExcludedOffer} from '../server/asda-botanical-products.mjs';
 import {duBotanicalText} from '../server/du-botanical-policy.mjs';
 import {ASDA_BOTANICAL_DEPARTMENTS} from '../web/du-botanical-model.mjs';
 import {inDepartment,isToday} from '../web/catalogue-model.mjs';
@@ -21,6 +21,12 @@ assert.deepEqual(products.map(p=>p.sku),['060194406','060193629']);
 assert.equal(products[0].detailsReady,false);
 assert.equal(products[0].originalImages[0].selectedSku,products[0].sku);
 assert.equal(products[0].priceGBP,12);
+const reviewedExclusion={exclude:true,reason:'Non-seasonal exact offer',imageHash:'a'.repeat(64),
+ imageUrl:products[0].images[0].replace('?scl=1','?wid=1200'),sourceListingHash:products[0].detailEvidence.sourceListingHash};
+assert(asdaPreviouslyExcludedOffer(products[0],reviewedExclusion));
+assert(!asdaPreviouslyExcludedOffer(products[0],{...reviewedExclusion,imageUrl:products[1].images[0]}));
+assert(!asdaPreviouslyExcludedOffer(products[1],reviewedExclusion));
+
 assert.equal(duBotanicalText(products[0]).form,'potted');
 assert.equal(duBotanicalText(products[1]).form,'tree');
 assert.throws(()=>asdaBotanicalProducts({...input,coverage:[{declared:5,observed:4}]}),/unreconciled/);
