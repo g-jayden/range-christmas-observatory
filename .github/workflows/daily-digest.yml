@@ -19,6 +19,7 @@ on:
     workflows:
       - Credit controlled collection and permanent website
       - ASDA Christmas exact SKU collection
+      - ASDA spring and autumn botanicals
       - M&S Christmas exact SKU collection
       - B&M Christmas exact SKU collection
       - Home Bargains Christmas exact SKU collection
