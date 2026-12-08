@@ -31,7 +31,8 @@ async function paidPage(url,parse,proxy){
  }
  if(unrestrictedCollection(policy))await ensureCollectionCreditReservation(budget,policy,{spent:confirmed+pendingExposure,confirmedCredits:confirmed});
  else if(confirmed+pendingExposure>=budget.limit)throw Error('ASDA botanical collection budget unavailable');
- const options={url,formats:['rawHtml'],onlyMainContent:false,maxAge:0,proxy,location:{country:'GB',languages:['en-GB']},parsers:[],timeout:90000};
+ const options={url,formats:['rawHtml'],onlyMainContent:false,maxAge:0,proxy,location:{country:'GB',languages:['en-GB']},parsers:[],timeout:90000,
+  ...(proxy==='enhanced'?{waitFor:2000}:{})};
  pendingExposure++;
  const response=await fetchFirecrawlFresh('https://api.firecrawl.dev/v2/scrape',{method:'POST',headers:{authorization:'Bearer '+key,'content-type':'application/json'},body:JSON.stringify(options),signal:AbortSignal.timeout(115000)});
  const result=await response.json(),data=result.data,cost=data?.metadata?.creditsUsed??result.metadata?.creditsUsed;
@@ -42,13 +43,17 @@ async function paidPage(url,parse,proxy){
  if(!response.ok||result.success===false||sourceStatus!==200){
   throw Object.assign(Error('ASDA seasonal provider HTTP '+response.status+' / '+sourceStatus),{providerStatus:response.status,sourceStatus});
  }
- return parse(data.rawHtml);
+ try{return parse(data.rawHtml);}
+ catch(error){
+  // A rendered storefront can return HTTP 200 before loading its actual inventory.
+  throw Object.assign(Error(new URL(url).pathname+': '+error.message),{providerStatus:response.status,sourceStatus,sourcePayloadMissing:true});
+ }
 }
 async function paid(url,parse=parseAsdaPage){
  try{return await paidPage(url,parse,'basic');}
  catch(error){
-  if(error.providerStatus!==200||![403,406,408,425,429,500,502,503,504].includes(error.sourceStatus))throw error;
-  console.log('ASDA public page retry · '+new URL(url).hostname+' · source HTTP '+error.sourceStatus);
+  if(error.providerStatus!==200||!error.sourcePayloadMissing&&![403,406,408,425,429,500,502,503,504].includes(error.sourceStatus))throw error;
+  console.log('ASDA public page retry · '+new URL(url).pathname+' · '+(error.sourcePayloadMissing?'inventory markup missing':'source HTTP '+error.sourceStatus));
   return paidPage(url,parse,'enhanced');
  }
 }
