@@ -1,3 +1,4 @@
+import {asdaBotanicalName} from './asda-botanical-names.mjs';
 import {retailerBotanicalScope} from './du-botanical-model.mjs';
 import {isAutumnScope} from './autumn-model.mjs';
 import {DEPARTMENT_MAP} from './catalogue-model.mjs';
@@ -20,7 +21,12 @@ const features=[
 function chineseProductName(p,en){
  const reviewed=p.localizedProductName;
  if(reviewed?.sourceName===en&&/[\u3400-\u9fff]/.test(reviewed.zh||''))return clean(reviewed.zh);
- if(isSpringScope(p.department)||retailerBotanicalScope(p.department))return springChineseName(p,en);
+ const botanicalScope=retailerBotanicalScope(p.department);
+ if(botanicalScope?.retailerId==='asda'){
+  const name=asdaBotanicalName(p.sku,en);
+  if(name)return name;
+ }
+ if(isSpringScope(p.department)||botanicalScope)return springChineseName(p,en);
  if(isAutumnScope(p.department)){const translated=springChineseName(p,en);return '秋色'+translated;}
  if(!/[a-z]/i.test(en)&&/[\u3400-\u9fff]/.test(en))return en;
  const department=p.taxonomyAudit?.primary||p.department||p.kind,label=DEPARTMENT_MAP[department]?.label||'',category=clean(label.split(/\s*·\s*/)[0]),scope=String(department||'').replace(/^(?:asda|ms|bm|hb|du|nx|jl|mt|bq|ar)-/,'');
