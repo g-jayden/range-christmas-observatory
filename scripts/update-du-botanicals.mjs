@@ -8,7 +8,7 @@ import {DU_BOTANICAL_POLICY,PALETTE_REFERENCES,duBotanicalText,duBotanicalPhotoD
 import {RETAILER_BOTANICAL_DEPARTMENTS,retailerBotanicalRoot} from '../web/du-botanical-model.mjs';
 import {readBmBotanicalSource} from '../server/bm-botanical-run.mjs';
 import {bmBotanicalProducts} from '../server/bm-botanical-products.mjs';
-import {asdaBotanicalProducts} from '../server/asda-botanical-products.mjs';
+import {asdaBotanicalProducts,asdaPreviouslyExcludedOffer} from '../server/asda-botanical-products.mjs';
 import {asdaAsset,asdaImageProperties,recoverAsdaNativeTiles} from '../server/asda-native-tiles.mjs';
 import {atomicJson} from '../server/sync.mjs';
 
@@ -153,6 +153,7 @@ for(const {product:p,text} of candidates){
  const review=reviewed[p.sku],reviewImage=p.images.map(url=>imageIndex[url]).find(item=>item?.hash===review?.imageHash);
  const sameReviewedOffer=review?.sourceContentHash===p.detailEvidence.sourceContentHash||
   asda&&review?.sourceListingHash&&review.sourceListingHash===p.detailEvidence.sourceListingHash;
+ if(asda&&asdaPreviouslyExcludedOffer(p,review))continue;
  if(reviewImage&&sameReviewedOffer&&review.reason){
   if(review.exclude)decision={...decision,disposition:'exclude',reason:review.reason};
   else if(['spring','autumn'].includes(review.season)&&departments.some(d=>d.form===review.form)&&

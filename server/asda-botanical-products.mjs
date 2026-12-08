@@ -18,6 +18,15 @@ export function asdaBotanicalOffer(row){
   !(containerOnly.test(name)&&!/\b(?:in|with)\b.+\b(?:plants?|flowers?|vases?|pots?|planters?)\b/i.test(name));
 }
 
+export function asdaPreviouslyExcludedOffer(product,review){
+ if(review?.exclude!==true||!review.reason||!/^[a-f0-9]{64}$/.test(review.imageHash||'')||
+  !review.sourceListingHash||review.sourceListingHash!==product.detailEvidence?.sourceListingHash)return false;
+ try{
+  const reviewedAsset=asdaAsset(review.imageUrl);
+  return product.images.some(url=>asdaAsset(url)===reviewedAsset);
+ }catch{return false;}
+}
+
 export function asdaBotanicalProducts(directory){
  if(directory.complete!==true||!directory.coverage?.length||directory.coverage.some(x=>x.declared!==x.observed))
   throw Error('ASDA official botanical directory has unreconciled pages');
