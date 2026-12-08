@@ -4,11 +4,16 @@ import {botanicalTitleForm} from './du-botanical-policy.mjs';
 import {descriptionFacts,materialFacts} from './appearance.mjs';
 import {productDimensions} from '../web/catalogue-model.mjs';
 
-const livingOrNonBotanical=/\b(?:real|living|fresh) (?:flowers?|plants?|trees?)\b|\b(?:lego|building set|room spray|disinfectant|diffuser|reed diffuser|wax melt|flower seeds?|planter liner|garden screening|wall panel|hanging basket bracket|wreath hanger)\b/i;
+const livingOrNonBotanical=/\b(?:real|living|fresh) (?:flowers?|plants?|trees?)\b|\b(?:lego|building set|room spray|disinfectant|diffuser|wax melt|paint|emulsion|scent booster|washing gel|laundry detergent|flower seeds?|planter liner|garden screening|wall panel|hanging basket bracket|wreath hanger)\b/i;
 const plant=/\b(?:foliage|flowers?|plant|tree|bonsai|succulents?|cact(?:us|i)|ferns?|ivy|eucalyptus|floral|topiary|garlands?|wreaths?|stems?|sprays?|picks?|orchids?|lilies|tulips?|dais(?:y|ies)|ferns?|pampas)\b/i;
 const suspended=/\b(?:hang(?:s|ing)? [^.!?]{0,52}(?:wall|ceilings?|hook|suspended)|(?:walls? and ceilings?)|suspended from)\b/i;
 const containers=/\b(?:jars?|vessels?|vases?|pot(?:ted|s)?|planters?|bowls?|terrariums?|jute (?:wrap|base))\b/i;
 const plantBody=/\b(?:foliage|eucalyptus|orchids?|plant|flowers?|pampas|succulents?|ferns?|ivy|floral)\b/i;
+const setComponent=/\b(?:artificial|faux|silk) (?:potted )?(?:plants?|succulents?|flowers?)\b/i;
+const mixedPlantSet=/\b(?:plant|succulent|flowers?)\b/i;
+const setTitle=/\b(?:set|bundle)\b/i;
+const christmasPath=/^Christmas(?:$| > )/i;
+const christmasGiftPath=/^Christmas > Christmas Gifts(?:$| > )/i;
 const decorationMaterial=/\b(?:PE plastic|polyfoam|polyethylene)\b/i;
 
 function offeredForm(title,description,groups){
@@ -43,7 +48,9 @@ export function bmBotanicalProducts(directory){
   const raw=h.acategoryhierarchical||{},groups=Array.isArray(raw)?raw.flat(Infinity):Object.values(raw).flat(Infinity);
   const paths=groups.filter(g=>typeof g==='string'),floralPath=paths.some(g=>/vases.*artificial flowers|garden decor > foliage/i.test(g));
   const offered=variantName+' '+sourceDescription+' '+plainBm(h.globaldisclaimer);
-  if(!plant.test(offered)||livingOrNonBotanical.test(variantName)||
+  const plantInSet=mixedPlantSet.test(variantName)&&setTitle.test(variantName)&&
+   /\b(?:diffuser|candle|room spray)\b/i.test(variantName)&&setComponent.test(sourceDescription);
+  if(!plant.test(offered)||livingOrNonBotanical.test(variantName)&&!plantInSet||
      !floralPath&&!decorationMaterial.test(offered)&&!/\b(?:artificial|faux|silk|fake|no watering|no maintenance|realistic|lifelike)\b/i.test(offered))continue;
   if(!/^\d{6,9}$/.test(sku)||!h.objectID||identities.has(sku))throw Error('B&M ambiguous botanical SKU: '+sku);
   identities.add(sku);
@@ -54,7 +61,7 @@ export function bmBotanicalProducts(directory){
   const specifications=sourceDescription||h.specification?botanicalSpecs(h):{},detailsReady=Boolean(sourceDescription||h.specification);
   const grouped=floralPath||decorationMaterial.test(offered)||/\b(?:artificial|faux|silk|fake)\b/i.test(offered)?['artificial-bm-official-floral']:[],title=variantName;
   const titleHasPlant=plant.test(title)&&!(/\bplant pot\b|\b(?:empty|ceramic|glass|stoneware|decorative|bubble|ribbed) vase\b/i.test(title)&&!(/\b(?:foliage|flower|in |orchid|succulent|bonsai|potted)\b/i.test(title)));
-  let form=offeredForm(title,sourceDescription,grouped);
+  let form=plantInSet?'potted':offeredForm(title,sourceDescription,grouped);
   if(!form&&titleHasPlant&&/\b(?:plant|foliage|fern|succulent|cactus|orchid)\b/i.test(title)){
    if(/\b(?:comes in|housed in|complete with|supplied in|potted|pots?|planters?|vases?)\b/i.test(sourceDescription))form='potted';
   }
@@ -64,6 +71,9 @@ export function bmBotanicalProducts(directory){
   const observedAt=directory.observedAt,sourceColour=plainBm(h.productcolour||specifications.Colour);
   const sourceSeason=/\b(?:christmas|harvest|autumn|easter|spring)\b/i.test(h.producttheme||'')?plainBm(h.producttheme):'';
   const material=materialFacts(specifications,sourceDescription);
+  const christmasPaths=paths.filter(path=>christmasPath.test(path));
+  const distinctChristmas=christmasPaths.some(path=>path.includes(' > ')&&!christmasGiftPath.test(path));
+  const christmasListing=distinctChristmas||christmasPaths.length>0&&!floralPath&&!plantInSet;
   const record={sku,variantId:String(h.objectID),productCode:String(h.productcodebm),parentGroupId:String(h.productcodebm),recordType:'sku',
    baseName:variantName,variantName,brand:h.brand||h.brands?.[0]||'B&M',retailerId:'bm',retailerName:'B&M',kind:'decoration',inStock:true,
    sourceUrl:source.href,observedAt,attributeObservedAt:observedAt,sourceDescription,productSummary:sourceDescription,
@@ -72,7 +82,7 @@ export function bmBotanicalProducts(directory){
    originalPriceKind:last?'WAS':rrp?'RRP':null,sourcePriceBadge:plainBm(h.productflashlabelv2||h.productflashlabel),
    promoText:!h.promotionhideview?plainBm(h.promotion):'',availabilityNote:'官网在售状态 · Source listed availability; individual store inventory is not guaranteed',
    sourceGroups:grouped,sourceColour,sourceSeason,sourceForm:form,storefrontCategories:paths,
-   christmasListing:paths.some(g=>/^christmas\b/i.test(g)),
+   christmasListing,...(plantInSet?{botanicalClassificationTitle:'Artificial Potted Plant Set'}:{}),
    autumnListing:paths.some(g=>/\b(?:autumn|harvest)\b/i.test(g)),sourceNew:h.isnewarrival===true,
    specifications,dimensions:productDimensions(specifications,sourceDescription),material:detailsReady?material.label:'',images,originalImages:gallery.images};
   record.detailEvidence={selectedSku:sku,verifiedProductSection:true,observedAt,sourceUrl:record.sourceUrl,sourceRecordId:h.objectID,

@@ -50,4 +50,15 @@ assert.equal(duBotanicalPhotoDecision(duBotanicalText(spring),botanicalVisual,{w
 assert.equal(duBotanicalPhotoDecision(duBotanicalText(autumn),{...botanicalVisual,season:{spring:.03,autumn:.73,green:.07,christmas:.03}},{warm:.71,green:.1,spring:.02},{document:.01}).season,'autumn');
 assert.equal(duBotanicalText(xmas).disposition,'exclude','A generic title does not override a Christmas category');
 assert.throws(()=>bmBotanicalProducts({...rawBotanical,coverage:[{declared:6,observed:5}]}),/coverage/);
+const bonsai=fakeBotanical('423997','Warm Earth Small Bonsai in Ribbed Pot',{description:'An artificial evergreen bonsai.'});
+bonsai.acategoryhierarchical.lvl2.push('Christmas > Christmas Gifts > For Home');
+const set=fakeBotanical('434844','Diffuser & Plant Set - Vanilla & Tonka',{description:'Includes an artificial plant and tray.',category:'Home & Furniture > Home Accessories > Candles & Diffusers'});
+const otherProducts=bmBotanicalProducts({...rawBotanical,rows:[bonsai,set,
+ fakeBotanical('415950','Candle and Diffuser Set with Succulent',{description:'Includes a succulent.'}),
+ fakeBotanical('428739','Willow Tree Silk Emulsion Paint',{description:'Realistic finish in a tree-inspired colour.'})]});
+assert.deepEqual(otherProducts.map(p=>p.sku),['423997','434844']);
+assert.equal(duBotanicalText(otherProducts[0]).form,'tree','An ordinary bonsai can appear in a Christmas gift promotion');
+assert.equal(duBotanicalText(otherProducts[1]).form,'potted','A set with an explicitly artificial plant retains its potted form');
+const {productNames}=await import('../web/product-names.mjs');
+assert.match(productNames({...otherProducts[1],department:'bm-spring-potted'}).zh,/香薰套装/);
 console.log('B&M botanical directory reconciliation, exact low-stock variant, seasonal form and native colour, Christmas exclusion passed.');

@@ -32,8 +32,16 @@ export async function readBmDirectoryInsideSite({includeBotanicals=false}={}){
  let botanical;
  if(includeBotanicals){
   const terms=['artificial','faux','foliage','flowers','flower stem','flower bouquet','potted plant','succulent','bonsai','topiary',
-   'wreath','garland','teardrop','swag','hanging plant','hanging basket','maple','harvest','autumn','Easter'];
-  const candidate=/\b(?:foliage|artificial|faux|silk|flowers?|floral|bouquets?|plant|ferns?|wreaths?|garlands?|teardrops?|swags?|stems?|sprays?|topiary|bonsai|pampas|succulents?|eucalyptus|hydrangea|maple|orchids?|cact(?:us|i)|orchids?|tulips?|blossom|lilies|dais(?:y|ies))\b/i;
+   'wreath','garland','teardrop','swag','hanging plant','hanging basket','maple','harvest','autumn','Easter','Spring',
+   'Silk Flowers','Faux Floral','Bouquet','Spray','Stem','Branch','Artificial Olive Tree','Hydrangea','Pampas','Eucalyptus','Orchid','Roses','Tulip','Blossom','Plant in Pot'];
+  const officialPaths=['Home & Furniture > Home Accessories','Home & Furniture > Home Accessories > Vases & Artificial Flowers',
+   'Home & Furniture > Home Accessories > Decorative Accessories','Home & Furniture > Trending','Home & Furniture > Trending > Harvest',
+   'Garden','Garden > Garden Decor','Garden > Garden Decor > Foliage','Garden > Planters','Garden > Trending',
+   'Garden Centre','Special Buys > Home Decor','Easter'];
+  const candidate=/\b(?:foliage|artificial|faux|silk|flowers?|floral|bouquets?|plants?|ferns?|wreaths?|garlands?|teardrops?|swags?|stems?|sprays?|picks?|topiary|bonsai|pampas|succulents?|eucalyptus|hydrangeas?|maple|orchids?|cact(?:us|i)|tulips?|blossom|lilies|dais(?:y|ies)|bamboo|olive trees?|branch(?:es)?)\b/i;
+  const offeredBotanical=/\b(?:artificial|faux|silk|fake)\b.{0,60}\b(?:flowers?|foliage|plants?|trees?|wreaths?|garlands?|stems?|sprigs?|succulents?|leaves|blooms?|ivy|orchids?)\b/i;
+  const relevant=hit=>candidate.test(hit.title||'')||
+   offeredBotanical.test(String(hit.longdescription||'').replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi,' ').replace(/<[^>]*>/g,' '));
   let cursor=0;
   const seasonalGroups=[];
   async function find(term){
@@ -47,19 +55,25 @@ export async function readBmDirectoryInsideSite({includeBotanicals=false}={}){
     all.push(...next.hits);
    }
    if(new Set(all.map(h=>h.objectID)).size!==first.nbHits)throw Error('B&M botanical search total differs for '+term);
-   return {id:'search:'+term,declared:first.nbHits,pages:first.nbPages,observed:all.length,facets:first.facets,rows:all.filter(h=>candidate.test(h.title||''))};
+   return {id:'search:'+term,declared:first.nbHits,pages:first.nbPages,observed:all.length,facets:first.facets,rows:all.filter(relevant)};
   }
   try{
    await Promise.all(Array.from({length:4},async()=>{while(cursor<terms.length){const i=cursor++;seasonalGroups[i]=await find(terms[i]);}}));
-   const byPath=new Map();
+   const byPath=new Map(officialPaths.map(path=>[path,'acategoryhierarchical.lvl'+(path.split(' > ').length-1)]));
    for(const group of seasonalGroups)for(const [key,items]of Object.entries(group.facets||{})){
     for(const path of Object.keys(items))if(/vases.*artificial flowers|garden decor > foliage|planters > hanging baskets| > harvest$|easter > .*decor/i.test(path))byPath.set(path,key);
    }
-   if(![...byPath.keys()].some(path=>/vases.*artificial flowers/i.test(path)))throw Error('B&M official Vases & Artificial Flowers category not reconciled');
-   for(const [path,attribute]of byPath){
-    const rows=await collect(attribute+':'+JSON.stringify(path),path);
-    seasonalGroups.push({id:'directory:'+path,declared:rows.length,observed:rows.length,rows});
-   }
+   const directories=[...byPath],offset=seasonalGroups.length;
+   cursor=0;
+   await Promise.all(Array.from({length:4},async()=>{
+    while(cursor<directories.length){
+     const i=cursor++,[path,attribute]=directories[i],rows=await collect(attribute+':'+JSON.stringify(path),path);
+     seasonalGroups[offset+i]={id:'directory:'+path,declared:rows.length,observed:rows.length,
+      rows:/vases.*artificial flowers|garden decor > foliage| > harvest$|easter > .*decor/i.test(path)?rows:rows.filter(relevant)};
+    }
+   }));
+   if(!seasonalGroups.some(g=>g.id.startsWith('directory:')&&/vases.*artificial flowers/i.test(g.id)&&g.declared>0))
+    throw Error('B&M official Vases & Artificial Flowers category not reconciled');
    const rows=[...new Map(seasonalGroups.flatMap(g=>g.rows).map(({_highlightResult,_snippetResult,...h})=>[h.objectID,h])).values()];
    botanical={complete:true,observedAt:new Date().toISOString(),rows,coverage:seasonalGroups.map(({id,observed,declared,pages})=>({id,observed,declared,pages})),
     sourceUrl:'https://www.bmstores.co.uk/products/home-and-furniture/home-accessories/vases-and-artificial-flowers'};

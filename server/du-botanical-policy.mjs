@@ -32,7 +32,7 @@ export function botanicalTitleForm(title,groups,details=''){
 
 export function duBotanicalText(product){
  const {variantName:title,sourceDescription:details,sourceColour,sourceGroups:groups,sourceSeason,sourceForm}=product;
- const identity=title.replace(/\bsea[ -]holly\b/gi,'Eryngium');
+ const identity=(product.botanicalClassificationTitle||title).replace(/\bsea[ -]holly\b/gi,'Eryngium');
  const body=cleanContainer(identity);
  const offeredBodyColour=/^black$/i.test(sourceColour)&&/\bblack\s+(?:pots?|vases?|baskets?|planters?)\b/i.test(identity)?'':sourceColour;
  const baseForm=sourceForm||botanicalTitleForm(identity,groups,details);

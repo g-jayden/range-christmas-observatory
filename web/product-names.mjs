@@ -65,6 +65,12 @@ export function productNames(p){
 }
 
 function springChineseName(p,en){
+ if(p.retailerId==='bm'&&/^Warm Earth Small Bonsai in Ribbed Pot$/i.test(en))return 'Warm Earth 小型仿真盆景（带条纹花盆）';
+ if(p.retailerId==='bm'&&p.botanicalClassificationTitle==='Artificial Potted Plant Set'){
+  if(/\broom spray\b/i.test(en))return '仿真盆栽与室内喷雾套装';
+  if(/\bsucculent\b/i.test(en))return '仿真多肉、香薰与蜡烛套装'+(/freesia & white flowers/i.test(en)?'（小苍兰与白花香）':'');
+  return '仿真盆栽与香薰套装'+(/vanilla & tonka/i.test(en)?'（香草与零陵香豆香）':'');
+ }
  const specificSpecies=[[/physalis/i,'酸浆'],[/maple/i,'枫叶'],[/plum/i,'李子色'],[/pampas/i,'蒲苇'],[/\bbanana\b/i,'香蕉'],[/\brosemary\b/i,'迷迭香'],[/\btradescantia\b/i,'紫露草'],[/\b(?:raphis|rhapis)\b/i,'棕竹'],[/\bphalaenopsis\b/i,'蝴蝶兰'],[/\bgypsophil(?:a|ia)\b/i,'满天星'],[/\bheather\b/i,'欧石楠'],[/\blaurel\b/i,'月桂'],[/\bstatice\b/i,'补血草']];
  const botanicalSpecies=[[/agapanthus/i,'百子莲'],[/zamioculcas/i,'金钱树'],[/pachira/i,'发财树'],[/aglaonema/i,'粗肋草'],[/calathea/i,'肖竹芋'],[/caladium/i,'彩叶芋'],[/dracaena/i,'龙血树'],[/yu(?:c|k)ca/i,'丝兰'],[/podocarpus/i,'罗汉松'],[/cycas/i,'苏铁'],[/codiaeum|croton/i,'变叶木'],[/\b(?:fiddle(?:[ -]leaf(?: fig)?|[ -]tree)|ficus lyrata)\b/i,'琴叶榕'],[/arboricola|schefflera/i,'鹅掌柴'],[/areca/i,'散尾葵'],[/kentia/i,'肯氏棕'],[/cypress|cedar/i,'柏树'],[/bay(?: laurel)?(?: tree)?/i,'月桂'],[/hosta/i,'玉簪'],[/ranunculus/i,'花毛茛'],[/carnation/i,'康乃馨'],[/anemone/i,'银莲花'],[/amaryllis/i,'朱顶红'],[/veronica/i,'婆婆纳'],[/wattle|acacia/i,'金合欢'],[/protea/i,'帝王花'],[/pothos/i,'绿萝'],[/philodendron/i,'喜林芋'],[/dieffenbachia/i,'花叶万年青'],[/bird of paradise|strelitzia/i,'鹤望兰']];
  const species=[[/gypsophila/i,'满天星'],[/hydrangea/i,'绣球花'],[/eucalyptus/i,'尤加利'],[/peon(?:y|ies)/i,'牡丹'],[/tulip/i,'郁金香'],[/orchid/i,'兰花'],[/cherry blossom/i,'樱花'],[/blossom/i,'花枝'],[/magnolia/i,'玉兰'],[/\broses?\b/i,'玫瑰'],[/lavender/i,'薰衣草'],[/lily|lilies/i,'百合'],[/delphinium/i,'飞燕草'],[/dais(?:y|ies)/i,'雏菊'],[/petunia/i,'矮牵牛'],[/sunflower/i,'向日葵'],[/olive/i,'橄榄'],[/ficus/i,'榕树'],[/palm/i,'棕榈'],[/bamboo/i,'竹'],[/fern/i,'蕨类'],[/succulent/i,'多肉'],[/cactus|cacti/i,'仙人掌'],[/monstera/i,'龟背竹'],[/ivy/i,'常春藤'],[/boxwood/i,'黄杨'],[/bay tree/i,'月桂'],[/wisteria/i,'紫藤'],[/lemon/i,'柠檬'],[/dahlia/i,'大丽花'],[/chrysanthemum/i,'菊花'],[/poppy/i,'罂粟花']];
