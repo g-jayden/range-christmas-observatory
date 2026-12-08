@@ -13,6 +13,7 @@ export async function publishRetailerBotanicals(retailerId,sourceRoot='web',dest
   const raw=await fs.readFile(path.join(sourceRoot,file),'utf8').catch(error=>{if(error.code==='ENOENT')return null;throw error;});
   if(!raw)continue;
   const catalogue=JSON.parse(raw),counts={};
+  if(retailerId==='asda'&&catalogue.initialVisualReviewComplete!==true)continue;
   if(catalogue.retailerId!==retailerId||catalogue.collectionId!==season||!Array.isArray(catalogue.products))throw Error('Invalid retailer seasonal source');
   for(const p of catalogue.products){
    const department=RETAILER_BOTANICAL_DEPARTMENTS.find(d=>d.retailerId===retailerId&&d.id===p.department&&d.season===season);

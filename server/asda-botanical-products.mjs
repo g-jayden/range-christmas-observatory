@@ -25,7 +25,10 @@ export function asdaBotanicalProducts(directory){
   const listing=entry.listing||entry;
   if(!asdaBotanicalOffer(listing))continue;
   const detail=entry.detail||null;
-  const p=normaliseAsdaProduct(listing,detail,{observedAt:directory.observedAt,baseline:true});
+  if(detail?.productAvailable===false||detail?.badgesInformation?.availableSoonBadgeInformation?.displayAvailableSoonBadge)continue;
+  const detailPrice=detail?.price?.sales?.value??detail?.price?.sale?.value??detail?.price?.list?.value;
+  const offered=Number.isFinite(detailPrice)&&entry.detailObservedAt===directory.observedAt?{...listing,price:detail.price,savingsBadge:detail.savingsBadge||listing.savingsBadge}:listing;
+  const p=normaliseAsdaProduct(offered,detail,{observedAt:directory.observedAt,baseline:true});
   if(products.has(p.sku))throw Error('ASDA botanical directory has a duplicate: '+p.sku);
   const sourceDescription=p.sourceDescription||'';
   if(fresh.test(sourceDescription)||/\b(?:contains|includes)\b.{0,45}\b(?:live plant|natural dried flowers)\b/i.test(sourceDescription))continue;

@@ -6,6 +6,10 @@ import {publishedEvidenceRevision} from '../server/isolated-evidence-publication
 const revision=publishedEvidenceRevision()||execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const read=name=>fs.readFile('web/asda/botanical/'+name+'.json','utf8').then(JSON.parse);
 const [spring,autumn,state]=await Promise.all(['spring','autumn','state'].map(read));
+if(!spring.initialVisualReviewComplete||!autumn.initialVisualReviewComplete){
+ console.log('ASDA first visual review is still in progress');
+ process.exit(0);
+}
 if(!state.complete||[spring,autumn].some(s=>s.observedAt!==state.observedAt||s.collectionComplete!==true||!s.automaticArrivalChecks))
  throw Error('ASDA spring and autumn snapshots must share the same complete source');
 const products=[...spring.products,...autumn.products].map(p=>Object.fromEntries([

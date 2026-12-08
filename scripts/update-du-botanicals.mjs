@@ -21,6 +21,7 @@ const origin=bm?'https://cdn.bmstores.co.uk':asda?'https://asda.scene7.com':'htt
 const read=(file,fallback)=>fs.readFile(file,'utf8').then(JSON.parse).catch(e=>{if(e.code==='ENOENT')return fallback;throw e;});
 await Promise.all([root,'web/'+library,work].map(dir=>fs.mkdir(dir,{recursive:true})));
 const previous=await read(root+'/state.json',{}),reviewed=await read(root+'/reviews.json',{});
+const initialVisualReviewComplete=asda&&Boolean((await read(root+'/baseline-review.json',null))?.reviewedAt);
 const now=Date.now(),calendarDay=at=>new Date(Date.parse(at)+28800000).toISOString().slice(0,10);
 const cutoff=Date.parse(calendarDay(new Date(now).toISOString())+'T06:00:00+08:00');
 if(scheduled&&previous.complete&&Date.parse(previous.observedAt)>=cutoff&&
@@ -200,6 +201,7 @@ for(const season of ['spring','autumn']){
  const revision=digest(rows),categoryCounts=Object.fromEntries(departments.filter(d=>d.season===season).map(d=>[d.id,rows.filter(p=>p.department===d.id).length]));
  await save(root+'/'+season+'.json',{retailerId,collectionId:season,sourceUrl:directory.sourceUrl,observedAt:auditDay,baselineReady:true,
   browseReady:rows.length>0,collectionComplete:directory.complete,automaticArrivalChecks:scheduled,revision,
+  ...(asda?{initialVisualReviewComplete}:{}),
   categoryCounts,products:rows});
  console.log(JSON.stringify({phase:retailer+' botanical publication',season,products:rows.length,categoryCounts,revision}));
 }
