@@ -1,1 +1,292 @@
-{"observedAt":"2026-12-07T22:02:33.693Z","complete":true,"automaticArrivalChecks":true,"sourceFamilies":363,"uniqueInStockSkus":123,"photoRequests":3,"firecrawlCredits":0,"pending":1,"pendingCases":[{"sku":"435997","reason":"seasonal-palette-or-source-evidence-insufficient"}],"galleryGaps":[],"sourceGaps":0,"directoryCoverage":[{"id":"search:artificial","observed":143,"declared":143,"pages":2},{"id":"search:faux","observed":140,"declared":140,"pages":2},{"id":"search:foliage","observed":68,"declared":68,"pages":1},{"id":"search:flowers","observed":135,"declared":135,"pages":2},{"id":"search:flower stem","observed":9,"declared":9,"pages":1},{"id":"search:flower bouquet","observed":2,"declared":2,"pages":1},{"id":"search:potted plant","observed":3,"declared":3,"pages":1},{"id":"search:succulent","observed":19,"declared":19,"pages":1},{"id":"search:bonsai","observed":8,"declared":8,"pages":1},{"id":"search:topiary","observed":0,"declared":0,"pages":0},{"id":"search:wreath","observed":61,"declared":61,"pages":1},{"id":"search:garland","observed":53,"declared":53,"pages":1},{"id":"search:teardrop","observed":0,"declared":0,"pages":0},{"id":"search:swag","observed":3,"declared":3,"pages":1},{"id":"search:hanging plant","observed":11,"declared":11,"pages":1},{"id":"search:hanging basket","observed":6,"declared":6,"pages":1},{"id":"search:maple","observed":8,"declared":8,"pages":1},{"id":"search:harvest","observed":85,"declared":85,"pages":1},{"id":"search:autumn","observed":76,"declared":76,"pages":1},{"id":"search:Easter","observed":2,"declared":2,"pages":1},{"id":"directory:Home & Furniture > Home Accessories > Vases & Artificial Flowers","observed":96,"declared":96},{"id":"directory:Home & Furniture > Trending > Harvest","observed":67,"declared":67},{"id":"directory:Garden > Planters > Hanging Baskets","observed":1,"declared":1}],"paletteReferences":{"spring":["https://www.rhs.org.uk/education-learning/school-gardening/resources/curriculum-linked/spring-flowers-identification-guide","https://www.flowerbx.com/seasons-best/spring"],"autumn":["https://www.interflora.co.uk/blog/flower-guides/autumn-flowers","https://corporate.dunelm.com/media/5oilqegb/dunelm-fy24-prelims.pdf"]},"products":{"spring":69,"autumn":2},"knownSkus":["297350","3672941","376996","377010","3803481","3803482","3807161","3807162","380727","389250","399951","404026","405612","405613","405634","413340","415893","415911","415913","418071","4180771","4180772","4180791","4180792","418080","4180811","4180812","418083","418084","418089","418093","418097","4180971","418104","418105","418108","418116","418118","418131","420336","423824","423835","423997","425451","426110","428734","428739","4287451","4287452","428802","428805","430030","430032","430038","4300381","430046","430049","430082","430297","430340","430362","430363","430364","430458","431789","434850","435904","435910","435997","435999","436001","436004","436013","436014","436016","436018","436098","436099","436100","436108","436115","436118","436119","436141","436142","436143","436144","436158","436159","436160","436161","436524","436529","436530","437026","437035","437039","437045","4370522","437054","437055","437066","437067","437069","4370711","4370712","4370721","4370722","4370741","4370742","437096","437110","437131","437188","439951","439958","439960","439961","439980","439982","4400231","4400232","440026","440027"],"seen":{},"unresolvedNew":{}}
+{
+  "observedAt": "2026-12-07T22:02:33.693Z",
+  "complete": true,
+  "automaticArrivalChecks": true,
+  "sourceFamilies": 363,
+  "uniqueInStockSkus": 123,
+  "photoRequests": 3,
+  "firecrawlCredits": 0,
+  "pending": 0,
+  "pendingCases": [],
+  "galleryGaps": [],
+  "sourceGaps": 0,
+  "directoryCoverage": [
+    {
+      "id": "search:artificial",
+      "observed": 143,
+      "declared": 143,
+      "pages": 2
+    },
+    {
+      "id": "search:faux",
+      "observed": 140,
+      "declared": 140,
+      "pages": 2
+    },
+    {
+      "id": "search:foliage",
+      "observed": 68,
+      "declared": 68,
+      "pages": 1
+    },
+    {
+      "id": "search:flowers",
+      "observed": 135,
+      "declared": 135,
+      "pages": 2
+    },
+    {
+      "id": "search:flower stem",
+      "observed": 9,
+      "declared": 9,
+      "pages": 1
+    },
+    {
+      "id": "search:flower bouquet",
+      "observed": 2,
+      "declared": 2,
+      "pages": 1
+    },
+    {
+      "id": "search:potted plant",
+      "observed": 3,
+      "declared": 3,
+      "pages": 1
+    },
+    {
+      "id": "search:succulent",
+      "observed": 19,
+      "declared": 19,
+      "pages": 1
+    },
+    {
+      "id": "search:bonsai",
+      "observed": 8,
+      "declared": 8,
+      "pages": 1
+    },
+    {
+      "id": "search:topiary",
+      "observed": 0,
+      "declared": 0,
+      "pages": 0
+    },
+    {
+      "id": "search:wreath",
+      "observed": 61,
+      "declared": 61,
+      "pages": 1
+    },
+    {
+      "id": "search:garland",
+      "observed": 53,
+      "declared": 53,
+      "pages": 1
+    },
+    {
+      "id": "search:teardrop",
+      "observed": 0,
+      "declared": 0,
+      "pages": 0
+    },
+    {
+      "id": "search:swag",
+      "observed": 3,
+      "declared": 3,
+      "pages": 1
+    },
+    {
+      "id": "search:hanging plant",
+      "observed": 11,
+      "declared": 11,
+      "pages": 1
+    },
+    {
+      "id": "search:hanging basket",
+      "observed": 6,
+      "declared": 6,
+      "pages": 1
+    },
+    {
+      "id": "search:maple",
+      "observed": 8,
+      "declared": 8,
+      "pages": 1
+    },
+    {
+      "id": "search:harvest",
+      "observed": 85,
+      "declared": 85,
+      "pages": 1
+    },
+    {
+      "id": "search:autumn",
+      "observed": 76,
+      "declared": 76,
+      "pages": 1
+    },
+    {
+      "id": "search:Easter",
+      "observed": 2,
+      "declared": 2,
+      "pages": 1
+    },
+    {
+      "id": "directory:Home & Furniture > Home Accessories > Vases & Artificial Flowers",
+      "observed": 96,
+      "declared": 96
+    },
+    {
+      "id": "directory:Home & Furniture > Trending > Harvest",
+      "observed": 67,
+      "declared": 67
+    },
+    {
+      "id": "directory:Garden > Planters > Hanging Baskets",
+      "observed": 1,
+      "declared": 1
+    }
+  ],
+  "paletteReferences": {
+    "spring": [
+      "https://www.rhs.org.uk/education-learning/school-gardening/resources/curriculum-linked/spring-flowers-identification-guide",
+      "https://www.flowerbx.com/seasons-best/spring"
+    ],
+    "autumn": [
+      "https://www.interflora.co.uk/blog/flower-guides/autumn-flowers",
+      "https://corporate.dunelm.com/media/5oilqegb/dunelm-fy24-prelims.pdf"
+    ]
+  },
+  "products": {
+    "spring": 69,
+    "autumn": 3
+  },
+  "knownSkus": [
+    "297350",
+    "3672941",
+    "376996",
+    "377010",
+    "3803481",
+    "3803482",
+    "3807161",
+    "3807162",
+    "380727",
+    "389250",
+    "399951",
+    "404026",
+    "405612",
+    "405613",
+    "405634",
+    "413340",
+    "415893",
+    "415911",
+    "415913",
+    "418071",
+    "4180771",
+    "4180772",
+    "4180791",
+    "4180792",
+    "418080",
+    "4180811",
+    "4180812",
+    "418083",
+    "418084",
+    "418089",
+    "418093",
+    "418097",
+    "4180971",
+    "418104",
+    "418105",
+    "418108",
+    "418116",
+    "418118",
+    "418131",
+    "420336",
+    "423824",
+    "423835",
+    "423997",
+    "425451",
+    "426110",
+    "428734",
+    "428739",
+    "4287451",
+    "4287452",
+    "428802",
+    "428805",
+    "430030",
+    "430032",
+    "430038",
+    "4300381",
+    "430046",
+    "430049",
+    "430082",
+    "430297",
+    "430340",
+    "430362",
+    "430363",
+    "430364",
+    "430458",
+    "431789",
+    "434850",
+    "435904",
+    "435910",
+    "435997",
+    "435999",
+    "436001",
+    "436004",
+    "436013",
+    "436014",
+    "436016",
+    "436018",
+    "436098",
+    "436099",
+    "436100",
+    "436108",
+    "436115",
+    "436118",
+    "436119",
+    "436141",
+    "436142",
+    "436143",
+    "436144",
+    "436158",
+    "436159",
+    "436160",
+    "436161",
+    "436524",
+    "436529",
+    "436530",
+    "437026",
+    "437035",
+    "437039",
+    "437045",
+    "4370522",
+    "437054",
+    "437055",
+    "437066",
+    "437067",
+    "437069",
+    "4370711",
+    "4370712",
+    "4370721",
+    "4370722",
+    "4370741",
+    "4370742",
+    "437096",
+    "437110",
+    "437131",
+    "437188",
+    "439951",
+    "439958",
+    "439960",
+    "439961",
+    "439980",
+    "439982",
+    "4400231",
+    "4400232",
+    "440026",
+    "440027"
+  ],
+  "seen": {},
+  "unresolvedNew": {}
+}

@@ -143,6 +143,17 @@
       "green"
     ]
   },
+  "435997": {
+    "season": "autumn",
+    "form": "potted",
+    "colors": [
+      "brown"
+    ],
+    "reviewAuthority": "catalogue-owner",
+    "reason": "Owner-confirmed autumn potted classification for the exact SKU. The official photo shows dark brown pampas in the included ribbed pot.",
+    "sourceContentHash": "99bf5c6705120179aadd5d23a45765d36fc5cd9b44da57d50fc3c8428eb160f0",
+    "imageHash": "7f3c8e8b03df411c3672e6ef1bc309d8658c45c03b19d1b9aeeb8e21221e3902"
+  },
   "435999": {
     "imageHash": "dddd365448d9ac1c08c89400f97f4f9aa903d68e59a014e687c2755bd03fdb38",
     "sourceContentHash": "151f62ae24262f4945d5c599bee6b53a17b0d241555c03f3af7630a4d6eae98e",
