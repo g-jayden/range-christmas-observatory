@@ -12,7 +12,8 @@ const makeDepartments=retailerId=>['spring','autumn'].flatMap(season=>forms.map(
 })));
 export const DU_BOTANICAL_DEPARTMENTS=makeDepartments('du');
 export const BM_BOTANICAL_DEPARTMENTS=makeDepartments('bm');
-export const RETAILER_BOTANICAL_DEPARTMENTS=[...DU_BOTANICAL_DEPARTMENTS,...BM_BOTANICAL_DEPARTMENTS];
+export const ASDA_BOTANICAL_DEPARTMENTS=makeDepartments('asda');
+export const RETAILER_BOTANICAL_DEPARTMENTS=[...DU_BOTANICAL_DEPARTMENTS,...BM_BOTANICAL_DEPARTMENTS,...ASDA_BOTANICAL_DEPARTMENTS];
 const scopes=new Map(RETAILER_BOTANICAL_DEPARTMENTS.map(d=>[d.id,d]));
 export const retailerBotanicalScope=id=>scopes.get(id);
 export const retailerBotanicalRoot=retailerId=>retailerId+'/botanical';

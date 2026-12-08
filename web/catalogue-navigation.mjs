@@ -1,6 +1,7 @@
 import {RETAILER_BOTANICAL_DEPARTMENTS,retailerBotanicalScope} from './du-botanical-model.mjs';
 import {DU_BOTANICAL_LIVE_SCOPES} from './du-botanical-live.mjs';
 import {BM_BOTANICAL_LIVE_SCOPES} from './bm-botanical-live.mjs';
+import {ASDA_BOTANICAL_LIVE_SCOPES} from './asda-botanical-live.mjs';
 import {AUTUMN_AVAILABLE,AUTUMN_DEPARTMENTS,isAutumnScope} from './autumn-model.mjs';
 import {SPRING_AVAILABLE,SPRING_DEPARTMENTS,isSpringScope,collectionForScope} from './spring-model.mjs';
 import {AR_DEPARTMENTS,isArScope} from './ar-model.mjs';
@@ -36,7 +37,7 @@ export const BQ_GROUPS=[{id:'bq-trees',zh:'圣诞树与树饰',en:'Trees & tree 
 export const AR_GROUPS=[{id:'ar-trees',zh:'圣诞树与树饰',en:'Trees & tree decorations',icon:'tree',children:['ar-tree','ar-skirt-stand','ar-baubles','ar-tree-decorations']},{id:'ar-foliage',zh:'圣诞圈与长藤',en:'Wreaths & garlands',icon:'ornament',children:['ar-wreath','ar-garland']},{id:'ar-outdoor',zh:'充气圣诞装饰',en:'Christmas inflatables',icon:'light',children:['ar-inflatables']}];
 export const SPRING_GROUPS=[{id:'spring-botanicals',zh:'春色仿真花与植物',en:'Spring Artificial Flowers & Plants',icon:'tree',children:SPRING_DEPARTMENTS.map(d=>d.id)}];
 export const AUTUMN_GROUPS=[{id:'autumn-botanicals',zh:'秋色仿真花与植物',en:'Autumn Artificial Flowers & Plants',icon:'tree',children:AUTUMN_DEPARTMENTS.map(d=>d.id)}];
-const botanicalLive=new Set([...DU_BOTANICAL_LIVE_SCOPES,...BM_BOTANICAL_LIVE_SCOPES]);
+const botanicalLive=new Set([...DU_BOTANICAL_LIVE_SCOPES,...BM_BOTANICAL_LIVE_SCOPES,...ASDA_BOTANICAL_LIVE_SCOPES]);
 export const botanicalGroups=(retailerId,season)=>{
  const children=RETAILER_BOTANICAL_DEPARTMENTS.filter(d=>d.retailerId===retailerId&&d.season===season&&botanicalLive.has(d.id)).map(d=>d.id);
  return children.length?[{id:retailerId+'-'+season+'-botanicals',zh:(season==='spring'?'春色':'秋色')+'仿真花与植物',en:(season==='spring'?'Spring':'Autumn')+' Artificial Flowers & Plants',icon:'tree',children}]:[];

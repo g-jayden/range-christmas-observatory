@@ -33,6 +33,7 @@ await fs.mkdir('public/du',{recursive:true});for(const name of ['catalogue.json'
 const {publishDuBotanicals,publishRetailerBotanicals}=await import('../server/du-botanical-publication.mjs');
 console.log(JSON.stringify({phase:'Publish verified Dunelm spring and autumn',...await publishDuBotanicals()}));
 console.log(JSON.stringify({phase:'Publish verified B&M spring and autumn',...await publishRetailerBotanicals('bm')}));
+console.log(JSON.stringify({phase:'Publish verified ASDA spring and autumn',...await publishRetailerBotanicals('asda')}));
 const duHash=createHash('sha256').update(await fs.readFile('public/du-model.mjs')).digest('hex').slice(0,12);for(const file of ['catalogue-model.mjs','catalogue-navigation.mjs','dashboard-full.js','controls.js','product.html']){const text=await fs.readFile('public/'+file,'utf8');await fs.writeFile('public/'+file,text.replaceAll("'./du-model.mjs'","'./du-model.mjs?v="+duHash+"'"));}
 await fs.mkdir('public/hb',{recursive:true});for(const name of ['catalogue.json','status.json','reviews.json'])try{await fs.copyFile('web/hb/'+name,'public/hb/'+name)}catch(e){if(e.code!=='ENOENT')throw e;}
 const hbHash=createHash('sha256').update(await fs.readFile('public/hb-model.mjs')).digest('hex').slice(0,12);for(const file of ['catalogue-model.mjs','catalogue-navigation.mjs','dashboard-full.js','controls.js','product.html']){const text=await fs.readFile('public/'+file,'utf8');await fs.writeFile('public/'+file,text.replaceAll("'./hb-model.mjs'","'./hb-model.mjs?v="+hbHash+"'"));}
@@ -67,6 +68,7 @@ for(const page of ['index.html','image-check.html']){
  await fs.writeFile('public/'+page,html);
 }
 for(const name of ['image-collection-authorization.json','paid-native-index.json','native-original-recovery-status.json','asda','product-evidence-health.json','product-evidence-repair.json','browser-image-repair-proof.json','preview-status.json','classified','taxonomy-status.json','taxonomy-audit.json','decorations.json','decorations-status.json','decoration-details','lights.json','lights-status.json','light-details','themes.json','themes-status.json','theme-details'])try{const source='web/'+name;const st=await fs.stat(source);if(st.isDirectory())await fs.cp(source,'public/'+name,{recursive:true});else await fs.copyFile(source,'public/'+name)}catch(e){if(e.code!=='ENOENT')throw e;}
+for(const name of ['source-directory.json','reviews.json','visual-cache.json','state.json'])await fs.rm('public/asda/botanical/'+name,{force:true});
 if(retailerEnabled('bq')){const{publishBqCommittedEvidence}=await import('../server/bq-committed-evidence.mjs');console.log(JSON.stringify({phase:'B&Q derive corrected analysis from saved source without recollection',...await publishBqCommittedEvidence()}));}
 if(retailerEnabled('ar'))await fs.cp('web/ar/details','public/ar/details',{recursive:true});
 const{applyRecoveredRangeGalleryFiles}=await import('../server/range-gallery-recovery.mjs');console.log(JSON.stringify({phase:'Apply independently verified image-only galleries',...await applyRecoveredRangeGalleryFiles('public','web')}));

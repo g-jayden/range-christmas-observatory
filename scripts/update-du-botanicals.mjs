@@ -8,13 +8,16 @@ import {DU_BOTANICAL_POLICY,PALETTE_REFERENCES,duBotanicalText,duBotanicalPhotoD
 import {RETAILER_BOTANICAL_DEPARTMENTS,retailerBotanicalRoot} from '../web/du-botanical-model.mjs';
 import {readBmBotanicalSource} from '../server/bm-botanical-run.mjs';
 import {bmBotanicalProducts} from '../server/bm-botanical-products.mjs';
+import {asdaBotanicalProducts} from '../server/asda-botanical-products.mjs';
+import {asdaAsset,asdaImageProperties,recoverAsdaNativeTiles} from '../server/asda-native-tiles.mjs';
 import {atomicJson} from '../server/sync.mjs';
 
-const bm=process.argv.includes('--bm'),retailerId=bm?'bm':'du',retailer=bm?'B&M':'Dunelm';
+const bm=process.argv.includes('--bm'),asda=process.argv.includes('--asda');
+const retailerId=bm?'bm':asda?'asda':'du',retailer=bm?'B&M':asda?'ASDA · George':'Dunelm',archiveGallery=bm||asda;
 const departments=RETAILER_BOTANICAL_DEPARTMENTS.filter(d=>d.retailerId===retailerId);
 const root='web/'+retailerBotanicalRoot(retailerId),library='images/'+retailerId,work='runtime/'+retailerId+'-botanical';
-const scheduled=process.argv.includes('--scheduled')||!bm&&process.env.DU_BOTANICAL_SCHEDULED==='true';
-const origin=bm?'https://cdn.bmstores.co.uk':'https://images.dunelm.com';
+const scheduled=process.argv.includes('--scheduled')||retailerId==='du'&&process.env.DU_BOTANICAL_SCHEDULED==='true';
+const origin=bm?'https://cdn.bmstores.co.uk':asda?'https://asda.scene7.com':'https://images.dunelm.com';
 const read=(file,fallback)=>fs.readFile(file,'utf8').then(JSON.parse).catch(e=>{if(e.code==='ENOENT')return fallback;throw e;});
 await Promise.all([root,'web/'+library,work].map(dir=>fs.mkdir(dir,{recursive:true})));
 const previous=await read(root+'/state.json',{}),reviewed=await read(root+'/reviews.json',{});
@@ -25,24 +28,42 @@ if(scheduled&&previous.complete&&Date.parse(previous.observedAt)>=cutoff&&
  console.log(retailer+' spring and autumn already verified after 06:00 Beijing');
  process.exit(0);
 }
-const segment=bm?process.env.BM_BOTANICAL_SOURCE_FILE:process.env.DU_BOTANICAL_SOURCE_FILE;
-const directory=segment?await read(segment,null):bm?await readBmBotanicalSource():await collectDuSpring();
-if(!directory||(bm?!directory.complete:!Array.isArray(directory.categories)||directory.categories.length<10))throw Error('Official '+retailer+' botanical directory unavailable or incomplete');
+const segment=bm?process.env.BM_BOTANICAL_SOURCE_FILE:asda?process.env.ASDA_BOTANICAL_SOURCE_FILE:process.env.DU_BOTANICAL_SOURCE_FILE;
+const directory=segment?await read(segment,null):bm?await readBmBotanicalSource():asda?await read(root+'/source-directory.json',null):await collectDuSpring();
+if(!directory||(archiveGallery?!directory.complete:!Array.isArray(directory.categories)||directory.categories.length<10))throw Error('Official '+retailer+' botanical directory unavailable or incomplete');
 if(!directory.complete&&previous.complete)throw Error('Some Dunelm families could not be checked; keep the previous complete publication');
-if(!segment&&!bm)await atomicJson(work+'/source.json',directory);
-const products=bm?bmBotanicalProducts(directory):duBotanicalProducts(directory);
+if(!segment&&!archiveGallery)await atomicJson(work+'/source.json',directory);
+const products=bm?bmBotanicalProducts(directory):asda?asdaBotanicalProducts(directory):duBotanicalProducts(directory);
 const candidates=products.map(product=>({product,text:duBotanicalText(product)})).filter(row=>row.text.disposition==='candidate');
 const imageIndex=await read(work+'/native-index.json',{}),visibleFrames=await read(root+'/visual-cache.json',{}),runIndex=await read(work+'/visual-cache.json',{});
 const visuals={...visibleFrames,...runIndex};
 await fs.mkdir(work+'/candidates',{recursive:true});
 const disk=image=>image.staging||'web/'+image.file;
 const auditDay=directory.observedAt;
-if(bm&&Date.now()-Date.parse(auditDay)>86400000)throw Error('B&M botanical directory is stale');
+if(archiveGallery&&Date.now()-Date.parse(auditDay)>86400000)throw Error(retailer+' botanical directory is stale');
 let cursor=0,verified=0,requests=0;
 const queue=Array.from(new Set(candidates.map(({product})=>product.images[0]).filter(Boolean)));
 const indexed=new Map();
 const digest=value=>botanicalHash(value);
 const save=(file,data)=>atomicJson(file,data);
+const galleryOwners=new Map();
+if(asda)for(const {product} of candidates)for(const frame of product.originalImages)if(!galleryOwners.has(frame.url))galleryOwners.set(frame.url,{product,frame});
+
+async function readAsdaNative(url,response){
+ if(response.ok)return Buffer.from(await response.arrayBuffer());
+ // Scene7 declines a single unscaled response for some large originals.
+ // Use its exact official pixel tiles only when the asset itself is available.
+ if(![400,403].includes(response.status)||!url.endsWith('?scl=1'))return null;
+ const {product,frame}=galleryOwners.get(url)||{};
+ if(!product)return null;
+ const headers=await fetch(asdaAsset(url)+'?req=imageprops,text',{signal:AbortSignal.timeout(20000)});
+ if(!headers.ok)return null;
+ const properties=asdaImageProperties(await headers.text());
+ if(Math.max(properties.width,properties.height)<=2000)return null;
+ const result=await recoverAsdaNativeTiles({...product,images:[frame.thumbnail]},{thumbnailUrl:frame.thumbnail,sourceFingerprint:product.detailEvidence.sourceContentHash});
+ return result.bytes;
+}
+
 async function nativeImage(url){
  if(indexed.has(url))return indexed.get(url);
  const promise=(async()=>{
@@ -60,8 +81,8 @@ async function nativeImage(url){
    try{
     const response=await fetch(url,{signal:AbortSignal.timeout(20000),headers:old&&saved.etag?{'If-None-Match':saved.etag}:undefined});
     if(response.status===304&&old)return imageIndex[url]={...saved,checkedAt:new Date().toISOString()};
-    if(!response.ok)throw Object.assign(Error(retailer+' photo HTTP '+response.status),{status:response.status});
-    const bytes=Buffer.from(await response.arrayBuffer());
+    const bytes=asda?await readAsdaNative(url,response):response.ok?Buffer.from(await response.arrayBuffer()):null;
+    if(!bytes)throw Object.assign(Error(retailer+' photo HTTP '+response.status),{status:response.status});
     const {width,height,format}=await sharp(bytes).metadata(),extension=format==='jpeg'?'jpg':format;
     if(!(width>=100&&height>=100)||!['jpg','png','webp','avif'].includes(extension))throw Error(retailer+' photo response not a usable gallery image');
     const hash=digest(bytes),file=library+'/'+hash+'.'+extension;
@@ -106,7 +127,7 @@ const assess=(text,image)=>{
 };
 const alternateCandidates=candidates.filter(({product,text})=>product.images.length>1&&
  (reviewed[product.sku]?.imageHash&&imageIndex[product.images[0]]?.hash!==reviewed[product.sku].imageHash||
- (bm||['exact-source-photo-missing','source-body-and-image-inconclusive'].includes(assess(text,imageIndex[product.images[0]]).reason))));
+ (archiveGallery||['exact-source-photo-missing','source-body-and-image-inconclusive'].includes(assess(text,imageIndex[product.images[0]]).reason))));
 let recoveryCursor=0;
 await Promise.all(Array.from({length:6},async()=>{
  while(recoveryCursor<alternateCandidates.length){
@@ -123,7 +144,7 @@ for(const {product:p} of candidates)if(previous.complete&&p.sourceNew&&!previous
 for(const {product:p,text} of candidates){
  const main=imageIndex[p.images[0]],alt=imageIndex[p.images[1]];
  let image=main||alt,decision=assess(text,image);
- if(alt&&(decision.disposition!=='include'||bm&&(visuals[main?.hash]?.quality?.detail||0)>.5)){
+ if(alt&&(decision.disposition!=='include'||archiveGallery&&(visuals[main?.hash]?.quality?.detail||0)>.5)){
   const alternate=assess(text,alt);
   if(alternate.disposition==='include'){image=alt;decision=alternate;}
  }
@@ -146,7 +167,7 @@ for(const {product:p,text} of candidates){
   cachedImageUrl:image.file,originalImageUrl:image.sourceUrl,originalCachedImageUrl:image.file,
   imageCacheEvidence:{sourceUrl:image.sourceUrl,sha256:image.hash,observedAt:image.checkedAt,width:image.width,height:image.height},
   originalImageEvidence:{sourceUrl:image.sourceUrl,sha256:image.hash,observedAt:image.checkedAt,width:image.width,height:image.height},
-  springAudit:season==='spring'?{disposition:'include',reason:decision.reason}:undefined,botanicalAudit:{version:bm?'bm-botanical-season-and-offered-form-v1':DU_BOTANICAL_POLICY,
+  springAudit:season==='spring'?{disposition:'include',reason:decision.reason}:undefined,botanicalAudit:{version:archiveGallery?retailerId+'-botanical-season-and-offered-form-v1':DU_BOTANICAL_POLICY,
    disposition:'include',reason:decision.reason,imageHash:image.hash,sourceContentHash:p.detailEvidence.sourceContentHash},
   classificationEvidence:{imageChecked:true,requiresReview:false,reason:decision.reason},springNativePhotoVerified:season==='spring',visualEvidence:{...visual,sourceUrl:image.sourceUrl},
   colorValues:review?.colors&&reviewImage===image?review.colors:botanicalColours(p.sourceColour,visual,visual.palette),newStatus:p.sourceNew});
@@ -158,8 +179,8 @@ for(const {product:p,text} of candidates){
   p.firstNewObservedAt=unresolvedNew[p.sku];p.arrivalEvidence='observed-after-baseline';
  }
  if(image.staging)await fs.copyFile(image.staging,'web/'+image.file);
- if(bm){
-  const gallery=await Promise.all(p.originalImages.map(g=>nativeImage(g.url)));
+ if(archiveGallery){
+  const gallery=await Promise.all(p.originalImages.map(g=>asda&&g.url!==image.sourceUrl?imageIndex[g.url]:nativeImage(g.url)));
   const missing=p.originalImages.filter((_,i)=>!gallery[i]).map(g=>g.url);
   if(missing.length)galleryGaps.push({sku:p.sku,urls:missing});
   p.originalImages=await Promise.all(p.originalImages.map(async(g,i)=>{
@@ -188,10 +209,10 @@ for(const sku of Object.keys(unresolvedNew))if(!sourceSkus.has(sku))delete unres
 const photoIndex=Object.fromEntries(selected);
 await save(root+'/visual-cache.json',{photoIndex,...Object.fromEntries([...selected.values()].map(p=>[p.hash,visuals[p.hash]]))});
 await save(work+'/pending.json',pending);
-const state={observedAt:auditDay,complete:directory.complete,automaticArrivalChecks:scheduled,sourceFamilies:bm?directory.rows.length:directory.products.length,uniqueInStockSkus:products.length,
+const state={observedAt:auditDay,complete:directory.complete,automaticArrivalChecks:scheduled,sourceFamilies:archiveGallery?directory.rows.length:directory.products.length,uniqueInStockSkus:products.length,
  seasonalSourceExclusions:directory.excludedFamilies?.length,sourceRequests:directory.sourceRequests,photoRequests:requests,firecrawlCredits:0,
  pending:pending.length,pendingCases:pending.map(({sku,reason})=>({sku,reason})),galleryGaps,sourceGaps:directory.errors?.length||0,
- directoryCoverage:bm?directory.coverage:directory.categories.map(c=>({id:c.id,expected:c.declared,observed:c.rows.length,pages:c.pages})),paletteReferences:PALETTE_REFERENCES,products:{spring:kept.spring.length,autumn:kept.autumn.length},
+ directoryCoverage:archiveGallery?directory.coverage:directory.categories.map(c=>({id:c.id,expected:c.declared,observed:c.rows.length,pages:c.pages})),paletteReferences:PALETTE_REFERENCES,products:{spring:kept.spring.length,autumn:kept.autumn.length},
  knownSkus:[...new Set([...(previous.knownSkus||[]),...sourceSkus])].sort(),seen,unresolvedNew};
 await save(root+'/state.json',state);
 await save(work+'/published-images.json',[...new Set([...selected.values()].map(p=>p.file))]);

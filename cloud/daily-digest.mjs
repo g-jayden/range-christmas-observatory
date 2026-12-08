@@ -1,3 +1,4 @@
+import {isAsdaBotanicalScope} from './asda-botanical-sync.mjs';
 import{COMMITTED_RETAILERS,hasCommittedRetailerSource}from'./retailer-published.mjs';
 import {isAutumnScope} from '../web/autumn-model.mjs';
 import {unrelatedProductPhoto} from '../web/sku-source-policy.mjs';
@@ -23,7 +24,7 @@ function digestIdentity(product){
   product.firstDetectedAt||product.detectedAt||product.firstNewObservedAt]);
 }
 
-const digestMonitorKey=product=>independentRetailer(product)?product.retailerId+'-monitor':product.collectionId==='autumn'?'autumn-monitor':product.collectionId==='spring'?'spring-monitor':'monitor';
+const digestMonitorKey=product=>isAsdaBotanicalScope(product.department)?'asda-botanical-monitor':independentRetailer(product)?product.retailerId+'-monitor':product.collectionId==='autumn'?'autumn-monitor':product.collectionId==='spring'?'spring-monitor':'monitor';
 const monitorObservation=(monitor,key)=>key==='monitor'?monitor?.lastDiscoverySuccess:monitor?.observedAt;
 async function currentDigestProducts(db,day){
  const products=new Map([...(await db.list({prefix:'event/'})),...(await db.list({prefix:'pending/'}))]
@@ -71,7 +72,12 @@ export async function reconcileDigestInventory(db,{planId,fingerprint,revision,a
 const eligible=(sub,p)=>!unrelatedProductPhoto(p)&&!p.unavailableSince&&(!p.taxonomyAudit||p.taxonomyAudit.disposition==='include')&&sub.scopes.some(s=>!independentRetailer(p)&&s===p.kind||(p.departmentIds||[p.department]).includes(s))&&Date.parse(sub.confirmedAt)<=Date.parse(p.firstDetectedAt||p.detectedAt||p.firstNewObservedAt);
 export async function digestSourceBarrier(db,scopes,now=Date.now()){
  const day=dayAt(now),start=Date.parse(day+'T06:00:00+08:00'),waiting=[];
- for(const id of new Set(scopes.map(s=>isSpringScope(s)?'spring':isAutumnScope(s)?'autumn':retailerForScope(s)))){const m=await db.get(id==='the-range'?'monitor':id+'-monitor'),at=id==='the-range'?m?.lastDiscoverySuccess:m?.observedAt;
+ if(scopes.some(isAsdaBotanicalScope)){
+  const m=await db.get('asda-botanical-monitor'),at=Date.parse(m?.observedAt);
+  if(m?.collectionComplete!==true||!/^[a-f0-9]{40}$/.test(m.committedRevision||'')||!(at>=start&&at<=now))
+   waiting.push({retailerId:'asda',collection:'botanical',lastVerifiedSourceAt:m?.observedAt||null});
+ }
+ for(const id of new Set(scopes.filter(s=>!isAsdaBotanicalScope(s)).map(s=>isSpringScope(s)?'spring':isAutumnScope(s)?'autumn':retailerForScope(s)))){const m=await db.get(id==='the-range'?'monitor':id+'-monitor'),at=id==='the-range'?m?.lastDiscoverySuccess:m?.observedAt;
   if(COMMITTED_RETAILERS.includes(id)&&!hasCommittedRetailerSource(m)||['nx','jl'].includes(id)&&(!m?.automaticArrivalChecks||m.collectionComplete!==true||!/^[a-f0-9]{40}$/.test(m.committedRevision||''))||id==='autumn'&&(!m?.automaticArrivalChecks||m.collectionComplete!==true||!/^[a-f0-9]{40}$/.test(m.committedRevision||'')||m.evidencePending!==0)||id==='spring'&&m?.contract===SPRING_MONITOR_CONTRACT&&(!m.automaticArrivalChecks||m.collectionComplete!==true||!/^[a-f0-9]{40}$/.test(m.committedRevision||'')||m.evidencePending!==0)||!Number.isFinite(Date.parse(at))||Date.parse(at)<(['nx','jl'].includes(id)?Date.parse(day+'T06:00:00+08:00'):start)||Date.parse(at)>now)waiting.push({retailerId:id,lastVerifiedSourceAt:at||null});
  }
  return {ready:!waiting.length,day,waiting};

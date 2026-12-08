@@ -1,3 +1,4 @@
+import {isAsdaBotanicalScope,syncAsdaBotanicals} from './asda-botanical-sync.mjs';
 import {BM_BOTANICAL_DEPARTMENTS,DU_BOTANICAL_DEPARTMENTS,duBotanicalScope,retailerBotanicalScope} from '../web/du-botanical-model.mjs';
 import {dispatchAutumnDue,syncAutumnInventory} from './autumn-sync.mjs';
 import{syncSpring,dispatchSpringDue}from'./spring-sync.mjs';
@@ -428,15 +429,18 @@ export class Control{
     for(const [key,p]of await this.db.list({prefix:'pending/ms:'})){if(!current.get(storageSku(p))?.inStock&&!p.unavailableSince)await this.db.put(key,{...p,unavailableSince:now});}
     if(!baseline)await this.db.put('baseline/ms-christmas-v1',{observedAt:b.observedAt,products:b.products.length});await recordRetailerScan(this.db,'ms',{observedAt:b.observedAt,scanned:b.products.length,checkedAt:now,collectionComplete:b.complete===true});return response({ownerSubscriptionConfigured:Boolean(await this.db.get('ms-owner-opt-in')),baselineReady:true,candidates:[...(await this.db.list({prefix:'pending/ms:'})).values()].filter(p=>!p.unavailableSince)});
    }
+   if(route==='/internal/asda-botanical-sync'&&req.method==='POST'){
+    return response(await syncAsdaBotanicals(this.db,await req.json(),{ownerId:this.env.OWNER_SUBSCRIPTION_ID||this.env.ASDA_OWNER_SUBSCRIPTION_ID,verifyProductUrl}));
+   }
    if(route==='/internal/asda-sync'&&req.method==='POST'){
     const b=await req.json();if(!Array.isArray(b.products))throw Error('Invalid ASDA scan');const baseline=await this.db.get('baseline/asda-christmas-v1'),now=new Date().toISOString();
-    const ownerId=this.env.ASDA_OWNER_SUBSCRIPTION_ID;if(/^[a-f0-9]{64}$/.test(ownerId||'')&&!await this.db.get('asda-owner-opt-in')){const sub=await this.db.get('sub/'+ownerId);if(sub?.confirmedAt){sub.scopes=[...new Set([...sub.scopes,...allowedScopes.filter(s=>s.startsWith('asda-'))])];await this.db.put('sub/'+ownerId,sub);await this.db.put('asda-owner-opt-in',now);}}
+    const ownerId=this.env.ASDA_OWNER_SUBSCRIPTION_ID;if(/^[a-f0-9]{64}$/.test(ownerId||'')&&!await this.db.get('asda-owner-opt-in')){const sub=await this.db.get('sub/'+ownerId);if(sub?.confirmedAt){sub.scopes=[...new Set([...sub.scopes,...allowedScopes.filter(s=>s.startsWith('asda-')&&!isAsdaBotanicalScope(s))])];await this.db.put('sub/'+ownerId,sub);await this.db.put('asda-owner-opt-in',now);}}
     for(const p of b.products){if(p.retailerId!=='asda'||!/^\d{8,12}$/.test(p.sku)||!(p.departmentIds||[]).every(id=>id.startsWith('asda-')&&allowedScopes.includes(id)))throw Error('Invalid ASDA identity');verifyProductUrl(p);const k=storageSku(p);
      if(!baseline)await this.db.put('seen/'+k,true);
      else if(!await this.db.get('seen/'+k)&&p.inStock&&p.arrivalEvidence==='observed-after-baseline'&&!await this.db.get('pending/'+k))await this.db.put('pending/'+k,{...p,newStatus:true,firstDetectedAt:p.firstNewObservedAt||now});
     }
     if(!baseline&&b.complete===true)await this.db.put('baseline/asda-christmas-v1',{observedAt:b.observedAt,products:b.products.length});
-    await recordRetailerScan(this.db,'asda',{observedAt:b.observedAt,scanned:b.products.length,checkedAt:now,collectionComplete:b.complete===true});return response({ownerSubscriptionConfigured:Boolean(await this.db.get('asda-owner-opt-in')),baselineReady:Boolean(baseline)||b.complete===true,candidates:[...(await this.db.list({prefix:'pending/asda:'})).values()]});
+    await recordRetailerScan(this.db,'asda',{observedAt:b.observedAt,scanned:b.products.length,checkedAt:now,collectionComplete:b.complete===true});return response({ownerSubscriptionConfigured:Boolean(await this.db.get('asda-owner-opt-in')),baselineReady:Boolean(baseline)||b.complete===true,candidates:[...(await this.db.list({prefix:'pending/asda:'})).values()].filter(p=>!isAsdaBotanicalScope(p.department))});
    }
    if(route==='/internal/asda-subscription'&&req.method==='POST'){
     const b=await req.json(),id=String(b.subscriptionId||'');if(!/^[a-f0-9]{64}$/.test(id))throw Error('Invalid confirmed subscription identity');const sub=await this.db.get('sub/'+id);if(!sub?.confirmedAt)return response({error:'Existing confirmed subscription required'},409);

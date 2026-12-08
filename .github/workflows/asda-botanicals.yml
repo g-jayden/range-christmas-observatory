@@ -1,0 +1,91 @@
+name: ASDA spring and autumn botanicals
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/asda-botanicals.yml'
+  workflow_dispatch:
+    inputs:
+      refreshDetails:
+        description: Recheck missing or expired exact offer details
+        type: boolean
+        default: false
+  schedule:
+    - cron: '3,23 22 * * *'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: range-asda-botanicals
+  cancel-in-progress: false
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    env:
+      FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+      CONTROL_API_URL: ${{ vars.CONTROL_API_URL }}
+      CONTROL_TOKEN: ${{ secrets.CONTROL_TOKEN }}
+      EVIDENCE_ISOLATE_WORKTREE: '1'
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/web/images/
+            !/web/reports/
+            !/web/mail-assets/
+            !/web/bq/paid-source-checkpoints/
+            !/web/bq/source-billing-history/
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/test-asda-botanicals.mjs
+      - uses: actions/cache@v6.1.0
+        with:
+          path: runtime/models
+          key: local-clip-vit-base-patch32-q8-v1
+      - run: node scripts/hydrate-current-previews.mjs --retailer=asda
+      - name: Observe complete official spring and autumn catalogues
+        env:
+          REFRESH_DETAILS: ${{ inputs.refreshDetails == true && 'true' || 'false' }}
+        run: |
+          if [ "$REFRESH_DETAILS" = true ]; then
+            node scripts/collect-asda-botanicals.mjs --refresh-details
+          else
+            node scripts/collect-asda-botanicals.mjs
+          fi
+      - name: Classify exact ASDA products with their own source photos
+        run: node scripts/update-du-botanicals.mjs --asda --scheduled
+      - name: Archive official catalogue counts and pending reviews
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: asda-seasonal-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            web/asda/botanical/
+            runtime/asda-botanical/pending.json
+          retention-days: 3
+          if-no-files-found: warn
+      - name: Save the verified seasonal catalogue
+        id: saved
+        if: success()
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          mkdir -p web/images/asda
+          git add --sparse -- web/asda/botanical web/images/asda web/collection-ledger.json
+          git diff --cached --quiet || git commit -m "Save verified ASDA spring and autumn botanicals [skip ci]"
+          node scripts/push-evidence.mjs
+      - name: Register the single consolidated NEW digest inventory
+        run: node scripts/confirm-asda-botanical-scan.mjs
+      - name: Publish the saved catalogue without additional source requests
+        if: always() && steps.saved.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/request-retailer-site-publish.mjs asda

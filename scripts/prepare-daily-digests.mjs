@@ -32,7 +32,7 @@ async function exactProduct(candidate){
   if(p?.detailsUrl)p=mergeReportProduct(p,(await json(p.detailsUrl,root))[p.sku]);
  }
  if(!p)throw Error('Current exact product absent: '+id+':'+candidate.sku);
- if(id==='asda'||id==='du'&&!retailerBotanicalFile(dep))applySavedRetailerReview(p,(await json(id+'/reviews.json'))[p.sku],id);
+ if(['asda','du'].includes(id)&&!retailerBotanicalFile(dep))applySavedRetailerReview(p,(await json(id+'/reviews.json'))[p.sku],id);
  if(id==='nx'){
   const review=(await json('nx/review-amendments-20261123.json').catch(e=>{if(e.code==='ENOENT')return{};throw e;}))[p.sku];
   const sourceFingerprint=createHash('sha256').update(JSON.stringify([p.baseName,p.sourceDescription,p.specifications])).digest('hex');

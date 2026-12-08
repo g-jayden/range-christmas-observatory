@@ -1,3 +1,4 @@
+import {retailerBotanicalFile} from '../web/du-botanical-model.mjs';
 import {productRetailer} from '../web/product-facts.mjs';
 
 const fresh=(observedAt,cutoff,detected,now)=>{
@@ -25,6 +26,12 @@ export async function proveDigestCatalogueAbsence(product,{read,day,now=Date.now
   const groups=[Object.values(trees.sources||{}),[decorations.source],Object.values(lights.sources||{}),Object.values(themes.sources||{})];
   if(groups.some((audits,i)=>audits.length!==[7,1,7,6][i]||audits.some(a=>!completeRows(a)||contains(a.records))))return null;
   observedAt=parts.map(part=>part.observedAt).sort()[0];
+ }else if(id==='asda'&&retailerBotanicalFile(product.department)){
+  const [catalogue,directory]=await Promise.all([read(retailerBotanicalFile(product.department)),read('asda/botanical/source-directory.json')]);
+  if(directory.complete!==true||catalogue.collectionComplete!==true||!catalogue.baselineReady||!isFresh(directory.observedAt)||
+    directory.observedAt!==catalogue.observedAt||!directory.coverage?.length||directory.coverage.some(x=>x.declared!==x.observed)||
+    catalogue.products.some(p=>matchesSku(p,sku))||contains(directory))return null;
+  observedAt=directory.observedAt;
  }else if(['asda','hb','mt'].includes(id)){
   const [catalogue,directory]=await Promise.all([read(id+'/catalogue.json'),read(id+'/source-directory.json')]);
   if(!catalogue.baselineReady||!isFresh(catalogue.observedAt)||!isFresh(directory.observedAt)||
