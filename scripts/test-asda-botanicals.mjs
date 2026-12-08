@@ -3,6 +3,7 @@ import {asdaBotanicalProducts} from '../server/asda-botanical-products.mjs';
 import {duBotanicalText} from '../server/du-botanical-policy.mjs';
 import {ASDA_BOTANICAL_DEPARTMENTS} from '../web/du-botanical-model.mjs';
 import {inDepartment,isToday} from '../web/catalogue-model.mjs';
+import {dispatchAsdaBotanicalsDue} from '../cloud/asda-clock.mjs';
 import {syncAsdaBotanicals} from '../cloud/asda-botanical-sync.mjs';
 import {digestSourceBarrier} from '../cloud/daily-digest.mjs';
 import {asdaGroceryResults} from '../server/asda-grocery-botanicals.mjs';
@@ -46,4 +47,15 @@ assert.equal((await digestSourceBarrier(db,['asda-tree'],now.getTime())).ready,f
 const next={...product,sku:products[1].sku,sourceUrl:products[1].sourceUrl,arrivalEvidence:'observed-after-baseline',firstNewObservedAt:'2026-12-08T23:00:00Z'};
 assert.equal((await syncAsdaBotanicals(db,{...scan,observedAt:next.firstNewObservedAt,products:[product,next]},options)).queued,1);
 assert.equal((await syncAsdaBotanicals(db,{...scan,observedAt:next.firstNewObservedAt,products:[product,next]},options)).queued,0);
+const clockOptions={storage:db,env:{GITHUB_DISPATCH_TOKEN:'fixture'},now:now.getTime(),fetcher:async (url,request)=>{
+ assert(url.endsWith('/asda-botanicals.yml/dispatches'));
+ assert.deepEqual(JSON.parse(request.body),{ref:'main',inputs:{refreshDetails:false}});
+ return new Response(null,{status:204});
+}};
+assert.equal((await dispatchAsdaBotanicalsDue(clockOptions)).due,false,'Current committed inventory requires no source request');
+await db.put('asda-botanical-monitor',{collectionComplete:true,committedRevision:'f'.repeat(40),observedAt:'2026-12-08T21:41:00Z'});
+assert.equal((await dispatchAsdaBotanicalsDue({...clockOptions,now:Date.parse('2026-12-08T22:34:00Z')})).due,false);
+assert.equal((await dispatchAsdaBotanicalsDue({...clockOptions,productionQueue:{independentActive:[{path:'.github/workflows/asda-botanicals.yml'}]}})).sameRetailerBusy,true);
+assert.equal((await dispatchAsdaBotanicalsDue(clockOptions)).dispatched,true);
+assert.equal((await dispatchAsdaBotanicalsDue(clockOptions)).bounded,true);
 console.log('ASDA seasonal size, native SKU identity, Christmas and empty-planter exclusion, independent inventory gate and unique consolidated NEW event passed');
