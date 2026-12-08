@@ -6,7 +6,7 @@ const christmas={
  isComplete:hasCommittedRetailerSource,inputs:{rebuildOnly:false}
 };
 const botanicals={
- id:'asda-botanicals',baseline:'asda-botanical-v1',monitor:'asda-botanical-monitor',minutes:395,
+ id:'asda-botanicals',baseline:'asda-botanical-v1',monitor:'asda-botanical-monitor',minutes:370,
  isComplete:source=>source?.collectionComplete===true&&/^[a-f0-9]{40}$/.test(source.committedRevision||''),
  inputs:{refreshDetails:false}
 };

@@ -54,7 +54,7 @@ const clockOptions={storage:db,env:{GITHUB_DISPATCH_TOKEN:'fixture'},now:now.get
 }};
 assert.equal((await dispatchAsdaBotanicalsDue(clockOptions)).due,false,'Current committed inventory requires no source request');
 await db.put('asda-botanical-monitor',{collectionComplete:true,committedRevision:'f'.repeat(40),observedAt:'2026-12-08T21:41:00Z'});
-assert.equal((await dispatchAsdaBotanicalsDue({...clockOptions,now:Date.parse('2026-12-08T22:34:00Z')})).due,false);
+assert.equal((await dispatchAsdaBotanicalsDue({...clockOptions,now:Date.parse('2026-12-08T22:09:00Z')})).due,false);
 assert.equal((await dispatchAsdaBotanicalsDue({...clockOptions,productionQueue:{independentActive:[{path:'.github/workflows/asda-botanicals.yml'}]}})).sameRetailerBusy,true);
 assert.equal((await dispatchAsdaBotanicalsDue(clockOptions)).dispatched,true);
 assert.equal((await dispatchAsdaBotanicalsDue(clockOptions)).bounded,true);
