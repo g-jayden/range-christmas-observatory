@@ -23,7 +23,7 @@ export function asdaPreviouslyExcludedOffer(product,review){
   !review.sourceListingHash||review.sourceListingHash!==product.detailEvidence?.sourceListingHash)return false;
  try{
   const reviewedAsset=asdaAsset(review.imageUrl);
-  return product.images.some(url=>asdaAsset(url)===reviewedAsset);
+  return !product.images.includes(review.imageUrl)&&product.images.some(url=>asdaAsset(url)===reviewedAsset);
  }catch{return false;}
 }
 
