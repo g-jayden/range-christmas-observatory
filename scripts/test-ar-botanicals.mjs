@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import {arBotanicalProduct} from '../server/ar-botanical-products.mjs';
+import {duBotanicalText} from '../server/du-botanical-policy.mjs';
+import {AR_BOTANICAL_DEPARTMENTS} from '../web/du-botanical-model.mjs';
+import {syncIndependentBotanicals} from '../cloud/asda-botanical-sync.mjs';
+import {digestSourceBarrier} from '../cloud/daily-digest.mjs';
+import {arBotanicalOfferFromDetail} from '../server/ar-botanical-source.mjs';
+
+const at='2026-12-10T22:35:00Z',now=new Date('2026-12-10T23:05:00Z');
+const listing={sku:'8389613',name:'Artificial Pink Tulips In White Ceramic Pot - 30cm',price:16,listedAt:at,deliverable:true,
+ imageUrl:'https://media.4rgos.it/s/Argos/8389613_R_SET/1'};
+const p=arBotanicalProduct(listing);
+assert.equal(p.sourceDetailMode,'listing-photo-and-price');
+assert.equal(p.priceGBP,16);
+assert.equal(duBotanicalText(p).form,'potted');
+assert(duBotanicalText(p).springMotif);
+assert.equal(arBotanicalProduct({...listing,name:'Faux Christmas Wreath'}),null);
+assert.equal(AR_BOTANICAL_DEPARTMENTS.length,12);
+const autumn=arBotanicalProduct({...listing,name:'Faux Autumnal Wreath'});
+assert(duBotanicalText(autumn).explicitAutumn);
+assert.equal(duBotanicalText(autumn).form,'wreath');
+const garland=arBotanicalProduct({...listing,name:'Faux Floral Autumn and Halloween Garland'});
+assert(duBotanicalText(garland).explicitAutumn);
+assert.equal(duBotanicalText(garland).form,'garland');
+assert.equal(arBotanicalProduct({...listing,name:'NETTA 6FT 300 LED Indoor Outdoor Cherry Blossom Tree'}),null);
+const stock={sku:listing.sku,structuredProduct:{name:listing.name,offers:{price:'16.00'}},flight:{availability:{deliverable:true}}};
+assert.equal(arBotanicalOfferFromDetail(stock).deliverable,true);
+assert.equal(arBotanicalOfferFromDetail({...stock,flight:{availability:{deliverable:true,globallyOutOfStock:true}}}).deliverable,false);
+const dbValues=new Map(),db={get:async key=>dbValues.get(key),put:async(key,value)=>dbValues.set(key,value),
+ list:async({prefix})=>new Map([...dbValues].filter(([key])=>key.startsWith(prefix))),transaction:async fn=>fn(db)};
+const scope='ar-spring-potted',candidate={...p,department:scope,departmentIds:[scope],collectionId:'spring'};
+const body={complete:true,observedAt:at,committedRevision:'a'.repeat(40),products:[candidate]};
+assert.equal((await syncIndependentBotanicals('ar',db,body,{now})).queued,0);
+assert((await digestSourceBarrier(db,[scope],+now)).ready);
+assert(!(await digestSourceBarrier(db,['ar-tree'],+now)).ready);
+await assert.rejects(syncIndependentBotanicals('ar',db,{...body,products:[{...candidate,sourceUrl:'https://www.argos.co.uk/product/8516747'}]},{now}),/exact SKU link/);
+console.log('Argos exact SKU, source fallback, spring and autumn separation, independent confirmed inventory and no false baseline alert passed');

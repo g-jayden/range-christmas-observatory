@@ -11,17 +11,19 @@ import {bmBotanicalProducts} from '../server/bm-botanical-products.mjs';
 import {asdaBotanicalProducts,asdaPreviouslyExcludedOffer} from '../server/asda-botanical-products.mjs';
 import {asdaAsset,asdaImageProperties,recoverAsdaNativeTiles} from '../server/asda-native-tiles.mjs';
 import {atomicJson} from '../server/sync.mjs';
+import {arBotanicalProduct} from '../server/ar-botanical-products.mjs';
+import {readArBotanicalImage} from '../server/ar-botanical-image.mjs';
 
-const bm=process.argv.includes('--bm'),asda=process.argv.includes('--asda');
-const retailerId=bm?'bm':asda?'asda':'du',retailer=bm?'B&M':asda?'ASDA · George':'Dunelm',archiveGallery=bm||asda;
+const bm=process.argv.includes('--bm'),asda=process.argv.includes('--asda'),ar=process.argv.includes('--ar');
+const retailerId=bm?'bm':asda?'asda':ar?'ar':'du',retailer=bm?'B&M':asda?'ASDA · George':ar?'Argos':'Dunelm',archiveGallery=bm||asda||ar;
 const departments=RETAILER_BOTANICAL_DEPARTMENTS.filter(d=>d.retailerId===retailerId);
 const root='web/'+retailerBotanicalRoot(retailerId),library='images/'+retailerId,work='runtime/'+retailerId+'-botanical';
 const scheduled=process.argv.includes('--scheduled')||retailerId==='du'&&process.env.DU_BOTANICAL_SCHEDULED==='true';
-const origin=bm?'https://cdn.bmstores.co.uk':asda?'https://asda.scene7.com':'https://images.dunelm.com';
+const origin=bm?'https://cdn.bmstores.co.uk':asda?'https://asda.scene7.com':ar?'https://media.4rgos.it':'https://images.dunelm.com';
 const read=(file,fallback)=>fs.readFile(file,'utf8').then(JSON.parse).catch(e=>{if(e.code==='ENOENT')return fallback;throw e;});
 await Promise.all([root,'web/'+library,work].map(dir=>fs.mkdir(dir,{recursive:true})));
 const previous=await read(root+'/state.json',{}),reviewed=await read(root+'/reviews.json',{});
-const initialVisualReviewComplete=asda&&Boolean((await read(root+'/baseline-review.json',null))?.reviewedAt);
+const initialVisualReviewComplete=(asda||ar)&&Boolean((await read(root+'/baseline-review.json',null))?.reviewedAt);
 const now=Date.now(),calendarDay=at=>new Date(Date.parse(at)+28800000).toISOString().slice(0,10);
 const cutoff=Date.parse(calendarDay(new Date(now).toISOString())+'T06:00:00+08:00');
 if(scheduled&&!process.argv.includes('--apply-reviews')&&previous.complete&&Date.parse(previous.observedAt)>=cutoff&&
@@ -29,12 +31,12 @@ if(scheduled&&!process.argv.includes('--apply-reviews')&&previous.complete&&Date
  console.log(retailer+' spring and autumn already verified after 06:00 Beijing');
  process.exit(0);
 }
-const segment=bm?process.env.BM_BOTANICAL_SOURCE_FILE:asda?process.env.ASDA_BOTANICAL_SOURCE_FILE:process.env.DU_BOTANICAL_SOURCE_FILE;
-const directory=segment?await read(segment,null):bm?await readBmBotanicalSource():asda?await read(root+'/source-directory.json',null):await collectDuSpring();
+const segment=bm?process.env.BM_BOTANICAL_SOURCE_FILE:asda?process.env.ASDA_BOTANICAL_SOURCE_FILE:ar?process.env.AR_BOTANICAL_SOURCE_FILE:process.env.DU_BOTANICAL_SOURCE_FILE;
+const directory=segment?await read(segment,null):bm?await readBmBotanicalSource():(asda||ar)?await read(root+'/source-directory.json',null):await collectDuSpring();
 if(!directory||(archiveGallery?!directory.complete:!Array.isArray(directory.categories)||directory.categories.length<10))throw Error('Official '+retailer+' botanical directory unavailable or incomplete');
 if(!directory.complete&&previous.complete)throw Error('Some Dunelm families could not be checked; keep the previous complete publication');
 if(!segment&&!archiveGallery)await atomicJson(work+'/source.json',directory);
-const products=bm?bmBotanicalProducts(directory):asda?asdaBotanicalProducts(directory):duBotanicalProducts(directory);
+const products=bm?bmBotanicalProducts(directory):asda?asdaBotanicalProducts(directory):ar?directory.rows.map(row=>arBotanicalProduct(row,directory.details?.[row.sku])).filter(Boolean):duBotanicalProducts(directory);
 const candidates=products.map(product=>({product,text:duBotanicalText(product)})).filter(row=>row.text.disposition==='candidate');
 const imageIndex=await read(work+'/native-index.json',{}),visibleFrames=await read(root+'/visual-cache.json',{}),runIndex=await read(work+'/visual-cache.json',{});
 const visuals={...visibleFrames,...runIndex};
@@ -81,9 +83,11 @@ async function nativeImage(url){
   for(let attempt=0;attempt<3;attempt++){
    requests++;
    try{
-    const response=await fetch(url,{signal:AbortSignal.timeout(20000),headers:old&&saved.etag?{'If-None-Match':saved.etag}:undefined});
+    const options={headers:old&&saved.etag?{'If-None-Match':saved.etag}:undefined};
+    const native=ar?await readArBotanicalImage(url,options,{sharp}):null;
+    const response=native?.response||await fetch(url,{...options,signal:AbortSignal.timeout(20000)});
     if(response.status===304&&old)return imageIndex[url]={...saved,checkedAt:new Date().toISOString()};
-    const bytes=asda?await readAsdaNative(url,response):response.ok?Buffer.from(await response.arrayBuffer()):null;
+    const bytes=ar?native.bytes:asda?await readAsdaNative(url,response):response.ok?Buffer.from(await response.arrayBuffer()):null;
     if(!bytes)throw Object.assign(Error(retailer+' photo HTTP '+response.status),{status:response.status});
     const {width,height,format}=await sharp(bytes).metadata(),extension=format==='jpeg'?'jpg':format;
     if(!(width>=100&&height>=100)||!['jpg','png','webp','avif'].includes(extension))throw Error(retailer+' photo response not a usable gallery image');
@@ -200,7 +204,7 @@ for(const {product:p,text} of candidates){
  selected.set(image.sourceUrl,publishedImage);
  kept[season].push(p);
 }
-if(asda){
+if(asda||ar){
  const published=[...kept.spring,...kept.autumn],gallery=[...new Set(published.flatMap(p=>p.originalImages.map(g=>g.url)))];
  let nextFrame=0;
  await Promise.all(Array.from({length:8},async()=>{while(nextFrame<gallery.length)await nativeImage(gallery[nextFrame++]);}));
@@ -223,7 +227,7 @@ for(const season of ['spring','autumn']){
  const revision=digest(rows),categoryCounts=Object.fromEntries(departments.filter(d=>d.season===season).map(d=>[d.id,rows.filter(p=>p.department===d.id).length]));
  await save(root+'/'+season+'.json',{retailerId,collectionId:season,sourceUrl:directory.sourceUrl,observedAt:auditDay,baselineReady:true,
   browseReady:rows.length>0,collectionComplete:directory.complete,automaticArrivalChecks:scheduled,revision,
-  ...(asda?{initialVisualReviewComplete}:{}),
+  ...((asda||ar)?{initialVisualReviewComplete}:{}),
   categoryCounts,products:rows});
  console.log(JSON.stringify({phase:retailer+' botanical publication',season,products:rows.length,categoryCounts,revision}));
 }
@@ -236,7 +240,7 @@ await save(work+'/pending.json',pending);
 const state={observedAt:auditDay,complete:directory.complete,automaticArrivalChecks:scheduled,sourceFamilies:archiveGallery?directory.rows.length:directory.products.length,uniqueInStockSkus:products.length,
  seasonalSourceExclusions:directory.excludedFamilies?.length,sourceRequests:directory.sourceRequests,photoRequests:requests,firecrawlCredits:0,
  pending:pending.length,pendingCases:pending.map(({sku,reason})=>({sku,reason})),galleryGaps,sourceGaps:directory.errors?.length||0,
- directoryCoverage:archiveGallery?directory.coverage:directory.categories.map(c=>({id:c.id,expected:c.declared,observed:c.rows.length,pages:c.pages})),paletteReferences:PALETTE_REFERENCES,products:{spring:kept.spring.length,autumn:kept.autumn.length},
+ directoryCoverage:archiveGallery?directory.coverage:directory.categories.map(c=>({id:c.id,expected:c.declared,observed:c.rows.length,pages:c.pages})),paletteReferences:ar?{...PALETTE_REFERENCES,autumn:[...PALETTE_REFERENCES.autumn,'https://thesuffolknest.com/collections/autumn']}:PALETTE_REFERENCES,products:{spring:kept.spring.length,autumn:kept.autumn.length},
  knownSkus:[...new Set([...(previous.knownSkus||[]),...sourceSkus])].sort(),seen,unresolvedNew};
 await save(root+'/state.json',state);
 await save(work+'/published-images.json',[...new Set([...selected.values()].map(p=>p.file))]);
