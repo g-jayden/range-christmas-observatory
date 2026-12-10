@@ -1,4 +1,4 @@
-import {ASDA_BOTANICAL_DEPARTMENTS,BM_BOTANICAL_DEPARTMENTS,DU_BOTANICAL_DEPARTMENTS,retailerBotanicalScope} from './du-botanical-model.mjs';
+import {AR_BOTANICAL_DEPARTMENTS,ASDA_BOTANICAL_DEPARTMENTS,BM_BOTANICAL_DEPARTMENTS,DU_BOTANICAL_DEPARTMENTS,retailerBotanicalScope} from './du-botanical-model.mjs';
 import {AUTUMN_DEPARTMENTS,isAutumnScope} from './autumn-model.mjs';
 import {SPRING_DEPARTMENTS,isSpringScope} from './spring-model.mjs';
 import {isDecorativeCraftSupply,unrelatedProductPhoto} from './sku-source-policy.mjs';
@@ -17,7 +17,7 @@ import {TAXONOMY_VERSION,productBody,offeredObject,objectMemberships,isPublished
 export {isPublishedProduct} from './taxonomy.mjs';
 import {THEME_DEFINITIONS,isThemeScope} from './theme-model.mjs';
 export {THEME_DEFINITIONS,isThemeScope} from './theme-model.mjs';
-export const EXTERNAL_DEPARTMENT_DEFINITIONS={ar:AR_DEPARTMENTS,mt:MT_DEPARTMENTS,bq:BQ_DEPARTMENTS,nx:NX_DEPARTMENTS,jl:JL_DEPARTMENTS,du:[...DU_DEPARTMENTS,...DU_BOTANICAL_DEPARTMENTS],hb:HB_DEPARTMENTS,bm:[...BM_DEPARTMENTS,...BM_BOTANICAL_DEPARTMENTS],asda:[...ASDA_DEPARTMENTS,...ASDA_BOTANICAL_DEPARTMENTS],ms:MS_DEPARTMENTS};
+export const EXTERNAL_DEPARTMENT_DEFINITIONS={ar:AR_DEPARTMENTS,mt:MT_DEPARTMENTS,bq:BQ_DEPARTMENTS,nx:NX_DEPARTMENTS,jl:JL_DEPARTMENTS,du:[...DU_DEPARTMENTS,...DU_BOTANICAL_DEPARTMENTS],hb:HB_DEPARTMENTS,bm:[...BM_DEPARTMENTS,...BM_BOTANICAL_DEPARTMENTS],asda:[...ASDA_DEPARTMENTS,...ASDA_BOTANICAL_DEPARTMENTS,...AR_BOTANICAL_DEPARTMENTS],ms:MS_DEPARTMENTS};
 export const ALL_EXTERNAL_DEPARTMENTS=Object.values(EXTERNAL_DEPARTMENT_DEFINITIONS).flat();
 export const ACTIVE_EXTERNAL_DEPARTMENTS=Object.entries(EXTERNAL_DEPARTMENT_DEFINITIONS).filter(([id])=>retailerEnabled(id)).flatMap(([,rows])=>rows);
 const externalDepartmentIds=new Set(ALL_EXTERNAL_DEPARTMENTS.map(d=>d.id));
