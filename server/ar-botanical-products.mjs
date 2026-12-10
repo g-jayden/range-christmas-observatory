@@ -20,6 +20,8 @@ export function arBotanicalProduct(row,detail){
  const title=arPlainText(exact?offer.name:row.name),sourceDescription=exact?arPlainText(offer.description):'';
  if(/\b(?:skeleton|skull|ghost|spiderweb|witch)\b/i.test(title)||
   /^NETTA\b.*\bLED\b.*\bCherry Blossom Tree\b/i.test(title))return null;
+ const botanicalClassificationTitle=/\b(?:garland|wreath|swag)\b/i.test(title)?
+  title.replace(/\b(autumn(?:al)?)\s+(?:and|&)\s+halloween\b/i,'$1'):title;
  if(fresh.test(sourceDescription)||/\b(?:lego|building blocks|living plant|grow from seed)\b/i.test(title))return null;
  const sourceGroups=['artificial-argos-directory'];
  let sourceForm=botanicalTitleForm(title,sourceGroups,sourceDescription);
@@ -43,7 +45,7 @@ export function arBotanicalProduct(row,detail){
   observedAt,attributeObservedAt:exact?detail.observedAt:null,sourceDescription,productSummary:sourceDescription,detailsReady:exact,
   priceEvidence:{sourceUrl:row.listedUrl||sourceUrl,selectedSku:sku,observedAt,method:'exact-current-official-directory-SKU'},
   sourceDetailMode:exact?'exact-sku':'listing-photo-and-price',specifications,dimensions,material:materials.label,appearanceSource:{materials},
-  sourceGroups,sourceForm,sourceColour:specifications.Colour||row.listedColour||'',autumnListing:row.autumnListing===true,
+  sourceGroups,sourceForm,botanicalClassificationTitle,sourceColour:specifications.Colour||row.listedColour||'',autumnListing:row.autumnListing===true,
   sourceSeason:/\b(?:autumn(?:al)?|spring|Easter)\b/i.exec(title)?.[0]||'',
   images:gallery.map(g=>g.url),originalImages:gallery,listingPhotoVerified:Boolean(row.imageUrl)};
  p.detailEvidence={selectedSku:sku,sourceUrl,verifiedProductSection:exact,observedAt:exact?detail.observedAt:observedAt,
