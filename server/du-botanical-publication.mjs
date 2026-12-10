@@ -5,7 +5,7 @@ import {RETAILER_BOTANICAL_DEPARTMENTS,retailerBotanicalRoot} from '../web/du-bo
 import {exactNativeGalleryMember} from './native-gallery-identity.mjs';
 
 export async function publishRetailerBotanicals(retailerId,sourceRoot='web',destination='public',{copyNative=true}={}){
- if(!['du','bm','asda'].includes(retailerId))throw Error('Unknown botanical retailer');
+ if(!['du','bm','asda','ar'].includes(retailerId))throw Error('Unknown botanical retailer');
  const root=retailerBotanicalRoot(retailerId);
  const live=[],skus=new Set(),copied=new Set(),seasons={};
  for(const season of ['spring','autumn']){
@@ -13,7 +13,7 @@ export async function publishRetailerBotanicals(retailerId,sourceRoot='web',dest
   const raw=await fs.readFile(path.join(sourceRoot,file),'utf8').catch(error=>{if(error.code==='ENOENT')return null;throw error;});
   if(!raw)continue;
   const catalogue=JSON.parse(raw),counts={};
-  if(retailerId==='asda'&&catalogue.initialVisualReviewComplete!==true)continue;
+  if(['asda','ar'].includes(retailerId)&&catalogue.initialVisualReviewComplete!==true)continue;
   if(catalogue.retailerId!==retailerId||catalogue.collectionId!==season||!Array.isArray(catalogue.products))throw Error('Invalid retailer seasonal source');
   for(const p of catalogue.products){
    const department=RETAILER_BOTANICAL_DEPARTMENTS.find(d=>d.retailerId===retailerId&&d.id===p.department&&d.season===season);
@@ -22,7 +22,7 @@ export async function publishRetailerBotanicals(retailerId,sourceRoot='web',dest
       skus.has(p.sku)||p.botanicalAudit?.disposition!=='include'||!photo||
       !/^[a-f0-9]{64}$/.test(p.originalImageEvidence?.sha256||'')||
       p.originalImageEvidence.sha256!==p.botanicalAudit.imageHash)throw Error('Incomplete or overlapping retailer seasonal SKU evidence: '+p.sku);
-   if(retailerId==='bm'||retailerId==='asda')for(const frame of p.originalImages){
+   if(['bm','asda','ar'].includes(retailerId))for(const frame of p.originalImages){
     if(!frame.nativeCachePath||copied.has(frame.nativeCachePath))continue;
     if(!exactNativeGalleryMember(p,frame)||!new RegExp('^images/'+retailerId+'/[a-f0-9]{64}\\.(?:jpg|png|webp|avif)$').test(frame.nativeCachePath))
      throw Error('Original gallery points outside the verified retailer image archive: '+p.sku);
