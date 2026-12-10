@@ -1,7 +1,7 @@
 name: Argos spring and autumn botanicals
 on:
   push:
-    branches: [main]
+    branches: [main, integration/argos-botanicals-20261211]
     paths:
       - '.github/workflows/ar-botanicals.yml'
       - 'web/ar/botanical/baseline-review.json'
@@ -21,7 +21,55 @@ concurrency:
   group: range-ar-botanicals
   cancel-in-progress: false
 jobs:
+  verify-source:
+    if: github.ref == 'refs/heads/integration/argos-botanicals-20261211'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /web/argos-collection-authorization.json
+            /web/*.mjs
+            /web/*.js
+            /scripts/
+            /server/
+            /cloud/
+            /package*.json
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/test-ar-botanicals.mjs
+      - uses: actions/cache@v6.1.0
+        with:
+          path: runtime/models
+          key: local-clip-vit-base-patch32-q8-v1
+      - run: node scripts/collect-ar-botanicals.mjs
+      - run: node scripts/update-du-botanicals.mjs --ar
+      - name: Retain the official evidence and review worklist
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: argos-seasonal-verification-${{ github.run_id }}
+          path: |
+            web/ar/botanical/
+            runtime/ar-botanical/active-shelves.json
+            runtime/ar-botanical/pending.json
+            runtime/ar-botanical/detail-checkpoint.json
+            web/images/ar/
+          retention-days: 3
+          if-no-files-found: warn
   catalogue:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 100
     env:
