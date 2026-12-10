@@ -18,9 +18,10 @@ export function arBotanicalOfferFromDetail(detail){
 
 const products=(html,url,observedAt)=>{
  const {productData,productMetadata}=arDirectoryPageProps(html);
- const {numberOfResults:total,totalPages,currentPage,pageSize}=productMetadata;
+ const {numberOfResults:total,currentPage,pageSize}=productMetadata;
+ const totalPages=productMetadata.totalPages??(Number.isInteger(pageSize)&&pageSize>0?Math.max(1,Math.ceil(total/pageSize)):null);
  if(!Number.isInteger(total)||total<0||!Number.isInteger(currentPage)||currentPage<1||
-  !Number.isInteger(totalPages)||totalPages<currentPage||!Array.isArray(productData))throw Error('Argos botanical page count unavailable');
+  !Number.isInteger(totalPages)||totalPages<currentPage||!Array.isArray(productData))throw Error('Argos botanical page count unavailable: '+url);
  return {url,observedAt,currentPage,totalPages,pageSize:pageSize||60,total,rows:productData.map(row=>{
   const a=row.attributes||{},sku=String(row.id);
   if(!arValidSku(sku)||typeof a.name!=='string'||!a.name.trim())throw Error('Argos botanical listing lacks exact SKU or title');
