@@ -15,6 +15,8 @@ const read=async(file,fallback)=>fs.readFile(file,'utf8').then(JSON.parse).catch
 const snapshot=root+'/source-directory.json';
 const previous=await read(snapshot,null);
 const cutoff=arSourceWindowStart(Date.now());
+const auditResume=process.env.GITHUB_REF==='refs/heads/integration/argos-botanicals-20261211'&&process.argv.includes('--resume-audit');
+const shelfCutoff=auditResume?Math.max(cutoff-15*60000,Date.now()-30*60000):cutoff;
 if(previous?.complete&&Date.parse(previous.observedAt)>=cutoff&&!process.argv.includes('--refresh-details')){
  console.log('Already observed the complete Argos spring and autumn inventory today');
  process.exit(0);
@@ -46,13 +48,14 @@ const shelfFile=runtime+'/active-shelves.json',shelves=await read(shelfFile,{});
 const coverage=[],offers=new Map();
 for(const [name,url] of [['primary',AR_BOTANICAL_SOURCE],['clearance',AR_BOTANICAL_CLEARANCE],['outdoor',AR_BOTANICAL_OUTDOOR],['autumn',AR_BOTANICAL_AUTUMN]]){
  const existing=shelves[name];
- const shelf=existing?.url===url&&existing.declared===existing.observed&&Date.parse(existing.observedAt)>=cutoff&&existing.rows?.length===existing.observed?
+ const shelf=existing?.url===url&&existing.declared===existing.observed&&Date.parse(existing.observedAt)>=shelfCutoff&&existing.rows?.length===existing.observed?
   existing:await readArBotanicalShelf(url,(pageUrl,options)=>official(pageUrl,(html,observedAt)=>{
    arDirectoryPageProps(html);
    return {html,observedAt};
   },options));
  shelves[name]=shelf;
  await atomicJson(shelfFile,shelves);
+ console.log(JSON.stringify({shelf:name,observed:shelf.observed,pages:shelf.pages,reused:shelf===existing}));
  const {rows,...counts}=shelf;
  coverage.push({id:name,...counts});
  for(const row of rows){

@@ -4,7 +4,7 @@ import {duBotanicalText} from '../server/du-botanical-policy.mjs';
 import {AR_BOTANICAL_DEPARTMENTS} from '../web/du-botanical-model.mjs';
 import {syncIndependentBotanicals} from '../cloud/asda-botanical-sync.mjs';
 import {digestSourceBarrier} from '../cloud/daily-digest.mjs';
-import {arBotanicalOfferFromDetail} from '../server/ar-botanical-source.mjs';
+import {AR_BOTANICAL_OUTDOOR,arBotanicalOfferFromDetail,readArBotanicalShelf} from '../server/ar-botanical-source.mjs';
 
 const at='2026-12-10T22:35:00Z',now=new Date('2026-12-10T23:05:00Z');
 const listing={sku:'8389613',name:'Artificial Pink Tulips In White Ceramic Pot - 30cm',price:16,listedAt:at,deliverable:true,
@@ -26,6 +26,15 @@ assert.equal(arBotanicalProduct({...listing,name:'NETTA 6FT 300 LED Indoor Outdo
 const stock={sku:listing.sku,structuredProduct:{name:listing.name,offers:{price:'16.00'}},flight:{availability:{deliverable:true}}};
 assert.equal(arBotanicalOfferFromDetail(stock).deliverable,true);
 assert.equal(arBotanicalOfferFromDetail({...stock,flight:{availability:{deliverable:true,globallyOutOfStock:true}}}).deliverable,false);
+const fullOffers=[{id:listing.sku,attributes:listing},{id:'1480241',attributes:{name:'Artificial Obelisk Topiary'}}];
+const counters={version:'1.0',currentPage:1,totalPages:1,totalNumberOfAllProducts:2,rank1CountForCurrentPage:1,
+ products:[{id:listing.sku,title:listing.name}]};
+const flight={pageProps:{productMetadata:{currentPage:1,numberOfResults:2,pageSize:60},productData:fullOffers}};
+const html='<script id="sai-product-data">'+JSON.stringify(counters)+'</script><script>self.__next_f.push('+
+ JSON.stringify([1,'a:'+JSON.stringify(flight)+'\n'])+')</script>';
+const outdoor=await readArBotanicalShelf(AR_BOTANICAL_OUTDOOR,async()=>({html,observedAt:at}));
+assert.deepEqual(outdoor.rows.map(row=>row.sku),[listing.sku,'1480241']);
+assert.equal(outdoor.declared,2);
 const dbValues=new Map(),db={get:async key=>dbValues.get(key),put:async(key,value)=>dbValues.set(key,value),
  list:async({prefix})=>new Map([...dbValues].filter(([key])=>key.startsWith(prefix))),transaction:async fn=>fn(db)};
 const scope='ar-spring-potted',candidate={...p,department:scope,departmentIds:[scope],collectionId:'spring'};
