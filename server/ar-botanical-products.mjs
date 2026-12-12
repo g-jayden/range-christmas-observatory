@@ -9,24 +9,29 @@ const fresh=/\b(?:real (?:dried|preserved)|naturally dried|natural dried|live in
 
 export function arBotanicalOffer(row){
  return arValidSku(row?.sku)&&typeof row?.name==='string'&&!unrelated.test(row.name)&&!fresh.test(row.name)&&
-  (row.deliverable===true||row.reservable===true)&&Number.isFinite(row.price)&&row.price>=0;
+  (row.deliverable===true||row.reservable===true||row.orderable===true)&&Number.isFinite(row.price)&&row.price>=0;
 }
 
 export function arBotanicalProduct(row,detail){
  if(!arBotanicalOffer(row))return null;
  const sku=row.sku,sourceUrl='https://www.argos.co.uk/product/'+sku;
+ const listedTitle=arPlainText(row.name),detailTitle=arPlainText(detail?.structuredProduct?.name);
+ const continuation=detailTitle.slice(listedTitle.length);
  const offer=detail?.structuredProduct,exact=offer?.sku===sku&&detail.sourceUrl===sourceUrl&&offer.offers?.priceCurrency==='GBP'&&
-  arPlainText(offer.name).toLowerCase()===arPlainText(row.name).toLowerCase();
- const title=arPlainText(exact?offer.name:row.name),sourceDescription=exact?arPlainText(offer.description):'';
+  (detailTitle.toLowerCase()===listedTitle.toLowerCase()||detailTitle.startsWith(listedTitle)&&/^\s*['’"]/.test(continuation));
+ const title=exact?detailTitle:listedTitle,sourceDescription=exact?arPlainText(offer.description):'';
  if(/\b(?:skeleton|skull|ghost|spiderweb|witch)\b/i.test(title)||
   /^NETTA\b.*\bLED\b.*\bCherry Blossom Tree\b/i.test(title))return null;
- const botanicalClassificationTitle=/\b(?:garland|wreath|swag)\b/i.test(title)?
-  title.replace(/\b(autumn(?:al)?)\s+(?:and|&)\s+halloween\b/i,'$1'):title;
+ const botanicalClassificationTitle=title.replace(/\bhedge rose\b/ig,'rose')
+  .replace(/\b(autumn(?:al)?)\s+(?:and|&)\s+halloween(?=.*\b(?:garland|wreath|swag)\b)/i,'$1');
  if(fresh.test(sourceDescription)||/\b(?:lego|building blocks|living plant|grow from seed)\b/i.test(title))return null;
  const sourceGroups=['artificial-argos-directory'];
  let sourceForm=botanicalTitleForm(title,sourceGroups,sourceDescription);
  if(/\b(?:hanging|suspended)\b/i.test(title)&&/\b(?:floral|flowers?|baskets?|topiary|plants?)\b/i.test(title)&&
   !/\bwreaths?\b/i.test(title))sourceForm='hanging';
+ if(!sourceForm&&/\b(?:gravepots?|planters?|terrariums?|terraniums?|troughs)\b/i.test(title)&&
+  /\b(?:faux|artificial|flowers?|faux succulents)\b/i.test(title+' '+sourceDescription))sourceForm='potted';
+ if(!sourceForm&&/\b(?:single[ -]stem|long bare stem|leaf stem|rubber leaf spray)\b/i.test(sourceDescription))sourceForm='stems';
  if(!sourceForm&&/\b(?:ferns?|orchids?|succulents?|grass|aloe|distressed leaves|plant|topiary)\b/i.test(title))sourceForm='potted';
  if(sourceForm==='stems'&&/\b(?:arrangement|flowers|floral)\b/i.test(title)&&
   /\b(?:in|with)\s+(?:[^.]{0,44})\b(?:vase|jug|pot|planter|bowl|ceramic)\b/i.test(title+' '+sourceDescription))sourceForm='potted';

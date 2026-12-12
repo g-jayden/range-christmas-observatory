@@ -1,4 +1,4 @@
-import {arDirectoryPageProps} from './ar-state-parser.mjs';
+import {arDirectoryPageProps,arPublicState} from './ar-state-parser.mjs';
 import {arValidSku} from './ar-products.mjs';
 
 export const AR_BOTANICAL_SOURCE='https://www.argos.co.uk/browse/home-and-furniture/home-furnishings/artificial-flowers-plants-and-trees/c:29556/';
@@ -7,13 +7,26 @@ export const AR_BOTANICAL_OUTDOOR='https://www.argos.co.uk/sd/artificial-outdoor
 export const AR_BOTANICAL_AUTUMN='https://www.argos.co.uk/sd/shop-autumnal-decorations/';
 export const AR_BOTANICAL_LIGHTING_OFFERS=['1480241','3342174'];
 
+export function arBotanicalPageStock(html,sku){
+ let data;
+ try{data=arPublicState(html).productStore?.data;}catch{return null;}
+ if(String(data?.productId)!==sku||typeof data.attributes?.globallyOutOfStock!=='boolean')return null;
+ const button=[...String(html).matchAll(/<button\b[^>]*>/gi)].find(([tag])=>
+  /\bdata-test=["']add-to-trolley-button-button["']/i.test(tag))?.[0];
+ const attributes=Object.fromEntries(['globallyOutOfStock','endOfLineOutOfStock','preorderUnavailable','deliverable','collectable']
+  .filter(key=>typeof data.attributes[key]==='boolean').map(key=>[key,data.attributes[key]]));
+ return {attributes,orderButton:!!button&&!/\s(?:disabled\b|aria-disabled=["']true["'])/i.test(button)};
+}
+
 export function arBotanicalOfferFromDetail(detail){
- const offer=detail.structuredProduct,stock=detail.flight?.availability||{},pricing=detail.flight?.pricing;
+ const offer=detail.structuredProduct,stock=detail.flight?.availability||detail.pageStock?.attributes||{},pricing=detail.flight?.pricing;
  const price=pricing?.now??Number(offer.offers?.price);
  const inStock=stock.globallyOutOfStock!==true&&stock.endOfLineOutOfStock!==true&&
-  (stock.deliverable===true||stock.collectable===true||offer.offers?.availability==='https://schema.org/InStock');
+  stock.preorderUnavailable!==true&&(stock.deliverable===true||stock.collectable===true||
+  offer.offers?.availability==='https://schema.org/InStock'||stock.globallyOutOfStock===false&&detail.pageStock?.orderButton===true);
  return {sku:detail.sku,name:offer.name,brand:offer.brand?.name,price,wasPrice:pricing?.was,
-  deliverable:inStock,listedAt:detail.observedAt,listedUrl:detail.sourceUrl,specialOfferText:pricing?.flashText};
+  deliverable:inStock&&stock.deliverable===true,reservable:inStock&&stock.collectable===true,orderable:inStock,
+  listedAt:detail.observedAt,listedUrl:detail.sourceUrl,specialOfferText:pricing?.flashText};
 }
 
 const products=(html,url,observedAt)=>{
