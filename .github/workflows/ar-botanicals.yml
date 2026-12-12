@@ -1,7 +1,7 @@
 name: Argos spring and autumn botanicals
 on:
   push:
-    branches: [main, integration/argos-botanicals-20261211]
+    branches: [main]
     paths:
       - '.github/workflows/ar-botanicals.yml'
       - 'web/ar/botanical/baseline-review.json'
@@ -21,84 +21,6 @@ concurrency:
   group: range-ar-botanicals
   cancel-in-progress: false
 jobs:
-  verify-source:
-    if: github.ref == 'refs/heads/integration/argos-botanicals-20261211'
-    permissions:
-      contents: read
-      actions: read
-    runs-on: ubuntu-latest
-    timeout-minutes: 100
-    env:
-      FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
-      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
-      ONNXRUNTIME_NODE_INSTALL_CUDA: skip
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /web/argos-collection-authorization.json
-            /web/*.mjs
-            /web/*.js
-            /ops/argos-listing-photo-reviews.json
-            /scripts/
-            /server/
-            /cloud/
-            /package*.json
-      - uses: actions/setup-node@v7.1.0
-        with:
-          node-version: '24'
-      - run: npm ci --no-audit --no-fund
-      - run: node scripts/test-ar-botanicals.mjs
-      - uses: actions/cache@v6.1.0
-        with:
-          path: runtime/models
-          key: local-clip-vit-base-patch32-q8-v1
-      - uses: actions/download-artifact@v8.0.2
-        with:
-          github-token: ${{ github.token }}
-          run-id: 48999634926
-          name: argos-seasonal-verification-48999634926
-      - name: Load reviewed photo evidence and reuse already verified original hashes
-        run: |
-          node --input-type=module <<'JS'
-          import fs from 'node:fs';
-          const path='web/ar/botanical/reviews.json', previous=JSON.parse(fs.readFileSync(path));
-          const revised=JSON.parse(fs.readFileSync('ops/argos-listing-photo-reviews.json'));
-          for(const [sku,row] of Object.entries(revised)){
-            const old=previous[sku];
-            if(old?.name===row.name&&old?.listingPhotoSha256===row.listingPhotoSha256&&
-              old.season===row.season&&old.form===row.form&&old.exclude===row.exclude&&old.imageHash&&old.sourceContentHash)
-              Object.assign(row,{imageHash:old.imageHash,sourceContentHash:old.sourceContentHash});
-          }
-          fs.writeFileSync(path,JSON.stringify(revised));
-          JS
-      - run: node scripts/update-du-botanicals.mjs --ar
-      - name: Verify no catalogue candidates or originals remain unresolved
-        run: |
-          node --input-type=module <<'JS'
-          import fs from 'node:fs';
-          const stats=JSON.parse(fs.readFileSync('web/ar/botanical/state.json'));
-          const review=JSON.parse(fs.readFileSync('runtime/ar-botanical/listing-review-status.json'));
-          console.log(JSON.stringify({pending:stats.pending,galleries:stats.galleryGaps,photoReviewIssues:review.issues}));
-          if(!stats.complete||stats.pending||stats.galleryGaps.length||stats.sourceGaps)
-            throw Error('Argos audit has unresolved catalogue evidence');
-          JS
-      - name: Retain the official evidence and review worklist
-        if: always()
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: argos-seasonal-verification-${{ github.run_id }}
-          path: |
-            web/ar/botanical/
-            runtime/ar-botanical/active-shelves.json
-            runtime/ar-botanical/pending.json
-            runtime/ar-botanical/detail-checkpoint.json
-            runtime/ar-botanical/listing-review-status.json
-            web/images/ar/
-          retention-days: 7
-          if-no-files-found: warn
   catalogue:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -132,6 +54,21 @@ jobs:
           path: runtime/models
           key: local-clip-vit-base-patch32-q8-v1
       - run: node scripts/hydrate-current-previews.mjs --retailer=ar
+      - name: Check whether the reviewed first catalogue needs restoring
+        id: bootstrap
+        run: |
+          if [ ! -s web/ar/botanical/baseline-review.json ]; then
+            echo 'required=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@v8.0.2
+        if: steps.bootstrap.outputs.required == 'true'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49000285717
+          name: argos-seasonal-verification-49000285717
+      - name: Validate and approve the complete initial Argos catalogue
+        if: steps.bootstrap.outputs.required == 'true'
+        run: node scripts/activate-ar-botanical-baseline.mjs
       - name: Observe complete official spring and autumn catalogues
         env:
           REFRESH_DETAILS: ${{ inputs.refreshDetails == true && 'true' || 'false' }}
@@ -150,6 +87,9 @@ jobs:
           else
             node scripts/update-du-botanicals.mjs --ar --scheduled
           fi
+      - name: Require complete original galleries and classifications on the first release
+        if: steps.bootstrap.outputs.required == 'true'
+        run: node scripts/activate-ar-botanical-baseline.mjs
       - name: Archive official catalogue counts and pending reviews
         if: always()
         uses: actions/upload-artifact@v7.0.2
