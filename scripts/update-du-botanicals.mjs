@@ -13,6 +13,7 @@ import {asdaAsset,asdaImageProperties,recoverAsdaNativeTiles} from '../server/as
 import {atomicJson} from '../server/sync.mjs';
 import {arBotanicalProduct} from '../server/ar-botanical-products.mjs';
 import {readArBotanicalImage} from '../server/ar-botanical-image.mjs';
+import {bindArListingPhotoReview} from '../server/ar-botanical-photo-review.mjs';
 
 const bm=process.argv.includes('--bm'),asda=process.argv.includes('--asda'),ar=process.argv.includes('--ar');
 const retailerId=bm?'bm':asda?'asda':ar?'ar':'du',retailer=bm?'B&M':asda?'ASDA · George':ar?'Argos':'Dunelm',archiveGallery=bm||asda||ar;
@@ -146,6 +147,24 @@ await analyse([...new Map(alternateCandidates.map(({product})=>imageIndex[produc
  .filter(image=>!visuals[image.hash]).map(image=>[image.hash,image])).values()]);
 const kept={spring:[],autumn:[]},pending=[],galleryGaps=[],selected=new Map(),sourceSkus=new Set(products.map(p=>p.sku));
 const oldSeason=previous.seen||{},previousKnown=new Set(previous.knownSkus||[]),unresolvedNew={...previous.unresolvedNew};
+const reviewedListingPhotos=new Map(),listingPhotoIssues=[];
+if(ar){
+ const queue=candidates.filter(({product:p})=>reviewed[p.sku]?.listingPhotoSha256&&
+  !(reviewed[p.sku].sourceContentHash===p.detailEvidence.sourceContentHash&&
+   p.images.some(url=>imageIndex[url]?.hash===reviewed[p.sku].imageHash)));
+ let at=0;
+ await Promise.all(Array.from({length:8},async()=>{
+  while(at<queue.length){
+   const {product:p}=queue[at++];
+   const result=await bindArListingPhotoReview(p,reviewed[p.sku],{sharp,nativeImage,readNative:item=>fs.readFile(disk(item))})
+    .catch(()=>({issue:'official-photo-comparison-failed'}));
+   if(result.photo)reviewedListingPhotos.set(p.sku,result.photo);
+   else listingPhotoIssues.push({sku:p.sku,reason:result.issue});
+  }
+ }));
+ await analyse([...new Map([...reviewedListingPhotos.values()].filter(image=>!visuals[image.hash])
+  .map(image=>[image.hash,image])).values()]);
+}
 for(const {product:p} of candidates)if(previous.complete&&p.sourceNew&&!previousKnown.has(p.sku)&&!oldSeason[p.sku])unresolvedNew[p.sku]??=auditDay;
 for(const {product:p,text} of candidates){
  const main=imageIndex[p.images[0]],alt=imageIndex[p.images[1]];
@@ -154,18 +173,23 @@ for(const {product:p,text} of candidates){
   const alternate=assess(text,alt);
   if(alternate.disposition==='include'){image=alt;decision=alternate;}
  }
- const review=reviewed[p.sku],reviewImage=p.images.map(url=>imageIndex[url]).find(item=>item?.hash===review?.imageHash);
- const sameReviewedOffer=review?.sourceContentHash===p.detailEvidence.sourceContentHash||
+ const review=reviewed[p.sku],boundReview=reviewedListingPhotos.get(p.sku);
+ const reviewImage=boundReview||p.images.map(url=>imageIndex[url]).find(item=>item?.hash===review?.imageHash);
+ const sameReviewedOffer=boundReview||review?.sourceContentHash===p.detailEvidence.sourceContentHash||
   asda&&review?.sourceListingHash&&review.sourceListingHash===p.detailEvidence.sourceListingHash;
  if(asda&&asdaPreviouslyExcludedOffer(p,review))continue;
  if(reviewImage&&sameReviewedOffer&&review.reason){
+  if(boundReview)Object.assign(review,{sourceContentHash:p.detailEvidence.sourceContentHash,imageHash:boundReview.hash});
   if(review.exclude)decision={...decision,disposition:'exclude',reason:review.reason};
   else if(['spring','autumn'].includes(review.season)&&departments.some(d=>d.form===review.form)&&
    (review.season==='autumn'?!text.springMotif:!text.explicitAutumn&&!text.autumnDescription)){
    image=reviewImage;decision={...decision,disposition:'include',season:review.season,form:review.form,reason:review.reason};
   }
  }
- if(decision.disposition==='exclude')continue;
+ if(decision.disposition==='exclude'){
+  if(ar)delete unresolvedNew[p.sku];
+  continue;
+ }
  if(decision.disposition!=='include'){
   pending.push({sku:p.sku,name:p.variantName,sourceUrl:p.sourceUrl,image:image?.file,imageUrl:image?.sourceUrl,
    imageHash:image?.hash,sourceContentHash:p.detailEvidence.sourceContentHash,text,reason:decision.reason,visual:visuals[image?.hash]});
@@ -237,6 +261,11 @@ for(const sku of Object.keys(unresolvedNew))if(!sourceSkus.has(sku))delete unres
 const photoIndex=Object.fromEntries(selected);
 await save(root+'/visual-cache.json',{photoIndex,...Object.fromEntries([...selected.values()].map(p=>[p.hash,visuals[p.hash]]))});
 await save(work+'/pending.json',pending);
+if(ar){
+ await save(root+'/reviews.json',reviewed);
+ await save(work+'/listing-review-status.json',{bound:reviewedListingPhotos.size,issues:listingPhotoIssues.sort((a,b)=>a.sku.localeCompare(b.sku))});
+ console.log(JSON.stringify({phase:'Argos exact original photo reviews',bound:reviewedListingPhotos.size,issues:listingPhotoIssues.length}));
+}
 const state={observedAt:auditDay,complete:directory.complete,automaticArrivalChecks:scheduled,sourceFamilies:archiveGallery?directory.rows.length:directory.products.length,uniqueInStockSkus:products.length,
  seasonalSourceExclusions:directory.excludedFamilies?.length,sourceRequests:directory.sourceRequests,photoRequests:requests,firecrawlCredits:0,
  pending:pending.length,pendingCases:pending.map(({sku,reason})=>({sku,reason})),galleryGaps,sourceGaps:directory.errors?.length||0,
