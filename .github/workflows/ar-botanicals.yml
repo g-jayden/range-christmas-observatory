@@ -41,6 +41,7 @@ jobs:
             /web/argos-collection-authorization.json
             /web/*.mjs
             /web/*.js
+            /ops/argos-listing-photo-reviews.json
             /scripts/
             /server/
             /cloud/
@@ -57,8 +58,10 @@ jobs:
       - uses: actions/download-artifact@v8.0.2
         with:
           github-token: ${{ github.token }}
-          run-id: 48657376579
-          name: argos-seasonal-verification-48657376579
+          run-id: 48658601502
+          name: argos-seasonal-verification-48658601502
+      - name: Load the 243 reviewed Argos listings
+        run: cp ops/argos-listing-photo-reviews.json web/ar/botanical/reviews.json
       - run: node scripts/collect-ar-botanicals.mjs --resume-audit
       - run: node scripts/update-du-botanicals.mjs --ar
       - name: Retain the official evidence and review worklist
@@ -71,8 +74,9 @@ jobs:
             runtime/ar-botanical/active-shelves.json
             runtime/ar-botanical/pending.json
             runtime/ar-botanical/detail-checkpoint.json
+            runtime/ar-botanical/listing-review-status.json
             web/images/ar/
-          retention-days: 3
+          retention-days: 7
           if-no-files-found: warn
   catalogue:
     if: github.ref == 'refs/heads/main'
