@@ -38,7 +38,15 @@ if(!directory||(archiveGallery?!directory.complete:!Array.isArray(directory.cate
 if(!directory.complete&&previous.complete)throw Error('Some Dunelm families could not be checked; keep the previous complete publication');
 if(!segment&&!archiveGallery)await atomicJson(work+'/source.json',directory);
 const products=bm?bmBotanicalProducts(directory):asda?asdaBotanicalProducts(directory):ar?directory.rows.map(row=>arBotanicalProduct(row,directory.details?.[row.sku])).filter(Boolean):duBotanicalProducts(directory);
-const candidates=products.map(product=>({product,text:duBotanicalText(product)})).filter(row=>row.text.disposition==='candidate');
+const candidates=products.map(product=>{
+ const text=duBotanicalText(product),review=ar&&reviewed[product.sku];
+ if(text.reason==='outside-six-artificial-botanical-forms'&&review?.listingPhotoSha256&&
+  departments.some(d=>d.form===review.form&&d.season===review.season)){
+  const hinted=duBotanicalText({...product,sourceForm:review.form});
+  if(hinted.disposition==='candidate')return {product,text:hinted,needsExactReview:true};
+ }
+ return {product,text};
+}).filter(row=>row.text.disposition==='candidate');
 const imageIndex=await read(work+'/native-index.json',{}),visibleFrames=await read(root+'/visual-cache.json',{}),runIndex=await read(work+'/visual-cache.json',{});
 const visuals={...visibleFrames,...runIndex};
 await fs.mkdir(work+'/candidates',{recursive:true});
@@ -166,7 +174,7 @@ if(ar){
   .map(image=>[image.hash,image])).values()]);
 }
 for(const {product:p} of candidates)if(previous.complete&&p.sourceNew&&!previousKnown.has(p.sku)&&!oldSeason[p.sku])unresolvedNew[p.sku]??=auditDay;
-for(const {product:p,text} of candidates){
+for(const {product:p,text,needsExactReview} of candidates){
  const main=imageIndex[p.images[0]],alt=imageIndex[p.images[1]];
  let image=main||alt,decision=assess(text,image);
  if(alt&&(decision.disposition!=='include'||archiveGallery&&(visuals[main?.hash]?.quality?.detail||0)>.5)){
@@ -177,6 +185,7 @@ for(const {product:p,text} of candidates){
  const reviewImage=boundReview||p.images.map(url=>imageIndex[url]).find(item=>item?.hash===review?.imageHash);
  const sameReviewedOffer=boundReview||review?.sourceContentHash===p.detailEvidence.sourceContentHash||
   asda&&review?.sourceListingHash&&review.sourceListingHash===p.detailEvidence.sourceListingHash;
+ if(needsExactReview&&!(reviewImage&&sameReviewedOffer))decision={...decision,disposition:'review',reason:'offered-form-needs-exact-original-photo'};
  if(asda&&asdaPreviouslyExcludedOffer(p,review))continue;
  if(reviewImage&&sameReviewedOffer&&review.reason){
   if(boundReview)Object.assign(review,{sourceContentHash:p.detailEvidence.sourceContentHash,imageHash:boundReview.hash});

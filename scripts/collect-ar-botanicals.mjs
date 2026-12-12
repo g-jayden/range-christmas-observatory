@@ -4,7 +4,7 @@ import {arSourceWindowStart,createArDefaultPageReader} from '../server/ar-defaul
 import {arDirectoryPageProps,arStructuredProduct,arProductFlightFacts} from '../server/ar-state-parser.mjs';
 import {arBotanicalOffer} from '../server/ar-botanical-products.mjs';
 import {AR_BOTANICAL_SOURCE,AR_BOTANICAL_CLEARANCE,AR_BOTANICAL_OUTDOOR,AR_BOTANICAL_AUTUMN,AR_BOTANICAL_LIGHTING_OFFERS,
- arBotanicalOfferFromDetail,readArBotanicalShelf} from '../server/ar-botanical-source.mjs';
+ arBotanicalPageStock,arBotanicalOfferFromDetail,readArBotanicalShelf} from '../server/ar-botanical-source.mjs';
 import {botanicalHash} from '../server/du-botanical-products.mjs';
 
 const root='web/ar/botanical',runtime='runtime/ar-botanical';
@@ -73,14 +73,14 @@ async function recover(sku){
  return official(url,(html,productObservedAt)=>{
   const structuredProduct=arStructuredProduct(html,sku);
   if(structuredProduct.offers?.priceCurrency!=='GBP')throw Error('Argos detail offer is not denominated in GBP');
-  return {sku,sourceUrl:url,observedAt:productObservedAt,structuredProduct,flight:arProductFlightFacts(html,sku)};
+  return {sku,sourceUrl:url,observedAt:productObservedAt,structuredProduct,flight:arProductFlightFacts(html,sku),pageStock:arBotanicalPageStock(html,sku)};
  });
 }
 const detailOnly=new Set([...AR_BOTANICAL_LIGHTING_OFFERS,...[...offers.values()].filter(row=>
  typeof row.deliverable!=='boolean'&&typeof row.reservable!=='boolean').map(row=>row.sku)]);
 for(const sku of detailOnly){
  const row=offers.get(sku);
- if(row&&typeof row.deliverable==='boolean'&&typeof row.reservable==='boolean')continue;
+ if(row&&(typeof row.deliverable==='boolean'||typeof row.reservable==='boolean'))continue;
  const detail=await recover(sku);
  const current=arBotanicalOfferFromDetail(detail);
  offers.set(sku,{...row,...current});
