@@ -14,7 +14,12 @@ export function arPublicState(html){
 // records. Decode their literal payloads, without evaluating a Flight script.
 export function arDirectoryPageProps(html){
  const visible=props=>{
-  const decode=s=>String(s||'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&pound;/g,'£').replace(/&nbsp;/g,' '),attr=(tag,key)=>decode(tag.match(new RegExp('\\b'+key+'=["\\\']([^"\\\']*)["\\\']','i'))?.[1]),tags=[...String(html).matchAll(/<div\b[^>]*\bdata-testid=["']component-product-card["'][^>]*>/gi)],byId=new Map();
+  const decode=s=>String(s||'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&pound;/g,'£').replace(/&nbsp;/g,' ');
+  const attr=(tag,key)=>{
+   const field=tag.match(new RegExp('(?:^|\\s)'+key+'\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\')','i'));
+   return decode(field?.[1]??field?.[2]);
+  };
+  const tags=[...String(html).matchAll(/<div\b[^>]*\bdata-testid=["']component-product-card["'][^>]*>/gi)],byId=new Map();
   for(let n=0;n<tags.length;n++){
    const tag=tags[n],id=attr(tag[0],'data-product-id');if(!id||byId.has(id))continue;
    const card=String(html).slice(tag.index,tags[n+1]?.index??String(html).length),links=[...card.matchAll(/<a\b[^>]*>/gi)],title=links.find(m=>{if(!attr(m[0],'title'))return false;try{const u=new URL(attr(m[0],'href'),'https://www.argos.co.uk/');return u.origin==='https://www.argos.co.uk'&&u.pathname.replace(/\/$/,'')==='/product/'+id;}catch{return false;}}),price=card.match(/<span\b[^>]*\bclass=["'][^"']*\bds-c-price__price\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i),amount=decode(price?.[1].replace(/<[^>]*>/g,'')).match(/^\s*£\s*([\d,]+(?:\.\d{2})?)\s*$/),image=card.match(/<img\b[^>]*>/i);

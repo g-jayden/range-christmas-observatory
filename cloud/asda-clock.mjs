@@ -11,7 +11,7 @@ const botanicals={
  inputs:{refreshDetails:false}
 };
 
-async function dispatchAsdaCollection({storage,env,now=Date.now(),fetcher=fetch,productionQueue},target){
+async function dispatchCollection({storage,env,now=Date.now(),fetcher=fetch,productionQueue},target){
  const base={firecrawlCredits:0,sourceRequestsMade:false,mailSent:false};
  if(!env.GITHUB_DISPATCH_TOKEN||!await storage.get('baseline/'+target.baseline))return {...base,enabled:false};
  if(retailerSourceBusy(productionQueue,target.id))return {...base,enabled:true,waiting:true,sameRetailerBusy:true};
@@ -40,5 +40,9 @@ async function dispatchAsdaCollection({storage,env,now=Date.now(),fetcher=fetch,
  return {...base,enabled:true,due:true,dispatched:status===204,status,attempts:claim.attempts};
 }
 
-export const dispatchAsdaDue=options=>dispatchAsdaCollection(options,christmas);
-export const dispatchAsdaBotanicalsDue=options=>dispatchAsdaCollection(options,botanicals);
+export const dispatchAsdaDue=options=>dispatchCollection(options,christmas);
+export const dispatchAsdaBotanicalsDue=options=>dispatchCollection(options,botanicals);
+
+export const dispatchArgosBotanicalsDue=options=>dispatchCollection(options,{...botanicals,
+ id:'ar-botanicals',baseline:'ar-botanical-v1',monitor:'ar-botanical-monitor'
+});

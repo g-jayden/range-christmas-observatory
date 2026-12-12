@@ -35,6 +35,7 @@ console.log(JSON.stringify({phase:'Publish verified Dunelm spring and autumn',..
 console.log(JSON.stringify({phase:'Publish verified B&M spring and autumn',...await publishRetailerBotanicals('bm')}));
 const asdaBotanical=await publishRetailerBotanicals('asda','web','public',{copyNative:false});
 console.log(JSON.stringify({phase:'Publish verified ASDA spring and autumn',...asdaBotanical}));
+console.log(JSON.stringify({phase:'Publish verified Argos spring and autumn',...await publishRetailerBotanicals('ar','web','public',{copyNative:false})}));
 const duHash=createHash('sha256').update(await fs.readFile('public/du-model.mjs')).digest('hex').slice(0,12);for(const file of ['catalogue-model.mjs','catalogue-navigation.mjs','dashboard-full.js','controls.js','product.html']){const text=await fs.readFile('public/'+file,'utf8');await fs.writeFile('public/'+file,text.replaceAll("'./du-model.mjs'","'./du-model.mjs?v="+duHash+"'"));}
 await fs.mkdir('public/hb',{recursive:true});for(const name of ['catalogue.json','status.json','reviews.json'])try{await fs.copyFile('web/hb/'+name,'public/hb/'+name)}catch(e){if(e.code!=='ENOENT')throw e;}
 const hbHash=createHash('sha256').update(await fs.readFile('public/hb-model.mjs')).digest('hex').slice(0,12);for(const file of ['catalogue-model.mjs','catalogue-navigation.mjs','dashboard-full.js','controls.js','product.html']){const text=await fs.readFile('public/'+file,'utf8');await fs.writeFile('public/'+file,text.replaceAll("'./hb-model.mjs'","'./hb-model.mjs?v="+hbHash+"'"));}

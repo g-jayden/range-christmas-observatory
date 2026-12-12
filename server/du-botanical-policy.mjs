@@ -14,6 +14,7 @@ const treeStemCount=/\b(?:single|double|triple|black|multi)[ -]stem\b/ig;
 const springCue=/\b(?:spring|pans(?:y|ies)|daffodils?|narcissus|tulips?|cherry blossom|apple blossom|lilacs?|hyacinths?|bluebells?|primroses?|crocus(?:es)?|forget-me-nots?|ranunculus|magnolia|anemones?)\b/i;
 const cleanContainer=t=>t.replace(/\b(?:in|with)\s+(?:(?!foliage|flower|leaves|berries|pumpkin)\w+[ ,&/-]*){0,9}\b(?:pots?|planters?|vases?|baskets?|jugs?|bottles?|bowls?|terrariums?|teacups?)\b/gi,' ');
 const liveDried=/\b(?:real (?:dried|preserved)|naturally dried|dried natural flowers|live (?:flowers?|trees?|plants?))\b/i;
+const actualNaturalOffer=/\b(?:real (?:dried|preserved)|naturally dried|dried natural flowers|(?:contains?|includes?|comes with|supplied with)\s+(?:an?\s+)?live (?:flowers?|trees?|plants?))\b/i;
 
 export function botanicalTitleForm(title,groups,details=''){
  if(/\b(?:swags?|tear[ -]?drops?)\b/i.test(title))return 'hanging';
@@ -40,7 +41,9 @@ export function duBotanicalText(product){
   /\b(?:arranged|presented|supplied|comes|housed|set)\b.{0,40}\b(?:pot|vase)\b/i.test(details)&&!/\b(?:bare|standalone|without a vase)\b/i.test(details)?'potted':baseForm;
  if(product.christmasListing||christmas.test(identity)||christmas.test(sourceSeason)||christmasContext.test(details)||/\b(?:pre[- ]?lit|LED|light[- ]up)\b/i.test(body)&&/\b(?:pine|berries|cones?|pinecones?)\b/i.test(body))
   return {disposition:'exclude',reason:'christmas-or-winter-source-evidence'};
- if(craftOrNonPlant.test(identity)||liveDried.test(details)||!form)return {disposition:'exclude',reason:'outside-six-artificial-botanical-forms'};
+ const describedNatural=product.retailerId==='ar'&&/\b(?:artificial|faux|fake|silk(?:-like)?)\b/i.test(identity)?
+  actualNaturalOffer.test(details):liveDried.test(details);
+ if(craftOrNonPlant.test(identity)||describedNatural||!form)return {disposition:'exclude',reason:'outside-six-artificial-botanical-forms'};
  if(!/\b(?:artificial|faux|silk|fake)\b/i.test(identity+' '+details)&&!groups.some(g=>g.startsWith('artificial-')))
   return {disposition:'exclude',reason:'artificial-botanical-body-unconfirmed'};
  const term=(body+' '+offeredBodyColour).match(autumnCue)?.[0];
