@@ -58,12 +58,34 @@ jobs:
       - uses: actions/download-artifact@v8.0.2
         with:
           github-token: ${{ github.token }}
-          run-id: 48658601502
-          name: argos-seasonal-verification-48658601502
-      - name: Load the 243 reviewed Argos listings
-        run: cp ops/argos-listing-photo-reviews.json web/ar/botanical/reviews.json
-      - run: node scripts/collect-ar-botanicals.mjs --resume-audit
+          run-id: 48998393080
+          name: argos-seasonal-verification-48998393080
+      - name: Load reviewed photo evidence and reuse already verified original hashes
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const path='web/ar/botanical/reviews.json', previous=JSON.parse(fs.readFileSync(path));
+          const revised=JSON.parse(fs.readFileSync('ops/argos-listing-photo-reviews.json'));
+          for(const [sku,row] of Object.entries(revised)){
+            const old=previous[sku];
+            if(old?.name===row.name&&old?.listingPhotoSha256===row.listingPhotoSha256&&
+              old.season===row.season&&old.form===row.form&&old.exclude===row.exclude&&old.imageHash&&old.sourceContentHash)
+              Object.assign(row,{imageHash:old.imageHash,sourceContentHash:old.sourceContentHash});
+          }
+          fs.writeFileSync(path,JSON.stringify(revised));
+          JS
+      - run: node scripts/collect-ar-botanicals.mjs --resume-audit --refresh-details
       - run: node scripts/update-du-botanicals.mjs --ar
+      - name: Verify no catalogue candidates or originals remain unresolved
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const stats=JSON.parse(fs.readFileSync('web/ar/botanical/state.json'));
+          const review=JSON.parse(fs.readFileSync('runtime/ar-botanical/listing-review-status.json'));
+          console.log(JSON.stringify({pending:stats.pending,galleries:stats.galleryGaps,photoReviewIssues:review.issues}));
+          if(!stats.complete||stats.pending||stats.galleryGaps.length||stats.sourceGaps)
+            throw Error('Argos audit has unresolved catalogue evidence');
+          JS
       - name: Retain the official evidence and review worklist
         if: always()
         uses: actions/upload-artifact@v7.0.2
