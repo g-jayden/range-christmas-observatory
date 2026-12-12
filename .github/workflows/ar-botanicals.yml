@@ -58,8 +58,8 @@ jobs:
       - uses: actions/download-artifact@v8.0.2
         with:
           github-token: ${{ github.token }}
-          run-id: 48998393080
-          name: argos-seasonal-verification-48998393080
+          run-id: 48999634926
+          name: argos-seasonal-verification-48999634926
       - name: Load reviewed photo evidence and reuse already verified original hashes
         run: |
           node --input-type=module <<'JS'
@@ -74,7 +74,6 @@ jobs:
           }
           fs.writeFileSync(path,JSON.stringify(revised));
           JS
-      - run: node scripts/collect-ar-botanicals.mjs --resume-audit --refresh-details
       - run: node scripts/update-du-botanicals.mjs --ar
       - name: Verify no catalogue candidates or originals remain unresolved
         run: |
