@@ -1,1 +1,1 @@
-{"retailerId":"ar","sourceObservedAt":"2026-12-13T22:01:35.042Z","checkedAt":"2026-12-13T22:21:19.179Z","expected":2370,"verified":2370,"pending":[],"complete":true,"failures":[],"callsThisRun":0,"confirmedCredits":2121}
+{"retailerId":"ar","sourceObservedAt":"2026-12-14T22:01:41.464Z","checkedAt":"2026-12-14T22:06:57.157Z","expected":2362,"verified":2362,"pending":[],"complete":true,"failures":[],"callsThisRun":1,"confirmedCredits":2176}
