@@ -1,1 +1,1 @@
-{"complete":false,"observedAt":"2027-01-01T22:07:58.317Z","received":0,"failures":[{"error":"John Lewis source incomplete: [{\"proxy\":\"basic\",\"error\":\"John Lewis provider/source HTTP 200/404\"},{\"proxy\":\"enhanced\",\"error\":\"John Lewis provider/source HTTP 200/404\"}]"}],"firecrawlCredits":2}
+{"complete":false,"observedAt":"2027-01-01T22:07:58.317Z","received":0,"failures":[{"error":"Previous identical John Lewis paid request has no confirmed result; automatic duplicate charge stopped"}],"firecrawlCredits":0}
